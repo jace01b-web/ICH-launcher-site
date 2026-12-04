@@ -1,0 +1,23 @@
+/* ---------- 9 · motion: sections and settings ---------- */
+html[data-fxlevel="subtle"]{--mv:8px}
+html[data-fxlevel="full"]{--mv:18px}
+html[data-fxlevel="subtle"] .sv.on{animation:mvin .3s var(--ease-out) both}
+html[data-fxlevel="full"] .sv.on{animation:mvin .48s var(--ease-out) both}
+html[data-fxlevel="subtle"] .sv.leaving,html[data-fxlevel="full"] .sv.leaving{animation:mvout .22s cubic-bezier(.4,0,.7,.2) forwards}
+@keyframes mvin{from{opacity:0;transform:translate3d(calc(var(--sx,1) * var(--mv,14px)),0,0)}}
+@keyframes mvout{to{opacity:0;transform:translate3d(calc(var(--sx,1) * var(--mv,14px) * -.6),0,0)}}
+html[data-fxlevel="full"] .sv.on>.ph,html[data-fxlevel="full"] .sv.on>.wrap>.ph{animation:mvrise .5s var(--ease-out) .03s both}
+/* a settings category comes in from the direction of travel through the list */
+.setpane.on{animation:none}
+html[data-fxlevel="full"] .setpane.on{animation:spIn .4s var(--ease-out) both}
+html[data-fxlevel="subtle"] .setpane.on{animation:spIn .24s var(--ease) both}
+@keyframes spIn{from{opacity:0;transform:translate3d(0,calc(var(--sd,1) * 12px),0)}}
+html[data-fxlevel="full"] .setpane.on .grpset{animation:mvrise .44s var(--ease-out) both}
+html[data-fxlevel="full"] .setpane.on .grpset:nth-child(2){animation-delay:.04s}
+html[data-fxlevel="full"] .setpane.on .grpset:nth-child(3){animation-delay:.08s}
+html[data-fxlevel="full"] .setpane.on .grpset:nth-child(n+4){animation-delay:.11s}
+@keyframes mvrise{from{opacity:0;transform:translate3d(0,10px,0)}}
+@media(prefers-reduced-motion:reduce){html:not(.fx-override) .setpane.on,html:not(.fx-override) .setpane.on .grpset{animation:none!important}}
+/* theme changes cross-fade (View Transitions) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.46s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+

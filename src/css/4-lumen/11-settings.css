@@ -1,0 +1,78 @@
+/* ======================================================================
+   11 · SETTINGS
+   ====================================================================== */
+.setwrap{grid-template-columns:232px minmax(0,1fr);gap:22px}
+.setnav{
+  padding:9px;border-radius:20px;gap:2px;
+  background:linear-gradient(180deg,rgba(20,20,32,.7),rgba(14,14,22,.62));border:1px solid var(--glass-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--sh2);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+}
+html[data-blur="off"] .setnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:#12121c}
+.setnav button{min-height:42px;border-radius:12px;color:var(--tx2);font-size:13px}
+.setnav button svg{width:17px;height:17px;padding:6px;box-sizing:content-box;border-radius:9px;background:rgba(255,255,255,.035);color:var(--tx3)}
+.setnav button:hover{background:rgba(255,255,255,.045);color:#fff}
+.setnav button.on{background:linear-gradient(100deg,var(--ac-soft),transparent);border-color:color-mix(in srgb,var(--ac) 26%,transparent);color:#fff}
+.setnav button.on svg{background:var(--ac-grad);color:var(--ac-ink)}
+.grpset{padding:20px 22px;border-radius:20px;background:var(--panel-hi),var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.grpset h4{font-size:15px;font-weight:650;color:#fff}
+.grpset>p{color:var(--tx3)}
+.setrow .lbl b{font-size:13.5px;font-weight:600}
+.setrow .lbl small{color:var(--tx3)}
+.note{background:rgba(255,255,255,.03);border-color:var(--line);border-radius:14px}
+.note svg{color:var(--ac-tx)}
+.kv{background:rgba(255,255,255,.03);border-color:var(--line);border-radius:14px}
+.delay{background:rgba(255,255,255,.03);border-color:var(--line);border-radius:16px}
+.delay .dic{background:var(--ac-soft);border-color:var(--ac-line);color:var(--ac-tx)}
+.delay input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ac) var(--p,10%),rgba(255,255,255,.1) var(--p,10%))}
+.delay input[type=range]::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--ac-soft),0 2px 6px rgba(0,0,0,.6)}
+ul.chg{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:var(--tx2)}
+.thnow{color:#fff}
+
+/* holiday status line under the toggle */
+.hstat{display:flex;align-items:center;gap:13px;margin-top:12px;padding:13px 15px;border-radius:15px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.hstat .hs-e{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.05);border:1px solid var(--line2)}
+.hstat b{display:block;font-size:13px;font-weight:620;color:#fff}
+.hstat small{display:block;margin-top:2px;font-size:12px;color:var(--tx3);line-height:1.5}
+.hstat.on{background:linear-gradient(100deg,color-mix(in srgb,var(--a) 16%,transparent),rgba(255,255,255,.02));border-color:color-mix(in srgb,var(--a) 34%,transparent)}
+.hstat.on .hs-e{background:color-mix(in srgb,var(--a) 22%,transparent);border-color:color-mix(in srgb,var(--a) 40%,transparent)}
+
+/* theme cards: a miniature launcher in each theme */
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tg-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:22px 0 10px;color:var(--tx3)}
+.tg-h span{text-transform:none;letter-spacing:0;font-weight:500;font-size:11.5px;color:var(--tx4)}
+#sg{margin-top:14px}
+#sg .tg-h:first-child{margin-top:4px}
+.tt{position:relative;padding:8px 8px 11px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line2);gap:3px;
+  transition:border-color var(--t2),background var(--t2),transform var(--t3) var(--ease),box-shadow var(--t3)}
+.tt:hover{background:rgba(255,255,255,.055);border-color:var(--line3)}
+html[data-fxlevel="full"] .tt:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(0,0,0,.9)}
+.tt.act{border-color:color-mix(in srgb,var(--ta) 70%,#fff 10%);background:color-mix(in srgb,var(--ta) 8%,rgba(255,255,255,.03));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ta) 40%,transparent),0 14px 30px -18px color-mix(in srgb,var(--ta) 60%,transparent)}
+.tt.live:not(.act){border-color:color-mix(in srgb,var(--ta) 45%,transparent)}
+.tt .pv{
+  position:relative;overflow:hidden;height:74px;margin:0 0 8px;padding:0;border-radius:11px;display:block;filter:none;
+  background:linear-gradient(160deg,var(--tg2),var(--tg1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.tt .pv-o{position:absolute;border-radius:50%;filter:blur(14px);opacity:.75}
+.tt .pv-o.a{width:70%;height:90%;left:-14%;top:-36%;background:var(--ta)}
+.tt .pv-o.b{width:60%;height:80%;right:-16%;bottom:-40%;background:var(--tb);opacity:.5}
+.tt .pv-ui{position:absolute;left:8px;top:9px;bottom:9px;width:22%;border-radius:6px;background:rgba(10,10,16,.45);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px;padding:6px 5px}
+.tt .pv-ui s{display:block;height:4px;border-radius:3px;background:rgba(255,255,255,.22)}
+.tt .pv-ui s:first-child{background:var(--ta)}
+.tt .pv-e{position:absolute;right:9px;top:7px;font-size:20px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.tt .pv-sw{position:absolute;right:8px;bottom:8px;display:flex}
+.tt .pv-sw i{width:12px;height:12px;border-radius:50%;border:2px solid rgba(10,10,16,.85);margin-left:-4px}
+.tt .pv-sw i:nth-child(1){background:var(--ta)}.tt .pv-sw i:nth-child(2){background:var(--tb)}.tt .pv-sw i:nth-child(3){background:var(--tc)}
+.tt b{font-size:13px;font-weight:620;padding:0 3px}
+.tt small{font-size:11px;color:var(--tx3);padding:0 3px}
+.tt-b{position:absolute;top:13px;left:13px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:20px;font-size:9.5px;font-weight:700;letter-spacing:.04em;
+  background:rgba(8,8,14,.78);color:#fff;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tt-b svg{width:10px;height:10px;stroke-width:3}
+.tt-b.on{background:color-mix(in srgb,var(--ta) 85%,#000);border-color:rgba(255,255,255,.3);color:#fff}
+.tt-b.now{color:#fde68a}
+.tt .now{display:none}
+html[data-fxlevel="full"] .tt{animation:ttIn .4s var(--ease) both;animation-delay:calc(min(var(--i,0),20) * 16ms)}
+@keyframes ttIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
+

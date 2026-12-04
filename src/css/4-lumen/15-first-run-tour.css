@@ -1,0 +1,75 @@
+/* ======================================================================
+   15 · FIRST-RUN TOUR
+   ====================================================================== */
+.ob{position:fixed;inset:0;z-index:900;pointer-events:auto;opacity:0;transition:opacity .26s ease}
+.ob[hidden]{display:none}
+.ob.on{opacity:1}
+.ob-scrim{position:absolute;inset:0;background:rgba(4,4,9,.7);opacity:0;transition:opacity .3s ease}
+.ob.center .ob-scrim{opacity:1}
+html[data-blur="high"] .ob.center .ob-scrim{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* the spotlight: a rounded window cut out of the dimmed page */
+.ob-spot{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:16px;opacity:0;pointer-events:none;
+  box-shadow:0 0 0 200vmax rgba(4,4,9,.66),0 0 0 2px color-mix(in srgb,var(--ac) 80%,#fff),0 0 0 7px color-mix(in srgb,var(--ac) 22%,transparent),0 0 40px 6px var(--ac-glow);
+  transition:transform .46s var(--ease),width .46s var(--ease),height .46s var(--ease),opacity .25s}
+.ob-spot.on{opacity:1}
+.ob.center .ob-spot{opacity:0}
+html[data-fxlevel="full"] .ob-spot.on{animation:spotPulse 2.4s ease-in-out .5s infinite}
+@keyframes spotPulse{50%{box-shadow:0 0 0 200vmax rgba(4,4,9,.66),0 0 0 2px color-mix(in srgb,var(--ac) 80%,#fff),0 0 0 11px color-mix(in srgb,var(--ac) 12%,transparent),0 0 50px 10px var(--ac-glow)}}
+html[data-fxlevel="off"] .ob-spot{transition:none}
+.ob-card{
+  position:absolute;width:min(380px,calc(100vw - 24px));padding:20px 20px 16px;border-radius:24px;outline:0;
+  background:radial-gradient(380px 200px at 0% 0%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),var(--glass-bg2);
+  border:1px solid var(--glass-line);box-shadow:var(--lip2),0 40px 90px -24px rgba(0,0,0,.95),0 20px 60px -40px var(--ac-glow);
+  transition:left .46s var(--ease),top .46s var(--ease);
+}
+.ob.center .ob-card{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 28px));padding:30px 28px 20px;text-align:center}
+.ob-card.swap{animation:obSwap .36s var(--ease) both}
+.ob.center .ob-card.swap{animation:obSwapC .44s var(--spring) both}
+@keyframes obSwap{from{opacity:0;translate:calc(var(--obd,1) * 14px) 0}}
+@keyframes obSwapC{from{opacity:0;scale:.94}}
+.ob-card.nudge{animation:obNudge .38s var(--ease)}
+@keyframes obNudge{25%{translate:-6px 0}50%{translate:5px 0}75%{translate:-3px 0}}
+html[data-fxlevel="off"] .ob-card,html[data-fxlevel="off"] .ob-card.swap{animation:none!important;transition:none}
+.ob-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;min-height:12px}
+.ob.center .ob-top{justify-content:center}
+.ob-step{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac-tx)}
+.ob-step:empty{display:none}
+.ob-dots{display:flex;gap:5px}
+.ob-dots i{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.14);transition:width .3s var(--ease),background .3s}
+.ob-dots i.done{background:color-mix(in srgb,var(--ac) 60%,transparent)}
+.ob-dots i.cur{width:18px;background:var(--ac)}
+.ob[data-kind="welcome"] .ob-dots,.ob[data-kind="finish"] .ob-dots{display:none}
+.ob-hero:empty{display:none}
+.ob-logo{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 18px;border-radius:26px;position:relative;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 0 8px color-mix(in srgb,var(--ac) 12%,transparent),0 24px 60px -16px var(--ac-glow)}
+.ob-logo svg{width:100%;height:100%;border-radius:26px}
+.ob-logo.done{background:var(--ac-grad);color:var(--ac-ink)}
+.ob-logo.done svg{width:38px;height:38px;stroke-width:2.6;border-radius:0}
+html[data-fxlevel="full"] .ob-logo{animation:obFloat 4s ease-in-out infinite}
+@keyframes obFloat{50%{translate:0 -4px}}
+.ob-ic:empty{display:none}
+.ob-ic{display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;border-radius:14px;background:var(--ac-grad);color:var(--ac-ink);box-shadow:0 10px 24px -10px var(--ac-glow)}
+.ob-ic svg{width:20px;height:20px}
+.ob-card h3{font-size:18px;font-weight:680;letter-spacing:-.03em;color:#fff}
+.ob.center .ob-card h3{font-size:clamp(22px,4.4vw,28px)}
+.ob-card p{margin-top:8px;font-size:13.5px;line-height:1.62;color:var(--tx2)}
+.ob-card p b{color:#fff;font-weight:600}
+.ob-card p kbd{font-size:10px;padding:2px 5px}
+.ob-sub{display:block;margin:-2px auto 12px;font-size:15px;font-weight:550;color:var(--tx);max-width:34ch}
+.ob-act{display:flex;align-items:center;gap:8px;margin-top:18px}
+.ob.center .ob-act{margin-top:24px}
+.ob-sp{flex:1}
+.ob-skip{font-size:12.5px;font-weight:550;color:var(--tx3);padding:8px 4px;border-radius:8px}
+.ob-skip:hover{color:#fff}
+#obBack svg{transform:scaleX(-1)}
+#obNext{min-width:96px}
+.ob[data-kind="welcome"] #obNext,.ob[data-kind="finish"] #obNext{height:44px;padding:0 22px;font-size:14px;min-width:150px}
+.ob[data-kind="welcome"] .ob-act,.ob[data-kind="finish"] .ob-act{flex-direction:column-reverse;align-items:stretch;gap:6px}
+.ob[data-kind="welcome"] .ob-sp,.ob[data-kind="finish"] .ob-sp{display:none}
+.ob[data-kind="welcome"] #obNext,.ob[data-kind="finish"] #obNext{width:100%;height:48px}
+.ob[data-kind="welcome"] .ob-skip{align-self:center}
+/* phones: a bottom sheet (or a top sheet when the target is low) */
+.ob-card.sheet{left:12px!important;right:12px!important;width:auto;bottom:calc(12px + var(--safeB));top:auto;border-radius:24px}
+.ob-card.sheet.top{top:calc(12px + var(--safeT));bottom:auto}
+html.ob-open #timeWrap{visibility:hidden}
+

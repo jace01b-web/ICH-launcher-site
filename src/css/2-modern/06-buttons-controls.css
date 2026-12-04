@@ -1,0 +1,150 @@
+/* ======================================================================
+   6 · BUTTONS AND SMALL CONTROLS
+   Dark graphite surfaces, thin gray borders, a 1px inner lip, and a hover
+   that brightens the surface and the border rather than adding colour.
+   ====================================================================== */
+.btn{
+  height:40px;padding:0 17px;border-radius:var(--r2);
+  font-size:13.5px;font-weight:550;letter-spacing:-.012em;
+  border:1px solid var(--line2);
+  transition:background var(--t1),border-color var(--t1),color var(--t1),
+             transform var(--t1),box-shadow var(--t1);
+}
+.btn svg{width:15px;height:15px;stroke-width:1.8}
+.btn.sm{height:34px;padding:0 13px;font-size:12.5px;border-radius:var(--r1)}
+.btn.sm svg{width:14px;height:14px}
+
+/* The three weights now differ by light as well as by surface: primary catches a
+   top highlight, secondary a fainter one, ghost none at all. That is what
+   separates them at a glance on a dark background, where two greys one step
+   apart otherwise read as the same button. */
+.btn.pri{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 46%),var(--s3);
+  color:#fff;border-color:var(--line3);
+  box-shadow:var(--lip2),var(--sh1);
+}
+.btn.pri:hover{background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 46%),var(--s4);border-color:var(--line4);box-shadow:var(--lip2),var(--sh2)}
+.btn.sec{background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 46%),var(--s2);border-color:var(--line2);color:var(--tx);box-shadow:var(--lip)}
+.btn.sec:hover{background:linear-gradient(180deg,rgba(255,255,255,.055),transparent 46%),var(--s3);border-color:var(--line3)}
+.btn.ghost{background:transparent;border-color:var(--line2);color:var(--tx2);box-shadow:none}
+.btn.ghost:hover{background:var(--s2);border-color:var(--line3);color:var(--tx)}
+html[data-fxlevel="full"] .btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(.5px) scale(.993)}
+.btn[disabled]{opacity:.42;pointer-events:none}
+
+.fnote{gap:7px;font-size:11.5px;font-weight:500;color:var(--tx3)}
+.fnote svg{width:12px;height:12px;color:var(--tx4)}
+
+/* segmented control — a sliding graphite indicator, no gradient */
+.segc{
+  gap:2px;padding:3px;border-radius:var(--r2);
+  background:var(--s1);border:1px solid var(--line);box-shadow:var(--lip);
+}
+.segc button{
+  min-height:30px;padding:6px 12px;border-radius:7px;
+  font-size:12.5px;font-weight:550;letter-spacing:-.01em;color:var(--tx3);
+  transition:color var(--t1);
+}
+.segc button small{margin-left:6px;font-size:10.5px;opacity:.6}
+.segc button.on{color:#fff}
+.segc button:not(.on):hover{color:var(--tx)}
+.segc .segi{
+  top:3px;bottom:3px;border-radius:7px;background:var(--s4);
+  border:1px solid var(--line2);box-shadow:var(--lip2);
+  transition:transform var(--t2) var(--ease),width var(--t2) var(--ease);
+}
+
+.pill{
+  height:30px;padding:0 13px;border-radius:30px;
+  font-size:11.5px;font-weight:550;background:var(--s2);
+  border:1px solid var(--line2);color:var(--tx2);box-shadow:var(--lip);
+  transition:background var(--t1),color var(--t1),border-color var(--t1);
+}
+.pill:hover{background:var(--s3);border-color:var(--line3);color:var(--tx)}
+.pill.on{
+  background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.3);
+  color:var(--ok);cursor:default;box-shadow:none;
+}
+.stp{
+  width:34px;height:34px;border-radius:9px;background:var(--s3);
+  border:1px solid var(--line2);color:var(--tx2);box-shadow:var(--lip);
+  transition:background var(--t1),color var(--t1),border-color var(--t1);
+}
+.stp:hover{background:var(--s4);border-color:var(--line3);color:var(--tx)}
+.keycap{
+  height:34px;padding:0 13px;border-radius:var(--r1);background:var(--s2);
+  border:1px solid var(--line2);font-size:12.5px;font-weight:550;
+  color:var(--tx);box-shadow:var(--lip);
+}
+.keycap.live{border-color:var(--line4);color:#fff;box-shadow:var(--lip2),0 0 0 3px rgba(255,255,255,.05)}
+kbd{
+  font:550 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  padding:3px 6px;border-radius:5px;background:var(--s3);
+  border:1px solid var(--line2);color:var(--tx3);
+}
+
+/* focus: a clean hairline ring, never a browser default outline */
+:focus-visible{outline:2px solid rgba(255,255,255,.55);outline-offset:2px;border-radius:6px}
+.card:focus-visible,.a-card:focus-visible,.tile.hol:focus-visible{outline-offset:3px}
+
+/* ---- press feedback ----------------------------------------------------
+   Two separate things, deliberately kept apart so they can't fight:
+   · the squash is :active, which is live for exactly as long as the finger
+     or button is down and releases on its own — no animation to clash with
+     a hover transform
+   · the ring is a short outline animation on .pressed, and outline touches
+     neither layout, transform nor box-shadow, so it can be added to any
+     control without disturbing what that control already does
+   The ring that expands from the click point itself is drawn on the dot
+   canvas, underneath the interface — see js_dots.                        */
+.btn:active,.abtn:active,.vb:active,.a-play:active,.pill:active,.stp:active,
+.menub:active,.keycap:active,.nbtn:active,.tabs button:active,
+.setnav button:active,.pxside button:active,.segc button:active,
+.heart:active,.ext:active,.m-x:active,.tclose:active,.totop:active{
+  transform:scale(.965);
+}
+html[data-fxlevel="full"] .card:active,
+html[data-fxlevel="full"] .a-card:active,
+html[data-fxlevel="full"] .opt:active,
+html[data-fxlevel="full"] .dlcard:active,
+html[data-fxlevel="full"] .mode-card:active,
+html[data-fxlevel="full"] .tt:active,
+html[data-fxlevel="full"] .tile.hol:active,
+html[data-fxlevel="subtle"] .card:active,
+html[data-fxlevel="subtle"] .opt:active,
+html[data-fxlevel="subtle"] .dlcard:active{transform:scale(.993)}
+.btn,.abtn,.vb,.a-play,.pill,.stp,.menub,.keycap,.nbtn,.heart,.ext,
+.tabs button,.setnav button,.pxside button,.segc button{
+  transition:background var(--t1),border-color var(--t1),color var(--t1),
+             transform .1s var(--ease),box-shadow var(--t1);
+}
+@keyframes pressRing{
+  from{outline-color:rgba(255,255,255,.26);outline-offset:-1px}
+  to{outline-color:rgba(255,255,255,0);outline-offset:12px}
+}
+.pressed{outline:1.5px solid transparent;animation:pressRing .5s var(--ease)}
+.pressed.card,.pressed.a-card,.pressed.feat,.pressed.opt,.pressed.tt,
+.pressed.mode-card,.pressed.dlcard,.pressed.btn,.pressed.abtn,
+.pressed.vb,.pressed.pill,.pressed.stp,.pressed.menub,.pressed.keycap{border-color:var(--line4)}
+html[data-fxlevel="subtle"] .pressed{animation-duration:.38s}
+html[data-fxlevel="off"] .pressed{animation:none;outline:0}
+
+/* The light burst inside a control, starting from the exact point it was
+   pressed. The pseudo-element is inset to the control's own box and inherits
+   its radius, so the gradient is confined without needing overflow:hidden —
+   which would have clipped the sidebar's active marker and the theme badges. */
+.btn,.abtn,.vb,.a-play,.pill,.stp,.menub,.keycap,.opt,.dlcard,.tt,.tile.hol{position:relative}
+.btn::after,.abtn::after,.vb::after,.a-play::after,.pill::after,.stp::after,
+.menub::after,.keycap::after,.opt::after,.dlcard::after,.tt::after,.tile.hol::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  border-radius:inherit;
+  background:radial-gradient(140px circle at var(--cx,50%) var(--cy,50%),
+    rgba(255,255,255,.28),rgba(255,255,255,.07) 42%,transparent 68%);
+}
+@keyframes pressGlow{from{opacity:1}to{opacity:0}}
+.pressed::after{animation:pressGlow .46s var(--ease)}
+html[data-fxlevel="subtle"] .pressed::after{animation-duration:.32s}
+html[data-fxlevel="off"] .pressed::after{animation:none;opacity:0}
+/* a card already has a pointer light; a press just flares it from the tap point */
+.card.pressed::after,.feat.pressed::after,.a-card.pressed::after{animation:pressGlow .5s var(--ease)}
+

@@ -1,0 +1,10 @@
+/* ======================================================================
+   18 · DESKTOP MODE
+   ====================================================================== */
+html.os-mode .nav{background:rgba(16,16,26,.92);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.os-mode .topbar{background:rgba(14,14,22,.95);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.os-mode .tabs button .ni{width:26px;height:26px}
+html.os-mode .ind{display:none}
+html.os-mode .feat{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.os-mode #fx,html.os-mode #deco,html.os-mode .bgx{display:none!important}
+

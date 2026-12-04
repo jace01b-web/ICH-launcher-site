@@ -1,0 +1,40 @@
+/* ======================================================================
+   14 · TAB BAR (phones and tablets)
+   ====================================================================== */
+.mtabs{display:none}
+@media(max-width:1000px){
+  :root{--mbar:calc(70px + var(--safeB))}
+  .mtabs{
+    position:fixed;z-index:100;left:calc(10px + var(--safeL));right:calc(10px + var(--safeR));bottom:calc(10px + var(--safeB));
+    display:flex;align-items:stretch;gap:2px;height:58px;padding:5px;border-radius:20px;
+    background:linear-gradient(180deg,rgba(22,22,34,.78),rgba(14,14,22,.74));
+    border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 20px 50px -18px rgba(0,0,0,.95);
+  }
+  html[data-blur="off"] .mtabs{background:#13131d}
+  .mtabs button{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    border-radius:15px;color:var(--tx3);font-size:10.5px;font-weight:600;letter-spacing:-.005em;transition:color var(--t1)}
+  .mtabs button b{font-weight:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mtabs .mi2{position:relative;display:grid;place-items:center}
+  .mtabs .mi2 svg{width:20px;height:20px;transition:transform var(--t2) var(--spring)}
+  .mtabs .mi2 em{position:absolute;top:-6px;right:-11px;min-width:16px;height:16px;padding:0 4px;border-radius:10px;font-style:normal;font-size:9.5px;font-weight:700;line-height:16px;text-align:center;background:var(--ac);color:var(--ac-ink)}
+  .mtabs .mi2 em:empty{display:none}
+  .mtabs button.on{color:#fff}
+  .mtabs button.on .mi2 svg{color:var(--ac-tx)}
+  html[data-fxlevel="full"] .mtabs button.on .mi2 svg{transform:translateY(-1px) scale(1.08)}
+  .mtabs .mind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;border-radius:15px;opacity:0;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 22%,transparent),color-mix(in srgb,var(--ac) 8%,transparent));
+    border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);
+    transition:transform .38s var(--spring),width .38s var(--spring),opacity .2s}
+  .mtabs.ready .mind{opacity:1}
+  html[data-fxlevel="off"] .mtabs .mind{transition:none}
+  html.os-mode .mtabs,html.app-open .mtabs{display:none}
+  html.os-mode,html.app-open{--mbar:0px}
+  /* everything that floats at the bottom moves up above the bar */
+  .stage{padding-bottom:calc(90px + var(--mbar))}
+  #timeWrap{bottom:calc(12px + var(--mbar))}
+  .toasts{bottom:calc(12px + var(--mbar))}
+  .totop{bottom:calc(12px + var(--mbar))}
+  .trouble{bottom:calc(14px + var(--mbar))}
+}
+@media(max-width:380px){.mtabs button b{font-size:9.5px}.mtabs{left:6px;right:6px}}
+

@@ -1,0 +1,20 @@
+/* ---------- 13 · responsive ---------- */
+@media(max-width:900px){
+  .setnav .sni{border-radius:11px}
+  #setPanes{min-height:calc(100dvh - var(--barh) - 110px)}
+}
+@media(max-width:560px){
+  .ck-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .ck-list{max-height:min(52vh,420px)}
+  .ck-tab{max-width:100%}
+}
+
+/* ---------- 14 · effects levels ---------- */
+html[data-fxlevel="off"] #qpause,html[data-fxlevel="off"] #qpause *,html[data-fxlevel="off"] #cloakv{transition:none!important}
+html[data-fxlevel="off"] .topbar::after,html[data-fxlevel="off"] .nav::after,html[data-fxlevel="off"] .setnav::after,
+html[data-fxlevel="off"] .grpset::after,html[data-fxlevel="off"] .qpanel::after,html[data-fxlevel="off"] .tile::before,
+html[data-fxlevel="off"] .loadnote::after{display:none}
+@media(prefers-reduced-motion:reduce){
+  html:not(.fx-override) #qpause,html:not(.fx-override) #qpause *,html:not(.fx-override) #cloakv{transition-duration:.01ms!important}
+  html:not(.fx-override) #viewer.show,html:not(.fx-override) #viewer.closing{animation:none}
+}

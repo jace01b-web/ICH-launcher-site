@@ -1,0 +1,70 @@
+/* ======================================================================
+   3 · BACKGROUND AND THEME LAYERS
+   .bgfx is document-anchored light at the head of the page; its ::after is
+   the slow ambient drift (transform only, viewport-fixed); body::after adds
+   grain and a vignette. All three take their colour from the theme.
+   ====================================================================== */
+.bgfx{
+  height:min(var(--docH,100%),1700px);
+  background:
+    radial-gradient(1000px 640px at 14% -12%,color-mix(in srgb,var(--a) 20%,transparent),transparent 62%),
+    radial-gradient(860px 560px at 94% -4%,color-mix(in srgb,var(--b) 13%,transparent),transparent 60%),
+    radial-gradient(700px 420px at 55% 20%,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 1200px);
+}
+.bgfx::after{
+  background:
+    radial-gradient(42% 36% at 22% 28%,color-mix(in srgb,var(--a) 9%,transparent),transparent 70%),
+    radial-gradient(38% 34% at 80% 70%,color-mix(in srgb,var(--b) 7%,transparent),transparent 72%),
+    radial-gradient(30% 28% at 62% 16%,color-mix(in srgb,var(--c) 6%,transparent),transparent 72%);
+  animation:amb 38s var(--ease) infinite alternate;
+}
+html[data-fxlevel="subtle"] .bgfx::after{animation-duration:60s}
+/* grain and vignette, painted once and composited */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(140% 100% at 50% 40%,transparent 55%,rgba(0,0,0,.42) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.055;
+}
+body::after{background-size:auto,160px 160px}
+/* the halftone dot field stays, a little quieter so the light can read */
+#dots{opacity:.66}
+html.app-open body::after,html.os-mode body::after{display:none}
+
+/* theme overlay painted by the theme itself (a holiday's own glow) */
+.bgx{
+  display:block!important;position:absolute;top:0;left:0;z-index:0;width:100%;
+  height:min(var(--docH,100%),2400px);pointer-events:none;
+  background:var(--bgx,none);opacity:.62;transition:opacity .6s;
+}
+html[data-season="off"] .bgx{opacity:.4}
+/* seasonal particles and hanging scenery: weather in front of the room,
+   behind the interface */
+#fx{display:block!important;position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+#deco{display:block!important;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:1;transition:opacity .35s}
+#deco.out{opacity:0}
+html.app-open #fx,html.app-open #deco,html.app-open .bgx{display:none!important}
+html[data-fxlevel="off"] #fx{display:none!important}
+/* ---- seasonal scenery (ported from the retired Classic sheet, unchanged in behaviour) ---- */
+.dc{position:absolute;opacity:.55;filter:drop-shadow(0 0 22px var(--a));animation:float 6s ease-in-out infinite}
+.hang{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:swing 4.6s ease-in-out infinite}
+.hang u{display:block;width:1px;height:var(--l);background:rgba(255,255,255,.3)}
+.hang b{font-weight:400;font-size:var(--s,26px);filter:drop-shadow(0 0 12px var(--a))}
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.lights{position:absolute;top:-2px;left:0;right:0;height:46px;display:flex;justify-content:space-around;pointer-events:none}
+.lights::before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:34px;border-bottom:2px solid rgba(255,255,255,.18);border-radius:50%}
+.lights i{position:relative;width:11px;height:16px;border-radius:50% 50% 55% 55%;background:var(--lc);box-shadow:0 0 14px 3px var(--lc);margin-top:8px;animation:twinkle 2.4s ease-in-out var(--ld) infinite}
+.lights i:nth-child(3n+1){margin-top:14px}.lights i:nth-child(3n+2){margin-top:5px}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
+.rbar{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe14d,#38d96b,#35a8ff,#9b5cff,#ff3bb0,#ff3b3b);background-size:200% 100%;animation:rbar 6s linear infinite}
+@keyframes rbar{to{background-position:200% 0}}
+.aur{position:absolute;inset:-20% -10% auto;height:70%;filter:blur(40px);opacity:.55;background:linear-gradient(100deg,transparent 10%,rgba(74,222,128,.55) 30%,rgba(56,189,248,.5) 50%,rgba(167,139,250,.5) 70%,transparent 90%);animation:aur 14s ease-in-out infinite alternate}
+.aur.b{height:50%;opacity:.35;animation-duration:20s;animation-direction:alternate-reverse}
+@keyframes aur{from{transform:translateX(-8%) skewX(-8deg)}to{transform:translateX(8%) skewX(8deg)}}
+.grid3d{position:absolute;left:-50%;right:-50%;bottom:-6%;height:46%;opacity:.5;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--a) 70%,transparent) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--b) 70%,transparent) 0 1px,transparent 1px 48px);
+  -webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent);animation:gridmove 3s linear infinite}
+@keyframes gridmove{to{background-position:0 48px,0 48px}}
+

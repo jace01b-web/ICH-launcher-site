@@ -1,0 +1,115 @@
+/* ======================================================================
+   LAUNCHER 3.2 — "LIQUID GLASS, POLISHED"
+   A final layer over css-v31. Same performance rules: backdrop-filter only
+   on floating surfaces; cards get a lit rim, caustic tint and a lensed
+   icon tile using gradients only; motion on transform/opacity.
+   ====================================================================== */
+:root{
+  --lg-top:rgba(255,255,255,.22);
+  --lg-bot:rgba(0,0,0,.38);
+  --lg-gloss:linear-gradient(180deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 52%);
+  --lg-caustic:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--ac,#8b7bff) 16%,transparent),transparent 60%),radial-gradient(90% 70% at 100% 100%,color-mix(in srgb,var(--ac,#8b7bff) 9%,transparent),transparent 62%);
+  --lg-edge2:inset 0 1px 0 var(--lg-top),inset 1px 0 0 rgba(255,255,255,.05),inset -1px 0 0 rgba(255,255,255,.03),inset 0 -1px 0 var(--lg-bot),inset 0 12px 24px -18px rgba(255,255,255,.18);
+  --lg-float:0 2px 3px rgba(0,0,0,.28),0 18px 40px -14px rgba(0,0,0,.7),0 40px 90px -40px rgba(0,0,0,.9);
+}
+/* ---- floating surfaces: stronger lens (blur + saturation + slight brightness) ---- */
+.topbar{
+  background:var(--lg-gloss),var(--gl-sheen),linear-gradient(180deg,rgba(14,14,24,.62),rgba(12,12,20,.46));
+  -webkit-backdrop-filter:blur(calc(var(--gl-blur) + 6px)) saturate(190%) brightness(1.06);
+  backdrop-filter:blur(calc(var(--gl-blur) + 6px)) saturate(190%) brightness(1.06);
+  border-bottom:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 0 rgba(0,0,0,.3),0 14px 34px -22px rgba(0,0,0,.9);
+}
+.dd-pop,.modal,#timePop,.toast,.trouble,.ob-card{
+  background:
+    var(--lg-gloss),
+    radial-gradient(420px 220px at 0% 0%,color-mix(in srgb,var(--ac,#8b7bff) 14%,transparent),transparent 70%),
+    var(--gl-sheen),rgba(18,18,30,.6);
+  -webkit-backdrop-filter:blur(calc(var(--gl-blur) + 8px)) saturate(190%) brightness(1.05);
+  backdrop-filter:blur(calc(var(--gl-blur) + 8px)) saturate(190%) brightness(1.05);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:var(--lg-edge2),var(--lg-float);
+}
+.toast{border-radius:999px}
+/* ---- sidebar & settings list: deep glass without blur ---- */
+.nav{
+  background:
+    radial-gradient(120% 34% at 0% 0%,color-mix(in srgb,var(--a,var(--ac,#8b7bff)) 15%,transparent),transparent 72%),
+    linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,0) 30%),
+    var(--lg-gloss),
+    linear-gradient(180deg,rgba(16,16,27,.84),rgba(10,10,17,.8));
+  border-right:1px solid rgba(255,255,255,.12);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.05),inset 1px 0 0 rgba(255,255,255,.04),16px 0 48px -32px rgba(0,0,0,.95);
+}
+.setnav{
+  background:var(--lg-gloss),var(--lg-caustic),linear-gradient(180deg,rgba(19,19,32,.84),rgba(13,13,22,.8));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:var(--lg-edge2),0 18px 40px -28px rgba(0,0,0,.9);
+}
+.grpset,.qpanel,.loadnote,.tile{
+  background-image:var(--lg-gloss);
+  box-shadow:var(--lg-edge2),0 10px 28px -20px rgba(0,0,0,.8);
+}
+.vbar{background:var(--lg-gloss),rgba(14,14,22,.88);box-shadow:inset 0 -1px 0 rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.08)}
+/* ---- app cards: lit glass tiles ---- */
+.card{
+  background-image:var(--lg-gloss),var(--lg-caustic);
+  background-blend-mode:normal;
+  box-shadow:var(--lg-edge2),0 1px 2px rgba(0,0,0,.3),0 14px 30px -22px rgba(0,0,0,.85);
+}
+.card::before{
+  background:linear-gradient(165deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 26%,rgba(255,255,255,0) 52%,rgba(255,255,255,.05) 80%,rgba(255,255,255,.14));
+  opacity:.9;
+}
+.card:hover{
+  box-shadow:var(--lg-edge2),0 2px 3px rgba(0,0,0,.3),0 22px 44px -22px rgba(0,0,0,.9),0 12px 36px -22px var(--ac-glow,rgba(139,123,255,.5));
+}
+html[data-fxlevel="full"] .card:hover{transform:translateY(-3px) scale(1.012)}
+html[data-fxlevel="full"] .card:active{transform:translateY(-1px) scale(.996);transition-duration:.12s}
+.card::after{
+  background:radial-gradient(240px circle at var(--mx,50%) var(--my,0),rgba(255,255,255,.14),transparent 62%),
+             radial-gradient(300px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--ac,#8b7bff) 16%,transparent),transparent 70%);
+}
+/* ---- icon tiles: a small glass lens ---- */
+.hub-ic{
+  position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 10px -6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 6px 14px -6px rgba(0,0,0,.6);
+}
+.hub-ic::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.04));
+  border-radius:inherit;border-bottom-left-radius:60% 40%;border-bottom-right-radius:60% 40%;
+}
+.mini .hub-ic::after,.sres .row .hub-ic::after{opacity:.7}
+/* ---- featured card ---- */
+.feat{
+  background:var(--lg-gloss),var(--lg-caustic),var(--gl-sheen),rgba(18,18,30,.55);
+  -webkit-backdrop-filter:blur(calc(var(--gl-blur) + 6px)) saturate(190%);
+  backdrop-filter:blur(calc(var(--gl-blur) + 6px)) saturate(190%);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:var(--lg-edge2),0 44px 96px -44px rgba(0,0,0,.95),0 30px 70px -48px var(--ac-glow,rgba(139,123,255,.5));
+}
+/* ---- phone tab bar ---- */
+.mtabs{
+  background:var(--lg-gloss),rgba(16,16,26,.6);
+  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:var(--lg-edge2),0 16px 36px -16px rgba(0,0,0,.8);
+}
+/* ---- fallbacks ---- */
+html[data-blur="low"] .topbar,html[data-blur="low"] .dd-pop,html[data-blur="low"] .modal,html[data-blur="low"] .toast,
+html[data-blur="low"] .feat,html[data-blur="low"] .mtabs{
+  -webkit-backdrop-filter:none;backdrop-filter:none;background-color:rgba(15,15,24,.9)
+}
+html[data-blur="off"] .topbar,html[data-blur="off"] .dd-pop,html[data-blur="off"] .modal,html[data-blur="off"] .toast,
+html[data-blur="off"] .feat,html[data-blur="off"] .mtabs,html[data-blur="off"] .nav,html[data-blur="off"] .setnav{
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:#12121b;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px -18px rgba(0,0,0,.8)
+}
+html[data-blur="off"] .card{background-image:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html[data-blur="off"] .hub-ic::after{display:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar,.dd-pop,.modal,.toast,.feat,.mtabs{background-color:rgba(15,15,24,.92)}
+}
+html[data-fxlevel="off"] .card:hover,html[data-fxlevel="off"] .card:active{transform:none}
+@media(prefers-reduced-motion:reduce){html:not(.fx-override) .card:hover,html:not(.fx-override) .card:active{transform:none}}
+

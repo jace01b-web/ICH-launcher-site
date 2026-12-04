@@ -1,0 +1,120 @@
+/* ======================================================================
+   LAUNCHER 2.0 — MODERN  ·  "GRAPHITE"
+   A monochrome application surface: near-black canvas, a halftone dot
+   field, graphite panels, hairline borders, large quiet typography and
+   restrained motion.
+
+   Everything in this sheet is Modern-only. The sheet's media attribute is
+   switched off whenever designMode = "classic", so nothing here can reach
+   the Classic look — that is why the whole redesign lives in this file
+   rather than in css-base, which both designs share.
+
+   Sections
+     1  tokens
+     2  background: the dot field, ambient light, vignette
+     3  typography
+     4  shell, sidebar, drawer
+     5  top bar and search
+     6  buttons and small controls
+     7  cards, grids, group headings
+     8  the featured panels
+     9  dashboard tiles
+    10  proxies
+    11  settings
+    12  modals, toasts, trouble, to-top
+    13  viewer, app frame, Quick Pause, boot
+    14  footer
+    15  effects levels and reduced motion
+    16  responsive + safe areas
+    17  desktop (OS) mode
+   ====================================================================== */
+
+/* ======================================================================
+   1 · TOKENS
+   ====================================================================== */
+:root{
+  /* --- surfaces, darkest to lightest --- */
+  --bg:#0c0c0c;        /* the canvas */
+  --bg2:#101010;       /* top of the canvas wash */
+  --s1:#141414;        /* panels */
+  --s2:#181818;        /* raised panels, fields */
+  --s3:#1d1d1d;        /* elevated: buttons, chips */
+  --s4:#242424;        /* hover of the above */
+  --s5:#2c2c2c;        /* pressed / strongest */
+
+  /* --- hairlines --- */
+  --line:rgba(255,255,255,.08);
+  --line2:rgba(255,255,255,.10);
+  --line3:rgba(255,255,255,.19);
+  --line4:rgba(255,255,255,.28);
+
+  /* --- text --- */
+  --tx:#eeeeee;
+  --tx2:#999999;
+  --tx3:#696969;
+  --tx4:#464646;
+
+  /* --- accent ---
+     Graphite by default: colour is reserved for real status. Choosing an
+     accent in Settings still works, because html[data-accent="…"] in
+     css-base is a more specific selector than :root and wins over these. */
+  --ac:#e6e6e6;
+  --ac2:#8f8f8f;
+  --ac-tx:#eeeeee;
+  --ac-soft:rgba(255,255,255,.07);
+  --ac-line:rgba(255,255,255,.24);
+
+  /* --- status, and only status --- */
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+
+  /* --- geometry --- */
+  --r1:8px; --r2:10px; --r3:14px; --r4:18px; --r5:26px;
+  --sb:252px; --topbar:60px;
+
+  /* --- safe areas, named once and reused --- */
+  --safeT:env(safe-area-inset-top,0px);
+  --safeB:env(safe-area-inset-bottom,0px);
+  --safeL:env(safe-area-inset-left,0px);
+  --safeR:env(safe-area-inset-right,0px);
+  --barh:calc(var(--topbar) + var(--safeT));
+  --stick:calc(var(--barh) + 14px);
+
+  /* --- motion --- */
+  --ease:cubic-bezier(.22,.78,.26,1);
+  --t1:.16s; --t2:.26s; --t3:.42s;
+
+  /* --- elevation: soft shadow, never a glow --- */
+  --sh1:0 1px 2px rgba(0,0,0,.5);
+  --sh2:0 10px 30px -14px rgba(0,0,0,.85);
+  --sh3:0 28px 70px -22px rgba(0,0,0,.92);
+
+  /* --- the inner highlight that gives a graphite surface its top edge --- */
+  --lip:inset 0 1px 0 rgba(255,255,255,.055);
+  --lip2:inset 0 1px 0 rgba(255,255,255,.09);
+
+  /* --- the dot field --- */
+  --dot:rgba(255,255,255,.9);
+
+  /* css-os is shared with Classic and reads three of Classic's token names.
+     Modern never defined them, so in desktop mode the start-menu search lost
+     its border, the headings lost their colour and a few hover transitions
+     were dropped outright. Giving them graphite values here fixes that
+     without touching the shared sheet. */
+  --bd:rgba(255,255,255,.12);
+  --muted:#999999;
+  --spring:cubic-bezier(.22,.78,.26,1);
+}
+
+/* The Default font choice gets a tighter, more geometric stack. The other
+   four choices are left exactly as css-base sets them, so the Font setting
+   keeps working — this selector only matches when the user has not picked
+   one of the alternatives. */
+html[data-design="modern"][data-font="default"]{
+  --ff:"Inter var",Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,
+       ui-sans-serif,system-ui,"Segoe UI Variable Display","Segoe UI",
+       Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+html{background:var(--bg)}
+body{background:transparent;letter-spacing:-.006em}
+

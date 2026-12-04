@@ -1,0 +1,26 @@
+/* ---------- 2 · page and background ---------- */
+/* the stage clips the section on its way out, so it can never add scroll
+   height or a sideways scrollbar for the instant it exists */
+.stage{overflow:clip;overflow-clip-margin:28px}
+/* the dot field: a page-tall clip around a canvas that only ever grows */
+#dotclip{position:absolute;top:0;left:0;z-index:0;width:100%;height:var(--docH,100%);overflow:hidden;pointer-events:none;contain:strict}
+#dots{height:var(--docH,100%)}
+html.nodots #dotclip,html.app-open #dotclip,html.os-mode #dotclip{display:none}
+/* quieter scenery: decoration, not competition */
+#dots{opacity:.5}
+.bgx{opacity:.5}
+html[data-season="off"] .bgx{opacity:.32}
+#fx{opacity:.78}
+#deco .dc{opacity:.22}
+#deco .hang{opacity:.8}
+body::after{opacity:.045}
+/* The ambient drift sits under the glass, and anything animating under a
+   backdrop-filter makes the browser re-blur it on every frame it moves. The
+   drift is a few percent over half a minute, so it now advances in small
+   steps — about eight a second — which looks identical on a soft gradient
+   and costs a fraction of the work. */
+.bgfx::after{animation:amb 38s steps(300,end) infinite alternate}
+html[data-fxlevel="subtle"] .bgfx::after{animation-duration:60s}
+/* anything covering the launcher stops the scenery behind it */
+html.covered .bgfx::after,html.covered #deco *,html.covered .feat .fi::after,html.covered .loadnote .ln-i svg{animation-play-state:paused!important}
+

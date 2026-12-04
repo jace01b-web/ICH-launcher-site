@@ -1,0 +1,48 @@
+/* ======================================================================
+   5 · SIDEBAR
+   ====================================================================== */
+.nav{
+  padding:18px 14px calc(14px + var(--safeB));padding-left:calc(14px + var(--safeL));
+  background:
+    radial-gradient(120% 40% at 0% 0%,color-mix(in srgb,var(--a) 10%,transparent),transparent 70%),
+    linear-gradient(180deg,rgba(17,17,28,.72),rgba(11,11,19,.64));
+  border-right:1px solid var(--glass-line);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.03),12px 0 40px -30px rgba(0,0,0,.9);
+}
+html[data-blur="off"] .nav{background:linear-gradient(180deg,#12121c,#0d0d15)}
+.brand{gap:12px;padding:6px 8px 22px}
+.brand .bi{
+  width:40px;height:40px;border-radius:13px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent),0 8px 24px -8px var(--ac-glow);
+}
+.brand b{font-size:14.5px;font-weight:650;letter-spacing:-.025em;color:#fff}
+.brand small{font-size:9.5px;letter-spacing:.16em;color:var(--ac-tx);opacity:.75}
+.nav .nlabel{color:var(--tx4);padding:12px 12px 8px}
+.tabs{gap:3px}
+.tabs button{
+  min-height:44px;gap:12px;padding:8px 10px;border-radius:13px;
+  font-size:13.5px;font-weight:520;color:var(--tx2);
+}
+.tabs button .ni{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);color:var(--tx3);
+  transition:background var(--t2) var(--ease),color var(--t1),border-color var(--t1),transform var(--t2) var(--spring),box-shadow var(--t2);
+}
+.tabs button .ni svg{width:16px;height:16px}
+.tabs button:hover{background:rgba(255,255,255,.04);color:#fff}
+.tabs button:hover .ni{color:var(--tx);border-color:var(--line3)}
+html[data-fxlevel="full"] .tabs button:hover .ni{transform:translateX(0) scale(1.06)}
+.tabs button.on{
+  color:#fff;border-color:color-mix(in srgb,var(--ac) 26%,transparent);
+  background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 17%,transparent),color-mix(in srgb,var(--ac) 4%,transparent) 70%);
+  box-shadow:var(--lip2),0 10px 26px -18px var(--ac-glow);
+}
+.tabs button.on .ni{background:var(--ac-grad);border-color:transparent;color:var(--ac-ink);box-shadow:0 6px 16px -6px var(--ac-glow),inset 0 1px 0 rgba(255,255,255,.3)}
+.ind{left:-14px;width:3px;border-radius:0 3px 3px 0;background:var(--ac);box-shadow:0 0 14px 1px var(--ac-glow)}
+.tabs.ready .ind{opacity:1}
+.tabs em{background:var(--ac-soft);border-color:var(--ac-line);color:var(--ac-tx)}
+.nav .nfoot{border-top:1px solid var(--line);gap:3px}
+.nbtn{border-radius:12px;color:var(--tx3)}
+.nbtn:hover{background:rgba(255,255,255,.045);border-color:var(--line2);color:#fff}
+.nbtn:hover svg{color:var(--ac-tx)}
+

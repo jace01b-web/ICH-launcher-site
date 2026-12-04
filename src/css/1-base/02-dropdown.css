@@ -1,0 +1,84 @@
+/* ======================================================================
+   CUSTOM DROPDOWN (.dd)
+   A replacement for <select>, because a native one cannot be styled: the
+   popup is drawn by the operating system, so it arrives grey and square in
+   the middle of a dark launcher and takes the theme with it.
+
+   The shape is a trigger button plus a panel, and the panel is appended to
+   <body> rather than nested in the trigger. That is deliberate: the controls
+   that use this sit inside .ctrl and .setrow, which are flex containers with
+   their own overflow and stacking, and a panel nested inside one of those
+   gets clipped by it or trapped under a later sibling. At the top level it
+   answers to nothing but its own z-index, and ddPlace() puts it where the
+   trigger is — above the trigger instead of below when there is not enough
+   room underneath, which is what makes the last row of Settings usable on a
+   short window.
+
+   Everything structural lives here in the base sheet so both designs get the
+   same behaviour and the same geometry; each design sheet then restyles the
+   surfaces, so the dropdown looks like it belongs to whichever one is on.
+   ====================================================================== */
+.dd{position:relative;display:inline-flex;min-width:0;max-width:100%}
+.dd-t{
+  display:inline-flex;align-items:center;gap:8px;width:100%;min-width:0;
+  height:34px;padding:0 10px 0 12px;border-radius:var(--r1);
+  background:var(--s2);border:1px solid var(--line2);color:var(--tx);
+  font-size:13.5px;font-weight:550;text-align:left;
+  transition:background var(--t1),border-color var(--t1),box-shadow var(--t1);
+}
+.dd-t:hover{background:var(--s3);border-color:var(--line3)}
+.dd-t .dd-lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-t .dd-cv{flex:none;width:13px;height:13px;color:var(--tx3);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--t2) var(--ease)}
+.dd.open .dd-t{border-color:var(--ac-line);box-shadow:0 0 0 3px var(--ac-soft)}
+.dd.open .dd-t .dd-cv{transform:rotate(180deg)}
+.dd-t .dd-sw{flex:none;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+
+/* the panel — one per document, moved and refilled rather than rebuilt */
+.dd-pop{
+  position:absolute;z-index:620;min-width:168px;max-width:min(92vw,360px);
+  padding:5px;border-radius:var(--r2);
+  background:var(--s2);border:1px solid var(--line2);box-shadow:var(--sh3);
+  max-height:min(62vh,360px);overflow:auto;overscroll-behavior:contain;
+  transform-origin:top center;
+}
+.dd-pop[hidden]{display:none}
+.dd-pop.up{transform-origin:bottom center}
+.dd-pop.in{animation:ddIn .15s var(--ease) both}
+.dd-pop.up.in{animation-name:ddInUp}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+@keyframes ddInUp{from{opacity:0;transform:translateY(6px) scale(.97)}}
+.dd-pop.out{opacity:0;transform:translateY(-4px) scale(.985);transition:opacity .12s ease,transform .12s ease}
+.dd-pop.up.out{transform:translateY(4px) scale(.985)}
+html[data-fxlevel="off"] .dd-pop.in{animation:none}
+html[data-fxlevel="off"] .dd-pop.out{transition:none}
+.dd-o{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:7px 9px;border-radius:var(--r1);
+  font-size:13.5px;font-weight:550;color:var(--tx2);text-align:left;
+  transition:background var(--t1),color var(--t1);
+}
+.dd-o .dd-ot{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-o .dd-sw{flex:none;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+/* The tick is always in the layout and only ever changes opacity, so picking
+   an option cannot shift the text of every row by its width. */
+.dd-o .dd-ck{flex:none;width:14px;height:14px;opacity:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dd-o:hover,.dd-o.cur{background:var(--s4);color:var(--tx)}
+.dd-o.on{color:var(--ac-tx)}
+.dd-o.on .dd-ck{opacity:1}
+.dd-o.on.cur,.dd-o.on:hover{background:var(--ac-soft)}
+.dd-sep{height:1px;margin:4px 6px;background:var(--line)}
+.dd-hd{padding:6px 9px 4px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)}
+@media(max-width:620px){.dd{width:100%}}
+.ccount{font-size:12px;color:var(--tx3);white-space:nowrap}
+
+/* proxies side list */
+.pxwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.pxside{position:sticky;top:calc(var(--topbar) + 14px);display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:var(--r3);background:var(--s1);border:1px solid var(--line)}
+.pxside h5{padding:6px 8px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.pxside button{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:var(--r1);font-size:13px;font-weight:550;color:var(--tx2);transition:background var(--t1),color var(--t1)}
+.pxside button:hover{background:var(--s2);color:var(--tx)}
+.pxside button.on{background:var(--s3);color:var(--tx)}
+.pxside em{flex:none;width:7px;height:7px;border-radius:50%}
+.pxside i{margin-left:auto;font-style:normal;font-size:11px;color:var(--tx3)}
+@media(max-width:860px){.pxwrap{grid-template-columns:1fr}.pxside{position:static;flex-direction:row;flex-wrap:wrap}.pxside h5{width:100%}}
+

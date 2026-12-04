@@ -1,0 +1,31 @@
+/* ---------- 11 · the ripple ----------
+   The wavefront takes the theme's light (--rip, written by rippleTint) and is
+   screened onto the background rather than painted over it, so it brightens
+   what is there instead of laying a white disc on top. The extra layer on
+   top is the specular arc: the same ring drawn a few percent off-centre and
+   clipped by the disc's own edge, so only its upper-left side shows — the
+   bright edge a curved, reflective surface has where the light hits it. */
+#wavefx .wf{
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(50% 50% at 46.6% 44.6%,transparent 89%,rgba(255,255,255,.3) 95.4%,rgba(255,255,255,.08) 97.6%,transparent 99.4%),
+    radial-gradient(closest-side circle,
+      rgba(var(--rip),.04) 0%,rgba(var(--rip),.048) 44%,rgba(var(--rip),.085) 62%,rgba(var(--rip),.012) 72%,
+      rgba(var(--rip),.14) 83%,rgba(var(--rip),.006) 89.5%,rgba(var(--rip),.24) 94%,rgba(var(--rip),.46) 96.6%,
+      rgba(var(--rip),.1) 99%,transparent 100%);
+}
+#wavefx .wf.w2{
+  background:
+    radial-gradient(50% 50% at 47.2% 45.2%,transparent 91%,rgba(255,255,255,.16) 96.4%,transparent 99.4%),
+    radial-gradient(closest-side circle,
+      rgba(var(--rip),.026) 0%,rgba(var(--rip),.03) 52%,rgba(var(--rip),.06) 68%,rgba(var(--rip),.008) 78%,
+      rgba(var(--rip),.095) 88%,rgba(var(--rip),.004) 92.5%,rgba(var(--rip),.23) 97.2%,rgba(var(--rip),.046) 99.3%,transparent 100%);
+}
+#wavefx .wf.w3{
+  background:radial-gradient(closest-side circle,
+      rgba(var(--rip),.02) 0%,rgba(var(--rip),.016) 60%,rgba(var(--rip),.042) 84%,rgba(var(--rip),.003) 93%,
+      rgba(var(--rip),.115) 98%,transparent 100%);
+}
+#dotglow{background:radial-gradient(closest-side circle,rgba(var(--rip),.085),rgba(var(--rip),.032) 36%,rgba(var(--rip),.009) 62%,transparent 78%)}
+html.covered #wavefx,html.covered #dotglow{visibility:hidden}
+

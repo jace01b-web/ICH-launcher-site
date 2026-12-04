@@ -1,0 +1,115 @@
+/* ======================================================================
+   4 · SHELL, SIDEBAR, DRAWER
+   ====================================================================== */
+.shell{
+  position:relative;z-index:1;display:grid;align-items:start;
+  grid-template-columns:var(--sb) minmax(0,1fr);
+  min-height:100vh;min-height:100dvh;
+}
+
+.nav{
+  position:sticky;top:0;align-self:start;z-index:120;
+  height:100vh;height:100dvh;
+  display:flex;flex-direction:column;gap:2px;
+  padding:18px 12px calc(12px + var(--safeB));
+  padding-left:calc(12px + var(--safeL));
+  background:linear-gradient(180deg,#121212,#0e0e0e 42%,#0d0d0d);
+  border-right:1px solid var(--line);
+  overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+
+/* brand */
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px;min-width:0}
+.brand .bi{
+  flex:none;width:34px;height:34px;border-radius:11px;overflow:hidden;
+  display:grid;place-items:center;background:#000;
+  box-shadow:0 0 0 1px var(--line2),0 0 0 4px rgba(255,255,255,.018);
+}
+.brand .bi svg,.brand .bi img{width:100%;height:100%;display:block}
+.brand .bt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.brand b{
+  font-size:13.5px;font-weight:600;letter-spacing:-.022em;color:#f2f2f2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand small{
+  font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tx4);
+}
+
+.nav .nlabel{
+  padding:16px 11px 7px;font-size:9.5px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--tx4);
+}
+.tabs{display:flex;flex-direction:column;gap:2px}
+.tabs button{
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;
+  min-height:42px;padding:9px 11px;border-radius:var(--r2);
+  font-size:13.5px;font-weight:500;letter-spacing:-.012em;color:var(--tx2);
+  border:1px solid transparent;
+  transition:background var(--t1),color var(--t1),border-color var(--t1);
+}
+.tabs button .ni{
+  flex:none;width:18px;height:18px;display:grid;place-items:center;color:var(--tx3);
+  transition:color var(--t1),transform var(--t2) var(--ease);
+}
+html[data-fxlevel="full"] .tabs button:hover .ni{transform:translateX(1px)}
+.tabs button .ni svg{
+  width:17px;height:17px;display:block;fill:none;stroke:currentColor;
+  stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+}
+.tabs button b{font-weight:inherit;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs button:hover{background:rgba(255,255,255,.035);color:var(--tx)}
+.tabs button:hover .ni{color:var(--tx2)}
+.tabs button.on{
+  background:var(--s3);color:#fff;
+  border-color:var(--line2);box-shadow:var(--lip),var(--sh1);
+}
+.tabs button.on .ni{color:#fff}
+/* The active marker is a single shared hairline (#ind) that slides between
+   items rather than one marker per button appearing and disappearing. It is
+   positioned by ind(); transform and height are the only things animated,
+   and it fades in on the first paint instead of sliding in from nowhere. */
+.tabs{position:relative}
+.ind{
+  display:block;position:absolute;left:-12px;top:0;width:2px;height:17px;
+  border-radius:0 2px 2px 0;background:var(--ac);opacity:0;
+  box-shadow:0 0 10px -2px var(--ac);
+  transform:translate3d(0,0,0);pointer-events:none;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),
+             height .4s cubic-bezier(.22,1,.36,1),
+             opacity .22s var(--ease);
+}
+.tabs.ready .ind{opacity:.9}
+html[data-fxlevel="off"] .ind{transition:none}
+@media(prefers-reduced-motion:reduce){.ind{transition:none}}
+.tabs em{
+  font-style:normal;font-size:10.5px;font-weight:600;min-width:19px;text-align:center;
+  padding:2px 6px;border-radius:7px;background:var(--s4);color:var(--tx2);
+  border:1px solid var(--line);
+}
+.tabs em:empty{display:none}
+
+.nav .nspace{flex:1;min-height:16px}
+.nav .nfoot{
+  display:flex;flex-direction:column;gap:2px;
+  padding-top:12px;margin-top:4px;border-top:1px solid var(--line);
+}
+.nbtn{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:40px;
+  padding:9px 11px;border-radius:var(--r2);
+  font-size:12.5px;font-weight:500;color:var(--tx3);
+  border:1px solid transparent;
+  transition:background var(--t1),color var(--t1),border-color var(--t1);
+}
+.nbtn svg{
+  flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;color:var(--tx4);
+  transition:color var(--t1);
+}
+.nbtn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbtn:hover{background:rgba(255,255,255,.035);color:var(--tx);border-color:var(--line)}
+.nbtn:hover svg{color:var(--tx2)}
+.nbtn s{margin-left:auto;text-decoration:none;flex:none}
+.nbtn kbd{background:var(--s3);border-color:var(--line2);color:var(--tx3)}
+

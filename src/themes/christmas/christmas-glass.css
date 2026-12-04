@@ -1,0 +1,15 @@
+/* Christmas: the glass catches red on one corner and green on the other */
+html[data-theme="xmas"]{
+  --lg-caustic:radial-gradient(120% 90% at 0% 0%,rgba(255,77,90,.15),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(61,220,132,.12),transparent 62%);
+}
+
+/* ---------- Christmas sidebar: a dark glass pane over the same scene ----------
+   The snow, stars, glow and snowy floor run the full width of the window, so the sidebar
+   simply sits on top of the one scene. Santa, the lights and the trees stay in the content area. */
+html.xm-side:not([data-blur="off"]) .nav{
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.035),rgba(255,255,255,0) 30%),
+    var(--lg-gloss),
+    linear-gradient(180deg,rgba(9,8,13,.84),rgba(5,8,9,.72) 58%,rgba(5,8,9,.52));
+}
+

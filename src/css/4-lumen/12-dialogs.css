@@ -1,0 +1,37 @@
+/* ======================================================================
+   12 · DIALOGS AND FLOATING UI
+   ====================================================================== */
+.modal-bg{background:radial-gradient(120% 90% at 50% 30%,rgba(8,8,14,.55),rgba(4,4,8,.82))}
+html[data-blur="high"] .modal-bg.show{-webkit-backdrop-filter:blur(8px) saturate(120%);backdrop-filter:blur(8px) saturate(120%)}
+.modal{
+  border-radius:26px;padding:26px;
+  background:radial-gradient(400px 200px at 0% 0%,color-mix(in srgb,var(--ac) 12%,transparent),transparent 70%),var(--glass-bg2);
+  border:1px solid var(--glass-line);box-shadow:var(--lip2),0 40px 100px -30px rgba(0,0,0,.95);
+}
+.modal .mi{width:46px;height:46px;border-radius:15px;background:var(--ac-soft);border-color:var(--ac-line);color:var(--ac-tx);box-shadow:0 10px 24px -12px var(--ac-glow)}
+.modal .m-x{border-radius:50%;background:rgba(255,255,255,.05);border-color:var(--line2)}
+.modal h2{font-size:19px;font-weight:650}
+html[data-fxlevel="full"] .modal-bg.show .modal{animation:mIn .38s var(--spring) both}
+html[data-fxlevel="subtle"] .modal-bg.show .modal{animation:mIn .2s var(--ease) both}
+html[data-fxlevel="full"] .modal-bg.show,html[data-fxlevel="subtle"] .modal-bg.show{animation:bgIn .22s ease both}
+@keyframes mIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes bgIn{from{opacity:0}}
+.modal-bg.closing{animation:bgOut .17s ease forwards!important}
+.modal-bg.closing .modal{animation:mOut .17s var(--ease) forwards!important}
+@keyframes bgOut{to{opacity:0}}
+@keyframes mOut{to{opacity:0;transform:translateY(8px) scale(.97)}}
+.mode-status{border-radius:14px;background:rgba(255,255,255,.04)}
+.mode-status button{background:var(--ac-grad);color:var(--ac-ink)}
+.spinr{border-color:rgba(255,255,255,.12);border-top-color:var(--ac)}
+
+.toast{border-radius:14px;background:var(--glass-bg2);border:1px solid var(--glass-line);box-shadow:var(--lip2),0 18px 40px -16px rgba(0,0,0,.9)}
+.toast.load i{background:var(--ac)}
+html[data-fxlevel="full"] .toast{animation:toastIn .42s var(--spring),tout .25s ease 2.9s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.95)}}
+.trouble{border-radius:18px;background:var(--glass-bg2);border:1px solid var(--glass-line)}
+.totop{border-radius:13px;background:var(--glass-bg2);border-color:var(--glass-line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#timeChip{background:var(--glass-bg);border-color:var(--glass-line)}
+#timePop{position:absolute;border-radius:20px;background:var(--glass-bg2);border:1px solid var(--glass-line)}
+.tp-opt[aria-checked="true"] i{background:var(--ac-grad)}
+.tp-chips button.on{background:var(--ac-soft);border-color:var(--ac-line)}
+

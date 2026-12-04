@@ -1,0 +1,96 @@
+/* ---------- viewer ----------
+   --vbar is the toolbar's real height, written by the script after layout.
+   The loading screen and the blocked panel are positioned from it, so they
+   start exactly under the bar at any font size, in either design, and on a
+   phone where the bar wraps to two rows. It used to be a hardcoded 44px,
+   which was right in Modern on a desktop and wrong everywhere else. */
+#viewer{position:fixed;inset:0;z-index:300;display:none;flex-direction:column;background:#06060a;--vbar:46px}
+#viewer.show{display:flex}
+.vbar{flex:none;display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--s1);border-bottom:1px solid var(--line)}
+.vbar .vt{flex:1;min-width:0;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.vbar .vt .vt-ic{
+  flex:none;width:24px;height:24px;border-radius:7px;overflow:hidden;
+  display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:-.02em;
+  background:var(--s3);color:var(--tx2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+}
+.vbar .vt .vt-ic img,.vbar .vt .vt-ic svg{width:100%;height:100%;display:block}
+.vbar .vt .vt-tx{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.vbar .vt b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar .vt small{font-size:10.5px;font-weight:500;color:var(--tx3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar .vt small:empty{display:none}
+.vb-more{flex:none;display:inline-flex}
+.vb-more .dd-t{height:30px;padding:0 8px;border-radius:8px;background:var(--s3);border:0;box-shadow:none}
+.vb-more .dd-t:hover{background:var(--s4)}
+.vb-more .dd-t .dd-lb{display:none}
+.vb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;background:var(--s3);font-size:12.5px;font-weight:600;color:var(--tx2);white-space:nowrap;transition:background var(--t1),color var(--t1)}
+.vb svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vb:hover{background:var(--s4);color:var(--tx)}
+.vb.cl{background:var(--ac);color:#fff}
+.vb.cl:hover{background:color-mix(in srgb,var(--ac) 88%,#fff)}
+#viewer iframe{flex:1;width:100%;border:0;background:#fff}
+#viewer.bare .vbar{display:none}
+#viewer .vexit{display:none;position:absolute;top:9px;right:9px;z-index:4;background:rgba(0,0,0,.7)}
+#viewer.bare .vexit{display:inline-flex}
+.vload{position:absolute;left:0;right:0;top:var(--vbar,46px);bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#06060a;color:var(--tx2);font-size:13px;font-weight:550;transition:opacity .2s;pointer-events:none}
+#viewer.bare .vload{top:0}
+/* The loading screen stops taking clicks the moment the app behind it is
+   up, as well as fading — opacity alone would leave an invisible sheet over
+   the game. */
+#viewer.loaded .vload{visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+/* The loading panel takes clicks again when it is carrying buttons, which it
+   does only when something has gone wrong and there is a choice to make. */
+.vload:has(.vl-act:not(:empty)){pointer-events:auto}
+
+/* the escape hatch */
+.vhint{
+  position:absolute;left:50%;bottom:calc(16px + var(--safeB));z-index:6;
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 14px;border-radius:999px;
+  background:rgba(14,14,18,.92);border:1px solid var(--line3);
+  box-shadow:0 18px 44px -12px rgba(0,0,0,.8);
+  font-size:12.5px;font-weight:550;color:var(--tx2);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  animation:vhIn .3s var(--ease) both;
+  max-width:calc(100% - 24px);
+}
+@keyframes vhIn{from{opacity:0;transform:translate(-50%,10px)}}
+.vhint[hidden]{display:none}
+.vhint.out{opacity:0;transform:translate(-50%,8px);transition:opacity .25s,transform .25s}
+.vhint-x{
+  flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  color:var(--tx3);background:transparent;
+}
+.vhint-x:hover{background:var(--s4);color:var(--tx)}
+.vhint-x svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:480px){.vhint{font-size:12px;gap:8px;padding:7px 7px 7px 12px}}
+/* the loading screen's shape, shared by both designs so Classic gets a
+   sensible layout too; Modern restyles the surfaces on top of this */
+.vl-box{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(360px,calc(100vw - 48px));text-align:center}
+.vl-box b{font-size:15px;font-weight:600}
+.vl-box small{font-size:12.5px;line-height:1.55;font-weight:500;opacity:.85}
+.vl-bar{position:relative;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.vl-bar[hidden]{display:none}
+.vl-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:var(--ac);transition:width .35s ease}
+.vl-bar.ind i{width:38%;animation:vlSweep 1.25s ease-in-out infinite;transition:none}
+@keyframes vlSweep{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+.vl-slow[hidden]{display:none}
+.vl-act{display:flex;gap:8px;pointer-events:auto}
+.vl-act:empty{display:none}
+#viewer.loaded .vload{opacity:0}
+.vload .spinr{width:28px;height:28px;border-width:3px}
+@media(max-width:620px){.vb .lb{display:none}.vb{padding:0 9px}}
+
+/* main hub full-screen frame */
+#appFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2000;background:var(--bg);display:block;opacity:0;transition:opacity .3s ease}
+#appFrame.show{opacity:1}
+html.app-open .shell,html.app-open .bgfx,html.app-open .toasts,html.app-open .modal-bg{display:none!important}
+html.app-open,html.app-open body{overflow:hidden}
+.appbar{position:fixed;z-index:2147482000;top:9px;right:9px;display:flex;gap:5px;padding:5px;border-radius:11px;background:rgba(10,10,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);opacity:.4;transition:opacity var(--t1)}
+.appbar:hover,.appbar:focus-within{opacity:1}
+.appbar button{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:7px;background:var(--s3);color:var(--tx);font-size:12px;font-weight:600;white-space:nowrap}
+.appbar button:hover{background:var(--s4)}
+.appbar .x{background:var(--ac);color:#fff}
+.appbar svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.appbar button span{display:none}.appbar button{padding:0 8px}}
+

@@ -1,0 +1,81 @@
+/* ======================================================================
+   15 · EFFECTS LEVELS
+   The Off / Subtle / Full setting is honoured everywhere. Off means no
+   motion at all and no pointer lighting; Subtle keeps transitions and the
+   section fade; Full adds the lift and the scale on hover.
+   ====================================================================== */
+/* ----------------------------------------------------------------------
+   SECTION TRANSITIONS — direction aware, and never in the way.
+
+   The incoming section is shown and made interactive immediately; only its
+   opacity and a few pixels of travel are animated. Navigation therefore
+   never waits for an animation to finish, which is what keeps rapid tab
+   switching from feeling laggy or leaving a button dead.
+
+   The outgoing section is lifted out of the flow onto an absolutely
+   positioned layer and faded away over a shorter beat, so the two never
+   fight over layout and the page cannot grow a scrollbar mid-transition.
+   It is pointer-events:none the whole time it is on screen.
+
+   --sx is the direction, set on .stage by go(): +1 moving forward through
+   the navigation, -1 moving back. The new section comes in from that side
+   and the old one leaves towards the other, which is what makes the two
+   read as one movement rather than two unrelated fades. --mv is how far,
+   and it is the effects level that decides.
+   ---------------------------------------------------------------------- */
+.sv.on{animation:none}
+.sv.leaving{display:none}           /* Off: swapped instantly, no layer */
+
+html[data-fxlevel="subtle"]{--mv:9px}
+html[data-fxlevel="full"]{--mv:26px}
+
+html[data-fxlevel="subtle"] .sv.on{animation:mvin .32s cubic-bezier(.22,1,.36,1) both}
+html[data-fxlevel="full"] .sv.on{animation:mvin .5s cubic-bezier(.17,.89,.26,1) both}
+
+html[data-fxlevel="subtle"] .sv.leaving,
+html[data-fxlevel="full"] .sv.leaving{
+  display:block;position:absolute;pointer-events:none;
+  /* left/right/top are written inline by go() from the stage's own padding,
+     because an absolutely positioned child is laid out against the padding
+     box and would otherwise sit a padding's width out of place. */
+  animation:mvout .24s cubic-bezier(.4,0,.6,1) forwards;
+}
+@keyframes mvin{
+  from{opacity:0;transform:translate3d(calc(var(--sx,1) * var(--mv,16px)),0,0) scale(.994)}
+}
+@keyframes mvout{
+  to{opacity:0;transform:translate3d(calc(var(--sx,1) * var(--mv,16px) * -1),0,0) scale(.994)}
+}
+/* On Full the section's own blocks arrive a beat behind the section, which
+   is the difference between a page that slides in and a page that assembles.
+   Three steps only, and all of them on transform and opacity, so it is a
+   compositor animation and the stagger costs nothing. The home hero is left
+   out: it has its own entrance, and two would collide. */
+html[data-fxlevel="full"] .sv.on>.ph,
+html[data-fxlevel="full"] .sv.on>.sec-h{animation:mvrise .52s cubic-bezier(.17,.89,.26,1) .04s both}
+html[data-fxlevel="full"] .sv.on>.ctrl,
+html[data-fxlevel="full"] .sv.on>.feat{animation:mvrise .52s cubic-bezier(.17,.89,.26,1) .09s both}
+html[data-fxlevel="full"] .sv.on>.grid,
+html[data-fxlevel="full"] .sv.on>.tiles,
+html[data-fxlevel="full"] .sv.on>.feats,
+html[data-fxlevel="full"] .sv.on>.setwrap,
+html[data-fxlevel="full"] .sv.on>.pxwrap{animation:mvrise .52s cubic-bezier(.17,.89,.26,1) .14s both}
+html[data-fxlevel="full"] #s-home.on>*{animation:none}
+@keyframes mvrise{from{opacity:0;transform:translate3d(0,11px,0)}}
+@media(prefers-reduced-motion:reduce){
+  .sv.on,.sv.on>*{animation:none!important}
+  .sv.leaving{display:none!important}
+}
+/* vin stays: the settings panes, the modals and the search dropdown use it. */
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+html[data-fxlevel="off"] .bgfx::after{animation:none}
+html[data-fxlevel="off"] #dotglow,html[data-fxlevel="off"] #wavefx{display:none}
+html[data-fxlevel="off"] .card::after,
+html[data-fxlevel="off"] .a-card::after,
+html[data-fxlevel="off"] .feat::after{display:none}
+html.page-hidden .bgfx::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .bgfx::after{animation:none}
+  #dotglow,#wavefx{display:none}
+}
+

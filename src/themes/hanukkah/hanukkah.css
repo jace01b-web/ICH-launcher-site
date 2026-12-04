@@ -1,0 +1,222 @@
+/* ======================================================================
+   HANUKKAH
+   A night over an old stone city: stars and the odd shooting star, a wire of
+   lights with Stars of David and dreidels hanging from it, menorahs in the
+   windows, a spinning dreidel and gelt on the ground, and a gold menorah that
+   lights tonight's candles one by one. Markup: themes/hanukkah/hanukkah.js.
+
+   The sky, the city and the rising light run under the sidebar too (it is a
+   dark glass pane over the one scene); the wire, ornaments, shooting stars,
+   dreidels and menorah stay in the content area (.hk-c).
+   Prefix: hk-. Everything animates transform / opacity only.
+   ====================================================================== */
+.hk-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:paint;animation:hkIn 1.2s var(--ease-out,ease) both}
+@keyframes hkIn{from{opacity:0}to{opacity:1}}
+
+/* ---------- sky ---------- */
+.hk-sky{position:absolute;inset:0;background:
+  radial-gradient(70% 45% at 50% -8%,rgba(77,140,255,.2),transparent 70%),
+  radial-gradient(50% 40% at 92% 6%,rgba(120,110,255,.12),transparent 70%),
+  linear-gradient(180deg,rgba(3,8,26,.35),rgba(3,8,26,0) 45%)}
+.hk-stars{position:absolute;inset:0 0 34% 0;background-size:640px 380px;background-image:
+  radial-gradient(1.5px 1.5px at 40px 50px,#fff,transparent),radial-gradient(1px 1px at 120px 140px,#dbe9ff,transparent),
+  radial-gradient(1.2px 1.2px at 210px 30px,#fff,transparent),radial-gradient(1px 1px at 300px 210px,#fff,transparent),
+  radial-gradient(1.7px 1.7px at 380px 90px,#fff3d6,transparent),radial-gradient(1px 1px at 470px 260px,#dbe9ff,transparent),
+  radial-gradient(1.3px 1.3px at 540px 160px,#fff,transparent),radial-gradient(1px 1px at 600px 320px,#fff,transparent),
+  radial-gradient(1px 1px at 90px 300px,#fff,transparent),radial-gradient(1.2px 1.2px at 250px 330px,#cfe0ff,transparent);
+  opacity:.75;animation:hkTw 6s ease-in-out infinite}
+.hk-stars.b{background-size:900px 520px;background-position:160px 80px;opacity:.5;animation-duration:9s;animation-delay:-3s}
+@keyframes hkTw{0%,100%{opacity:.3}50%{opacity:.85}}
+/* a faint band of light across the sky, drifting very slowly */
+.hk-band{position:absolute;left:-20%;right:-20%;top:2%;height:42%;filter:blur(50px);opacity:.28;transform:rotate(-9deg);
+  background:linear-gradient(90deg,transparent 6%,rgba(90,150,255,.45) 30%,rgba(190,210,255,.35) 50%,rgba(130,110,255,.3) 70%,transparent 94%);
+  animation:hkBand 40s ease-in-out infinite alternate}
+@keyframes hkBand{from{translate:-4% 0}to{translate:4% 2%}}
+/* four-point glints: two crossed beams and a soft core */
+.hk-gs{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);animation:hkGlint 4.6s ease-in-out var(--d) infinite}
+.hk-gs::before,.hk-gs::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 0,rgba(255,255,255,.9) 50%,transparent 100%) center/100% 1.4px no-repeat,
+  linear-gradient(0deg,transparent 0,rgba(255,255,255,.9) 50%,transparent 100%) center/1.4px 100% no-repeat}
+.hk-gs::after{background:radial-gradient(circle,#fff 0 9%,rgba(160,200,255,.55) 20%,transparent 46%);filter:blur(.3px)}
+@keyframes hkGlint{0%,100%{opacity:.35;scale:.55;rotate:0deg}50%{opacity:1;scale:1;rotate:45deg}}
+
+/* shooting stars: a bright head with a fading tail, each on its own long loop */
+.hk-ss{position:absolute;width:150px;height:2px;border-radius:2px;opacity:0;rotate:22deg;transform-origin:100% 50%;
+  background:linear-gradient(90deg,transparent,rgba(170,205,255,.45) 60%,#fff);filter:drop-shadow(0 0 6px rgba(170,205,255,.9));
+  animation:hkShoot 13s linear infinite}
+.hk-ss::after{content:"";position:absolute;right:-2px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(190,220,255,.9)}
+.hk-ss.s0{left:18%;top:9%;animation-delay:3s}
+.hk-ss.s1{left:52%;top:5%;animation-duration:19s;animation-delay:9s}
+.hk-ss.s2{left:34%;top:20%;animation-duration:27s;animation-delay:16s;width:110px}
+@keyframes hkShoot{0%{opacity:0;translate:0 0}1%{opacity:1}7%{opacity:0;translate:430px 174px}100%{opacity:0;translate:430px 174px}}
+
+/* ---------- the city ---------- */
+.hk-horizon{position:absolute;left:0;right:0;bottom:0;height:46vh;background:
+  radial-gradient(55% 60% at 70% 100%,rgba(255,180,90,.16),transparent 70%),
+  radial-gradient(60% 50% at 25% 100%,rgba(255,200,120,.1),transparent 70%),
+  linear-gradient(180deg,transparent,rgba(40,80,170,.14))}
+.hk-city{position:absolute;left:0;bottom:0;width:100%;height:36vh;min-height:190px;max-height:360px;display:block}
+.hk-far{opacity:.6}
+/* lit windows flicker out of step, the glow behind them breathes with them */
+.hk-wg{animation:hkWin 7s ease-in-out infinite}
+.hk-wg.w1{animation-duration:9s;animation-delay:-2s}
+.hk-wg.w2{animation-duration:11s;animation-delay:-5s}
+.hk-wg.w3{animation-duration:13s;animation-delay:-7s}
+.hk-glows{animation:hkGlowB 6s ease-in-out infinite alternate}
+@keyframes hkWin{0%,100%{opacity:1}40%{opacity:.74}55%{opacity:1}80%{opacity:.84}}
+@keyframes hkGlowB{from{opacity:.8}to{opacity:1}}
+.hk-rib{fill:none;stroke:rgba(170,200,255,.22);stroke-width:.8}
+.hk-mw{animation:hkWin 3.4s ease-in-out var(--d) infinite}
+.hk-fog{animation:hkFog 60s linear infinite alternate}
+@keyframes hkFog{from{transform:translateX(-120px)}to{transform:translateX(120px)}}
+.hk-lan{animation:hkLan 2.8s ease-in-out var(--d) infinite}
+@keyframes hkLan{0%,100%{opacity:1}30%{opacity:.82}55%{opacity:.95}75%{opacity:.78}}
+.hk-pf{transform-box:fill-box;transform-origin:50% 80%;animation:hkPf 1.6s ease-in-out calc(var(--i) * -.3s) infinite}
+@keyframes hkPf{0%,100%{transform:scale(1,1)}35%{transform:scale(.92,1.1)}70%{transform:scale(1.05,.94)}}
+/* roof-to-roof strings of lights and the menorahs on the roofs */
+.hk-sb{animation:hkBulb 3.2s ease-in-out infinite}
+.hk-sb.b1{animation-delay:-1.1s;animation-duration:2.7s}
+.hk-sb.b2{animation-delay:-2.2s;animation-duration:3.8s}
+.hk-rm{animation:hkLan 2.6s ease-in-out var(--d) infinite}
+/* sky lanterns: a warm paper body with a flame inside, rising and drifting */
+.hk-sls{position:absolute;inset:0;overflow:hidden}
+.hk-sl{position:absolute;bottom:12vh;width:var(--s);height:calc(var(--s) * 1.3);opacity:0;border-radius:42% 42% 30% 30% / 55% 55% 28% 28%;
+  background:radial-gradient(60% 45% at 50% 78%,#fff3c4,#ffb24a 45%,#d9652a 100%);
+  box-shadow:0 0 calc(var(--s) * 1.4) calc(var(--s) * .3) rgba(255,170,70,.45);
+  animation:hkSl var(--d) linear var(--t) infinite}
+.hk-sl::after{content:"";position:absolute;left:30%;right:30%;bottom:-8%;height:10%;border-radius:2px;background:rgba(90,40,10,.7)}
+@keyframes hkSl{
+  0%{opacity:0;transform:translate(0,0) scale(1)}
+  8%{opacity:.95}
+  50%{transform:translate(calc(var(--dx) * .6),-34vh) scale(.82)}
+  80%{opacity:.7}
+  100%{opacity:0;transform:translate(var(--dx),-62vh) scale(.6)}}
+@media(max-width:700px){.hk-sl.hk-x{display:none}}
+html[data-fxlevel="off"] .hk-sls,html[data-fxlevel="subtle"] .hk-sl.hk-x{display:none}
+@media(prefers-reduced-motion:reduce){html:not(.fx-override) .hk-sls{display:none}}
+/* light rising from the city, warm motes on two slow layers. One rise is exactly
+   one tile, so the pattern lands on itself and the loop has no seam. */
+.hk-mt{position:absolute;left:-40px;right:-40px;top:30%;bottom:calc(var(--th) * -1);background-repeat:repeat;will-change:transform;
+  animation:hkRise var(--rd) linear infinite,hkSway var(--sd) ease-in-out infinite alternate}
+.hk-mt.m1{--th:300px;--rd:14s;--sd:7s;background-size:360px 300px;opacity:.6;background-image:
+  radial-gradient(2px 2px at 30px 40px,rgba(255,214,140,.95),transparent),radial-gradient(1.5px 1.5px at 140px 210px,rgba(255,236,190,.9),transparent),
+  radial-gradient(2px 2px at 250px 120px,rgba(255,200,120,.9),transparent),radial-gradient(1.4px 1.4px at 320px 260px,rgba(190,215,255,.9),transparent)}
+.hk-mt.m2{--th:420px;--rd:22s;--sd:11s;background-size:520px 420px;opacity:.4;filter:blur(.6px);background-image:
+  radial-gradient(3px 3px at 80px 90px,rgba(255,214,140,.8),transparent),radial-gradient(2.5px 2.5px at 330px 300px,rgba(170,205,255,.8),transparent),
+  radial-gradient(2.5px 2.5px at 460px 40px,rgba(255,230,170,.8),transparent)}
+@keyframes hkRise{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(var(--th) * -1),0)}}
+@keyframes hkSway{from{translate:-14px 0}to{translate:14px 0}}
+.hk-vig{position:absolute;inset:0;box-shadow:inset 0 0 140px 20px rgba(2,6,22,.55),inset 0 0 40px rgba(120,170,255,.05)}
+
+/* ---------- the content area: wire, ornaments, ground ---------- */
+.hk-c{position:absolute;inset:0 0 0 var(--sb,0px);overflow:hidden;contain:paint}
+.hk-wire{position:absolute;left:0;right:0;top:calc(var(--barh,64px) - 10px);height:40px;opacity:.95;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.hk-wire svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hk-b{position:absolute;width:6px;height:6px;margin:-1px 0 0 -3px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 0 25%,var(--lc) 60%);
+  box-shadow:0 0 10px 3px color-mix(in srgb,var(--lc) 75%,transparent);animation:hkBulb 3s ease-in-out var(--ld) infinite}
+@keyframes hkBulb{0%,100%{opacity:1}50%{opacity:.35}}
+.hk-o{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:hkSwing 5.4s ease-in-out infinite}
+.hk-o u{display:block;width:1px;height:calc(var(--l) + var(--barh,64px) - 8px);background:linear-gradient(rgba(220,232,255,.15),rgba(220,232,255,.5))}
+.hk-o b{display:block;width:var(--s);height:var(--s);margin-top:-2px;filter:drop-shadow(0 0 10px rgba(110,170,255,.65)) drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.hk-o b svg{display:block;width:100%;height:100%;overflow:visible;animation:hkTurn 7s ease-in-out infinite}
+.hk-o.dr b{width:20px;height:auto;filter:drop-shadow(0 0 8px rgba(255,210,122,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.hk-o.dr b svg{height:auto;animation:none}
+@keyframes hkSwing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+/* the stars catch the light as they turn */
+@keyframes hkTurn{0%,100%{scale:1 1}50%{scale:.82 1}}
+
+/* ---------- the still life ----------
+   Sits in the empty top-right of the home screen, under the wire. Every piece
+   is placed in percentages of .hk-still, so the group scales as one. */
+.hk-still{position:absolute;right:3.2%;top:calc(var(--barh,64px) + 30px);width:clamp(250px,25vw,370px);aspect-ratio:370/215;transition:opacity .45s ease,translate .45s ease}
+/* once the page scrolls, the cards pass through that corner, so the still life steps out of their way */
+html.scrolled .hk-still{opacity:0;translate:0 -14px}
+.hk-pool{position:absolute;left:-8%;right:-6%;bottom:-7%;height:30%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,200,110,calc(.1 + var(--night,8) * .025)),rgba(255,170,80,.05) 60%,transparent)}
+.hk-pool::after{content:"";position:absolute;left:12%;right:4%;top:46%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,225,160,.35),transparent)}
+
+/* the menorah */
+.hk-men{position:absolute;right:0;bottom:0;width:58%}
+.hk-men svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.hk-mglow{position:absolute;left:-40%;right:-40%;top:-38%;height:90%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,196,100,calc(.05 + var(--lit) * .028)),rgba(255,170,80,calc(.015 + var(--lit) * .01)) 55%,transparent);
+  animation:hkPool 4s ease-in-out infinite alternate}
+@keyframes hkPool{from{opacity:.8}to{opacity:1}}
+/* each flame catches in turn: the shamash first, then tonight's candles, newest first */
+.hk-fl{opacity:0;animation:hkIgnite .6s ease-out calc(.7s + var(--i) * .5s) forwards}
+.hk-fx{transform-box:fill-box;transform-origin:50% 100%;scale:.15;animation:hkGrow .7s cubic-bezier(.3,1.6,.5,1) calc(.7s + var(--i) * .5s) forwards}
+.hk-fk{transform-box:fill-box;transform-origin:50% 100%;animation:hkFlick 1.7s ease-in-out calc(var(--i) * -.41s) infinite}
+.hk-fg{transform-box:fill-box;transform-origin:50% 50%;animation:hkHalo 2.4s ease-in-out calc(var(--i) * -.6s) infinite}
+@keyframes hkIgnite{to{opacity:1}}
+@keyframes hkGrow{to{scale:1}}
+@keyframes hkFlick{
+  0%,100%{transform:scale(1,1) skewX(0)}
+  20%{transform:scale(.96,1.07) skewX(2.5deg)}
+  45%{transform:scale(1.03,.94) skewX(-1.5deg)}
+  70%{transform:scale(.98,1.04) skewX(-3deg)}
+  85%{transform:scale(1.02,.98) skewX(1deg)}}
+@keyframes hkHalo{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+
+/* the dreidels */
+.hk-dr{position:absolute;bottom:0}
+.hk-dr.d1{left:45%;width:11.5%}
+.hk-dr.d2{left:-3%;width:23%;bottom:-1%}
+.hk-drw svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 10px rgba(77,155,255,.35)) drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.hk-drw{transform-origin:50% 96%;animation:hkWob 1.3s ease-in-out infinite}
+.hk-fc{animation:hkSpin .42s linear infinite}
+@keyframes hkSpin{to{transform:translateX(-160px)}}
+@keyframes hkWob{0%,100%{transform:rotate(-6deg) translateX(-2px)}25%{transform:rotate(0) translateX(0)}50%{transform:rotate(6deg) translateX(2px)}75%{transform:rotate(0) translateX(0)}}
+.hk-drsh{position:absolute;left:50%;bottom:-5%;width:80%;height:9px;margin-left:-40%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);animation:hkShadow 1.3s ease-in-out infinite}
+@keyframes hkShadow{0%,50%,100%{scale:1 1}25%,75%{scale:.78 1}}
+.hk-dr.d2 .hk-drw,.hk-dr.d2 .hk-fc,.hk-dr.d2 .hk-drsh{animation:none}
+.hk-dr.d2 .hk-drsh{left:4%;width:96%;margin-left:0;bottom:-6%}
+/* the gelt */
+.hk-gelt{position:absolute;left:17%;bottom:-2%;width:31%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5)) drop-shadow(0 0 12px rgba(255,200,100,.25))}
+.hk-gl{transform-box:fill-box;transform-origin:50% 50%;animation:hkSpark 3.9s ease-in-out var(--d) infinite}
+@keyframes hkSpark{0%,70%,100%{opacity:0;scale:.3}80%{opacity:1;scale:1}}
+
+/* ---------- smaller screens ---------- */
+@media(max-width:1000px){
+  .hk-still{width:230px;right:3%}
+  .hk-ss.s2,.hk-o:nth-of-type(n+6){display:none}
+}
+/* phones: the heading fills the width, so only the menorah stays, small and quiet */
+@media(max-width:600px){
+  .hk-still{width:112px;aspect-ratio:300/280;top:calc(var(--barh,64px) + 12px);right:4%;opacity:.8}
+  .hk-pool{bottom:-10%}
+  .hk-dr,.hk-gelt{display:none}
+  .hk-men{width:100%}
+  .hk-o:nth-of-type(n+5){display:none}
+  .hk-city{height:22vh;min-height:120px}
+}
+
+/* ---------- effects levels, reduced motion, covered ---------- */
+html[data-fxlevel="subtle"] .hk-mt.m2,html[data-fxlevel="subtle"] .hk-ss,html[data-fxlevel="subtle"] .hk-gl{display:none}
+html[data-fxlevel="off"] .hk-deco,html[data-fxlevel="off"] .hk-deco *{animation:none!important}
+html[data-fxlevel="off"] .hk-ss,html[data-fxlevel="off"] .hk-mt,html[data-fxlevel="off"] .hk-gl{display:none}
+html[data-fxlevel="subtle"] .hk-fog{animation:none}
+/* with motion off the flames are simply lit */
+html[data-fxlevel="off"] .hk-fl{opacity:1}
+html[data-fxlevel="off"] .hk-fx{scale:1}
+@media(prefers-reduced-motion:reduce){
+  html:not(.fx-override) .hk-deco,html:not(.fx-override) .hk-deco *{animation:none!important}
+  html:not(.fx-override) .hk-ss,html:not(.fx-override) .hk-mt{display:none}
+  html:not(.fx-override) .hk-fl{opacity:1}
+  html:not(.fx-override) .hk-fx{scale:1}
+}
+html.covered .hk-deco *{animation-play-state:paused!important}
+
+/* ---------- the interface picks it up too ---------- */
+/* glass catches blue on one corner and candlelight on the other */
+html[data-theme="hanukkah"]{
+  --lg-caustic:radial-gradient(120% 90% at 0% 0%,rgba(77,155,255,.16),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(255,196,100,.1),transparent 62%);
+}
+html[data-theme="hanukkah"] .feat{box-shadow:var(--lg-edge2),0 44px 96px -44px rgba(0,0,0,.95),0 0 60px -20px rgba(77,155,255,.38),0 30px 70px -48px rgba(255,196,100,.4)}
+html[data-theme="hanukkah"] .card:hover{box-shadow:var(--lg-edge2),0 22px 44px -22px rgba(0,0,0,.9),0 0 34px -12px rgba(255,200,110,.45)}
+/* the sidebar: a dark blue glass pane over the same night */
+html.hk-side:not([data-blur="off"]) .nav{
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.035),rgba(255,255,255,0) 30%),
+    var(--lg-gloss),
+    linear-gradient(180deg,rgba(6,10,28,.86),rgba(5,10,30,.74) 58%,rgba(5,10,30,.55));
+}

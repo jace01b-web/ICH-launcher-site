@@ -1,0 +1,474 @@
+/* ===================== LOOK SETTINGS ===================== */
+const LOOKS={ui:'glass',rad:'normal',blur:'high',den:'comfy',font:'default',bg:'normal',layout:'cards'};
+function applyLook(){
+  Object.keys(LOOKS).forEach(k=>{ROOT.dataset[k]=store.get('look.'+k,LOOKS[k])});
+  ROOT.classList.toggle('no-signs',store.get('signs',true)===false);
+}
+const lookGet=k=>store.get('look.'+k,LOOKS[k]);
+const lookSet=(k,v)=>{store.set('look.'+k,v);applyLook()};
+
+/* ===================== SETTINGS ===================== */
+const SETCATS=[
+  ['appearance','palette','Appearance'],
+  ['themes','spark','Themes'],
+  ['effects','zap','Effects'],
+  ['behavior','rocket','Launcher Behavior'],
+  ['privacy','shield','Privacy & Quick Pause'],
+  ['clock','clock','Clock & Time'],
+  ['desktop','monitor','Desktop Mode'],
+  ['personal','user','Personalization'],
+  ['advanced','wrench','Advanced'],
+  ['about','info','About']
+];
+let setCat=store.get('setCat','appearance');
+const row=(title,desc,ctl,extra)=>'<div class="setrow'+(extra||'')+'"><span class="lbl"><b>'+title+'</b>'+(desc?'<small>'+desc+'</small>':'')+'</span><span class="ctl">'+ctl+'</span></div>';
+const tgl=(id,title,desc,on)=>row(title,desc,'<button class="tg'+(on?' on':'')+'" id="'+id+'" type="button" role="switch" aria-checked="'+!!on+'" aria-label="'+title+'"><i></i></button>');
+const segRow=(title,desc,id,opts,label)=>row(title,desc,'<div class="segc" id="'+id+'" role="group" aria-label="'+(label||title)+'">'+opts.map(([k,l])=>'<button type="button" data-k="'+k+'">'+l+'</button>').join('')+'</div>');
+const grp=(title,desc,body)=>'<div class="grpset"><h4>'+title+'</h4>'+(desc?'<p>'+desc+'</p>':'')+body+'</div>';
+const note=(body)=>'<div class="note">'+svgi('info')+'<span>'+body+'</span></div>';
+
+function renderSet(){
+  $('#s-set').innerHTML='<div class="wrap"><div class="ph"><h2>Settings</h2><p>Everything here is saved in this browser and takes effect right away.</p></div>'
+   +'<div class="setwrap"><nav class="setnav" id="setNav" aria-label="Settings categories"><i class="sni" id="sni" aria-hidden="true"></i>'
+   +SETCATS.map(([k,ic,l])=>'<button type="button" data-c="'+k+'">'+svgi(ic)+'<b>'+l+'</b></button>').join('')
+   +'</nav><div id="setPanes">'
+   +SETCATS.map(([k])=>'<section class="setpane" id="sp-'+k+'"></section>').join('')
+   +'</div></div></div>';
+  $('#setNav').onclick=e=>{const b=e.target.closest('button[data-c]');if(b&&b.dataset.c!==setCatShown)showCat(b.dataset.c)};
+  setInd.done=false;setCatShown='';
+  showCat(SETCATS.some(c=>c[0]===setCat)?setCat:'appearance',{keep:true});
+}
+/* ---------- switching settings categories ----------
+   THE 3.0 BUG. Scrolled down in a long category (Themes), picking a short one
+   (Effects) threw you back to the top. Nothing called scrollTo: the page
+   simply got shorter than the place you were scrolled to, and the browser
+   clamped the scroll position to the new, smaller maximum. Going back to the
+   long category then left you near the top of it.
+
+   3.1 fixes the cause rather than the symptom:
+   · #setPanes has a minimum height of one screen under the bar, so the
+     settings column can always be scrolled to the point where it starts —
+     the document can no longer collapse out from under you mid-switch;
+   · the switch is anchored: if you were scrolled past the top of the
+     settings column, the new category opens at its own top, lined up under
+     the bar exactly where the sticky category list already sits. The list
+     does not move, only the content beside it changes. If you were above
+     that point, the scroll position is left exactly where it was;
+   · the pane that is going away is emptied, so no stale controls (and no
+     stale ids) are left behind in hidden panes.                            */
+let setCatShown='';
+function setAnchorOff(){
+  const o=osScroller();
+  if(o)return o.getBoundingClientRect().top+(matchMedia('(max-width:900px)').matches?(($('#setNav')||{}).offsetHeight||52)+20:8);
+  const tb=$('#topbar'),bar=tb?tb.getBoundingClientRect().height:64;
+  if(matchMedia('(max-width:900px)').matches){
+    const nav=$('#setNav');
+    return bar+8+(nav?nav.offsetHeight:52)+12;
+  }
+  return bar+14;
+}
+function showCat(c,opts){
+  opts=opts||{};
+  if(!PANES[c])c='appearance';
+  const i0=SETCATS.findIndex(x=>x[0]===setCatShown),i1=SETCATS.findIndex(x=>x[0]===c);
+  setCat=c;store.set('setCat',c);setCatShown=c;
+  $$('#setNav button').forEach(b=>{const on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'true':'false')});
+  const pane=$('#sp-'+c);if(!pane)return;
+  const panes=$('#setPanes');
+  const y0=scY();
+  ddClose(true);
+  $$('.setpane').forEach(p=>{if(p!==pane&&(p.classList.contains('on')||p.firstChild)){p.classList.remove('on');p.innerHTML=''}});
+  if(panes)panes.style.setProperty('--sd',(i0>=0&&i1<i0)?-1:1);
+  pane.innerHTML=(PANES[c]||(()=>''))();
+  pane.classList.add('on');
+  /* restart the entrance on a reused node, so rapid switching always ends on
+     a finished pane rather than one frozen part-way through */
+  if(effects()!=='off'){pane.style.animation='none';void pane.offsetWidth;pane.style.animation=''}
+  (WIRE[c]||function(){})();
+  segs.forEach(s=>s.place());
+  setInd();
+  if(panes){const o=osScroller();panes.style.minHeight=o?Math.max(0,o.clientHeight-(matchMedia('(max-width:900px)').matches?90:16))+'px':''}
+  if(!opts.keep&&panes&&at==='set'){
+    const r=panes.getBoundingClientRect();
+    const anchor=Math.max(0,Math.round(scY()+r.top-setAnchorOff()));
+    if(y0>anchor)scTo(anchor);
+    else if(scY()!==y0)scTo(y0);
+  }
+}
+/* the settings list's own sliding highlight, positioned like the sidebar's */
+function setInd(){
+  const nav=$('#setNav'),i=$('#sni');if(!nav||!i)return;
+  const b=$('button.on',nav);
+  if(!b||!b.offsetWidth){i.style.opacity='0';return}
+  if(!setInd.done)i.style.transition='none';
+  i.style.width=b.offsetWidth+'px';i.style.height=b.offsetHeight+'px';
+  i.style.transform='translate3d('+b.offsetLeft+'px,'+b.offsetTop+'px,0)';
+  i.style.opacity='1';
+  if(!setInd.done){void i.offsetWidth;i.style.transition='';setInd.done=true}
+  /* on a phone the list scrolls sideways: keep the chosen one in view without
+     moving the page (scrollIntoView would also scroll the window) */
+  if(nav.scrollWidth>nav.clientWidth+2){
+    const l=b.offsetLeft,rr=l+b.offsetWidth;
+    if(l<nav.scrollLeft+8)nav.scrollTo({left:Math.max(0,l-8),behavior:effects()==='off'?'instant':'smooth'});
+    else if(rr>nav.scrollLeft+nav.clientWidth-8)nav.scrollTo({left:rr-nav.clientWidth+8,behavior:effects()==='off'?'instant':'smooth'});
+  }
+}
+/* --- toggle helper: one place, so no listener is ever bound twice --- */
+function bindToggle(id,key,after){
+  const b=$('#'+id);if(!b)return;
+  b.onclick=()=>{
+    const on=!b.classList.contains('on');
+    b.classList.toggle('on',on);b.setAttribute('aria-checked',on);
+    store.set(key,on);if(after)after(on);
+  };
+}
+const PANES={},WIRE={};
+
+/* ---- 1. Appearance ---- */
+PANES.appearance=()=>
+  grp('Look','The launcher has one design: Modern 3.1. These small adjustments sit on top of it, and every one is saved in this browser.',
+    row('Accent','The colour of buttons, highlights, the active tab and the ambient light. Match theme follows your theme, including holidays.',
+      '<span id="setAccentHost"></span>')
+   +segRow('Density','How much fits on screen.','denTabs',[['compact','Compact'],['comfy','Comfy'],['roomy','Roomy']])
+   +segRow('Card layout','Cards is the default. List is one per row, Tiles packs more in.','layTabs',[['cards','Cards'],['list','List'],['tiles','Tiles']])
+   +segRow('Font','The typeface used across the launcher.','fontTabs',[['default','Default'],['rounded','Rounded'],['mono','Mono'],['serif','Serif'],['hand','Hand']])
+   +segRow('Glass and blur','Frosted glass on the sidebar, top bar, menus and dialogs. Light or Off is easier on a slow laptop.','blurTabs',[['high','Glass'],['low','Light'],['off','Off']]));
+/* The colour each accent actually paints with, so the dropdown can show it
+   rather than only name it. "theme" follows the seasonal palette, so its
+   swatch is read live from the variable the theme engine writes. */
+const ACCENT_SW={modern:'#e6e6e6',blue:'#3b82f6',violet:'#8b5cf6',teal:'#14b8a6',rose:'#f43f5e'};
+function accentSwatch(k){
+  if(k!=='theme')return ACCENT_SW[k]||'#6366f1';
+  try{
+    const v=getComputedStyle(ROOT).getPropertyValue('--a').trim();
+    if(v)return v;
+  }catch(_){}
+  return 'linear-gradient(135deg,#6366f1,#f43f5e)';
+}
+WIRE.appearance=()=>{
+  dd($('#setAccentHost'),{
+    label:'Accent',
+    value:accentPref(),
+    items:ACCENTS.map(([k,l])=>({value:k,label:l,swatch:accentSwatch(k)})),
+    onChange:v=>{themeSwap(()=>{store.set('accent',v);applyTheme({instant:true})});toast('Accent updated')}
+  });
+  [['layTabs','layout'],['blurTabs','blur'],['denTabs','den'],['fontTabs','font']]
+    .forEach(([id,key])=>{if($('#'+id))seg($('#'+id),v=>lookSet(key,v),lookGet(key))});
+};
+/* Called at boot and after a reset: puts every visual setting in place. */
+function applyDesign(){
+  ROOT.dataset.design='modern';
+  curKey=null;                       /* force the decorations and particles to rebuild */
+  applyTheme({instant:true});
+  applyLook();
+  dotSync(true);
+  tcSync();
+}
+
+/* ---- 2. Themes ---- */
+PANES.themes=()=>grp('Holiday themes','',
+   tgl('tah','Automatically apply holiday themes','When enabled, the launcher automatically changes its colors, background, decorations, and effects to match the current holiday. Your normal theme returns automatically afterward.',autoHol())
+  +'<div id="holStatus"></div>')
+ +grp('Your theme','Your normal theme. It stays saved while a holiday theme is showing, and comes back on its own afterwards. Holiday themes can be picked here any time too.',
+   row('In use now','','<b id="setThemeNow" class="thnow"></b>')+'<div id="sg"></div>')
+ +note('Seasonal decorations and particles follow <b>Settings → Effects</b>. Preview any date with the clock in the corner.');
+WIRE.themes=()=>{
+  const sg=$('#sg');if(sg)sg.onclick=themeClick;
+  bindToggle('tah','autoHoliday',on=>{
+    let r;themeSwap(()=>{r=applyTheme({burst:true});refreshThemeUI()});r=resolveTheme();
+    toast(on?(r.auto?TH[r.k].n+' theme applied automatically':'Holiday themes on — they’ll switch on by themselves'):'Holiday themes off — your theme stays on');
+  });
+  refreshThemeUI();
+};
+
+/* ---- 3. Effects ---- */
+PANES.effects=()=>grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
+  segRow('Effects','Off removes decorative animation entirely. Subtle keeps short, restrained transitions and a smaller ripple. Full is everything: richer transitions, the water ripple, the pointer light and finger trails.','fxTabs',[['off','Off'],['subtle','Subtle'],['full','Full']])
+ +(reduce?note('Your system is set to <b>reduce motion</b>, so the launcher defaults to Off. Choosing Subtle or Full here overrides that for this browser.'):'')
+ +tgl('tfx','Seasonal decorations and particles','Hanging lights, lanterns, bats, snow, fireworks and the rest, on holiday themes. Particles run at Subtle and Full and stop at Off.',themeFxOn())
+ +note('Animations pause while this tab is in the background. Everyday themes run no particle system at all, and the dot field is painted once — only the area a ripple touches is ever redrawn.'));
+WIRE.effects=()=>{
+  seg($('#fxTabs'),k=>{store.set('effects',k);applyEffects();toast('Effects: '+k)},effects());
+  bindToggle('tfx','themeFx',on=>{decoPaint(true);applyEffects();toast(on?'Seasonal decorations on':'Seasonal decorations off')});
+};
+
+/* ---- 4. Launcher Behavior ---- */
+PANES.behavior=()=>grp('How apps open','Where a game, app or hub goes when you tap it.',
+  tgl('tbc','Move to about:blank on first click','On: the first click anywhere in the launcher, even on an app, reopens it in an about:blank tab and closes this one. Nothing happens when the launcher is already running in about:blank.',blankClickOn())
+ +  segRow('Open apps in','Auto keeps each app inside an about:blank tab, so the tab keeps your cloak or your own name and icon while it runs. Separate tab sends the tab to the app itself. In the launcher uses a frame with a toolbar, which always works even when popups are blocked.','openTabs',OPENMODES)
+ +tgl('tab0','Open Auto in about:blank','On: Auto opens each app inside an about:blank page, and if this launcher is already running in about:blank it opens the app right here instead of making another blank tab. Apps only start loading once the launcher has finished starting up. Off: Auto behaves like Separate tab.',autoBlankOn())
+ +row('Open the launcher in a separate tab','Opens a second tab running the newest launcher. This tab stays open.',
+   '<button class="btn sec sm" id="setTab" type="button">'+svgi('tab')+'Open</button>')
+ +tgl('ttr','Didn’t-load helper','After opening something in a new tab, offer to open it inside the launcher instead when you come back.',store.get('trouble',true)))
+ +grp('Launch delay','Preserved from 1.x, including the 0–60 second range and the recommended 6 seconds.',delayPanel())
+ +grp('Downloads','',
+   row('Download launcher','A small auto-updating loader. It always pulls the newest launcher, and falls back to a built-in copy offline.',
+     '<button class="btn pri sm" id="setDl" type="button">'+svgi('dl')+'Download</button>'));
+WIRE.behavior=()=>{
+  const abRow=()=>{const r=$('#tab0');if(r){const sr=r.closest('.setrow');if(sr)sr.classList.toggle('dim',openMode()!=='auto')}};
+  seg($('#openTabs'),k=>{store.set('open',k);abRow();if(at==='home')fillHomeDynamic();toast(k==='auto'?'Apps open automatically'+(autoBlankOn()?' in about:blank':''):k==='tab'?'Apps open in a separate tab':'Apps open inside the launcher')},openMode());
+  bindToggle('tbc','blankOnClick',on=>toast(on?'The first click will move the launcher to about:blank':'The launcher stays in this tab'));
+  bindToggle('tab0','autoBlank',on=>{if(at==='home')fillHomeDynamic();toast(on?'Auto opens apps in about:blank':'Auto opens apps in a normal tab')});
+  abRow();
+  $('#setTab').onclick=()=>openTabDialog();
+  bindToggle('ttr','trouble');
+  $('#setDl').onclick=dlLauncher;
+  wireDelay();
+};
+
+/* ---- 5. Privacy & Quick Pause ---- */
+function ckTile(c,on){
+  return '<button class="ck-t'+(on?' on':'')+'" type="button" data-ck="'+c.id+'" aria-pressed="'+on+'" title="'+esc(c.t)+'">'
+    +'<img class="ck-ti" data-ckid="'+c.id+'" src="'+esc(cloakIconSrc(c))+'" alt="" width="28" height="28" loading="lazy">'
+    +'<span class="ck-tn">'+esc(c.n)+'</span>'
+    +(c.f>0?'<i class="ck-f ok" title="Opens inside the launcher">'+svgi('check')+'</i>':c.f<0?'<i class="ck-f no" title="Opens in its own tab — this site can’t be shown inside another page">'+svgi('ext')+'</i>':'')
+    +'</button>';
+}
+function ckGrid(q){
+  q=String(q||'').trim().toLowerCase();
+  const cur=cloakSite().id;
+  const list=CLOAKS.filter(c=>!q||c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q)||c.d.includes(q)||c.g.toLowerCase().includes(q));
+  if(!list.length)return '<div class="ck-none">Nothing matches “'+esc(q)+'”.</div>';
+  return CLOAK_GROUPS.map(g=>{
+    const it=list.filter(c=>c.g===g);if(!it.length)return '';
+    return '<div class="ck-gh">'+esc(g)+'<i>'+it.length+'</i></div><div class="ck-grid">'+it.map(c=>ckTile(c,c.id===cur)).join('')+'</div>';
+  }).join('');
+}
+function ckPreview(){
+  const s=cloakSite(),on=cloakOn();
+  const t=on?s.t:tabTitle(),ic=on?cloakIconSrc(s):tabIcon();
+  return '<span class="ck-tab"><img src="'+esc(ic)+'" alt="" width="16" height="16"><b>'+esc(t)+'</b><i>'+svgi('x')+'</i></span>';
+}
+PANES.privacy=()=>grp('Website cloak','Choose what a launched app’s browser tab is called and which icon it shows. In Cloak mode the website you pick here names every tab the launcher opens for an app — the loading screen, the about:blank page and the app itself — and the '+esc(keyLabel(pauseKey()))+' key opens that website full-screen inside the launcher.',
+   segRow('Mode','Cloak is on by default. Normal keeps the launcher’s own tab name and icon, and puts Quick Pause back on the shortcut.','ckMode',[['normal','Normal'],['cloak','Cloak']])
+  +row('Launched tabs look like','A live preview of the tab.','<span id="ckPrev">'+ckPreview()+'</span>')
+  +'<div class="setrow col ck-pick'+(cloakOn()?'':' dim')+'" id="ckPick"><span class="lbl"><b>Website</b><small>Search or pick. <i class="ck-key ok">'+svgi('check')+'</i> opens inside the launcher, <i class="ck-key no">'+svgi('ext')+'</i> only in its own tab; the rest are tried and offer a new tab if they stay blank.</small></span>'
+    +'<div class="sbar ck-sb"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS.search+'"/></svg><input class="search" id="ckQ" placeholder="Search '+CLOAKS.length+' websites…" autocomplete="off" spellcheck="false" aria-label="Search websites"></div>'
+    +'<div class="ck-list" id="ckList">'+ckGrid('')+'</div></div>'
+  +row('Try it','Opens the selected website the way the shortcut does. Esc or the × brings you back to exactly where you were.',
+    '<button class="btn sec sm" id="ckTry" type="button"><img class="ck-bi" id="ckTryIc" alt="" width="16" height="16" src="'+esc(cloakIconSrc(cloakSite()))+'"><span id="ckTryTx">Open '+esc(cloakSite().n)+'</span></button>')
+  +note('<b>What this does:</b> it changes the title and the icon your browser shows for a tab, and opens the real website when you press the shortcut. It does not hide your browsing history, the address bar, your network traffic or anything monitoring software on the device records, and it never shows a sign-in page.'))
+ +grp('Quick Pause and the shortcut','Quick Pause covers the launcher with a neutral, launcher-branded screen until you bring it back. Your place, your favorites and anything you have open are all still there when you resume.',
+  row('Shortcut','<span id="pkDesc"></span> Esc always brings you back. Click to change, then press the key you want.',
+    '<button class="keycap" id="pkBtn" type="button">'+svgi('key')+'<span id="pkLbl">'+keyLabel(pauseKey())+'</span></button>')
+ +tgl('thd','Cover when I switch away','<span id="thdDesc"></span>',autoPause())
+ +row('Quick Pause','Always available here, in the sidebar and in the top bar, whichever mode the shortcut is in.',
+   '<button class="btn sec sm" id="pkTry" type="button">'+svgi('pause')+'Pause now</button>')
+ +note('<b>What Quick Pause does:</b> it changes what is drawn on your screen, and nothing else. It does not hide anything from your browser history, your network, or any monitoring software installed on the device.'))
+ +grp('Launcher tab name and icon','What this launcher tab is called and the icon it shows while you are using the launcher. In Normal mode launched tabs use these too.',
+   row('Tab title','Your own label for the tab, for example "Launcher". Up to 60 characters.',
+     '<input class="field w" id="tabNm" maxlength="60" placeholder="'+esc(APP_TITLE)+'" value="'+esc(tabName())+'">')
+  +segRow('Tab icon','The launcher’s own mark, an emoji, or your initials on the same dark disc.','tabIc',
+      [['mark','ICH mark'],['emoji','Emoji'],['mono','Letters']])
+  +row('Your icon','One emoji, or one or two letters. Drawn here rather than fetched, so it can never fail to load.',
+     '<span class="icrow"><input class="field" id="tabIcV" maxlength="8" placeholder="✨" value="'+esc(iconChar())+'" aria-label="Icon character">'
+    +'<img class="icprev" id="tabIcP" alt="" width="22" height="22"></span>'));
+function ckPaneSync(){
+  const on=cloakOn(),s=cloakSite(),k=keyLabel(pauseKey());
+  const pv=$('#ckPrev');if(pv)pv.innerHTML=ckPreview();
+  const pk=$('#ckPick');if(pk)pk.classList.toggle('dim',!on);
+  const d=$('#pkDesc');if(d)d.textContent=on?('In Cloak mode, '+k+' opens '+s.n+' full-screen.'):('In Normal mode, '+k+' pauses and resumes the launcher.');
+  const td=$('#thdDesc');if(td)td.textContent=on?('When this tab loses focus, '+s.n+' covers the launcher; it goes away again when you come back.'):'Pauses automatically when this tab loses focus, and resumes when you come back.';
+  const ti=$('#ckTryIc');if(ti)ti.src=cloakIconSrc(s);
+  const tt=$('#ckTryTx');if(tt)tt.textContent='Open '+s.n;
+  $$('#ckList .ck-t').forEach(b=>{const o=b.dataset.ck===s.id;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+  navKeySync();
+}
+WIRE.privacy=()=>{
+  seg($('#ckMode'),k=>{store.set('cloakMode',k);ckPaneSync();identitySync();toast(k==='cloak'?'Cloak on — '+cloakSite().n:'Normal mode — the shortcut is Quick Pause again')},cloakOn()?'cloak':'normal');
+  const list=$('#ckList'),q=$('#ckQ');
+  /* the real favicons arrive in the background; the drawn ones stand in
+     until each has actually loaded, so nothing is ever a broken image */
+  const upgrade=()=>{$$('img[data-ckid]',list).forEach(im=>{const c=CLOAK_BY[im.dataset.ckid];if(!c)return;cloakIconResolve(c).then(u=>{if(im.isConnected&&im.getAttribute('src')!==u)im.src=u})})};
+  if(list){
+    list.addEventListener('error',e=>{const im=e.target;if(im&&im.dataset&&im.dataset.ckid){const c=CLOAK_BY[im.dataset.ckid];if(c){ckIcons[c.id]='';const m=cloakMono(c);if(im.getAttribute('src')!==m)im.src=m}}},true);
+    list.onclick=e=>{
+      const b=e.target.closest('[data-ck]');if(!b)return;
+      const c=CLOAK_BY[b.dataset.ck];if(!c)return;
+      if(store.get('cloakSite','deltamath')===c.id&&cloakOn())return;
+      store.set('cloakSite',c.id);
+      if(!cloakOn()){store.set('cloakMode','cloak');const sg=segs.find(x=>x.el===$('#ckMode'));if(sg)sg.set('cloak',true)}
+      ckPaneSync();identitySync();
+      cloakIconResolve(c).then(()=>ckPaneSync());
+      toast('Cloak: '+c.n);
+    };
+    upgrade();
+  }
+  if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{list.innerHTML=ckGrid(q.value);upgrade()},90)}}
+  $('#ckTry').onclick=()=>cloakOpen('button');
+  const b=$('#pkBtn'),lbl=$('#pkLbl');
+  b.onclick=()=>{
+    lbl.textContent='Press a key…';b.classList.add('live');qpRebind=true;
+    const h=ev=>{
+      if(/^(Shift|Control|Alt|Meta|CapsLock|Tab)$/.test(ev.key))return;
+      ev.preventDefault();ev.stopImmediatePropagation();
+      document.removeEventListener('keydown',h,true);
+      setTimeout(()=>{qpRebind=false},0);
+      if(ev.key!=='Escape'){store.set('pkey',ev.key.toLowerCase());toast('Shortcut set to '+keyLabel(ev.key.toLowerCase()))}
+      lbl.textContent=keyLabel(pauseKey());b.classList.remove('live');
+      ckPaneSync();
+    };
+    document.addEventListener('keydown',h,true);
+  };
+  bindToggle('thd','hide',on=>{if(!on){qpOff();if(CK.why==='away')cloakClose()}});
+  $('#pkTry').onclick=()=>qpOn('button');
+  const nm=$('#tabNm');
+  nm.oninput=()=>{store.set('tabName',nm.value.trim());identitySync();ckPaneSync()};
+  /* the icon picker: the character field only appears for the two choices
+     that need one, and the preview beside it is the real favicon data URI,
+     so what is on screen is exactly what the tab will show */
+  const iv=$('#tabIcV'),ip=$('#tabIcP'),irow=iv&&iv.closest('.setrow');
+  const icSync=()=>{
+    const k=iconKind();
+    if(irow)irow.hidden=(k==='mark');
+    if(iv)iv.placeholder=(k==='mono'?'IL':'✨');
+    if(ip)ip.src=tabIcon();
+  };
+  const icWrite=(k,v)=>{
+    if(k==='mark')store.set('tabIcon',null);
+    else store.set('tabIcon',{t:k,v:iconClamp(k,v)});
+    identitySync();icSync();ckPaneSync();
+  };
+  seg($('#tabIc'),k=>icWrite(k,iv?iv.value:iconChar()),iconKind());
+  if(iv)iv.oninput=()=>{const k=iconKind();if(k!=='mark')icWrite(k,iv.value)};
+  icSync();ckPaneSync();
+};
+
+/* ---- 6. Clock & Time ---- */
+PANES.clock=()=>grp('Clock','Used by the dashboard, the desktop taskbar and Quick Pause.',
+  tgl('t24','24-hour clock','Show 13:00 instead of 1:00 PM.',store.get('h24',true))
+ +tgl('tsec','Show seconds','Tick the clock every second.',store.get('secs',true))
+ +row('Your time zone','Read from this browser.','<b>'+esc(Intl.DateTimeFormat().resolvedOptions().timeZone||'Unknown')+'</b>'));
+WIRE.clock=()=>{
+  /* the chip in the corner reads the same two keys, so it is refreshed here
+     as well — change it in either place and both agree */
+  bindToggle('t24','h24',()=>{tick();qpClock();if(typeof osClock==='function')osClock();tcPaint()});
+  bindToggle('tsec','secs',()=>{tick();tcPaint()});
+};
+
+/* ---- 7. Desktop Mode ---- */
+PANES.desktop=()=>grp('Desktop mode','Puts the whole launcher inside a simulated desktop: a wallpaper, icons, a draggable window and a taskbar with a start menu. Everything works the same, it just lives in a window.',
+  tgl('tos','Desktop mode',"Off by default.",osOn())
+ +segRow('Style','Which desktop it looks like.','osSkinTabs',OS_SKINS)
+ +segRow('Wallpaper','Bloom is the Windows 11 look. Theme follows your current theme colours.','osWallTabs',OS_WALLS));
+WIRE.desktop=()=>{
+  bindToggle('tos','os',on=>{applyOS();toast(on?'Desktop mode on':'Desktop mode off')});
+  seg($('#osSkinTabs'),k=>{store.set('osSkin',k);if(typeof osEl!=='undefined'&&osEl)osEl.dataset.skin=k;if(osOn())toast((OS_SKINS.find(s=>s[0]===k)||[,k])[1])},store.get('osSkin','win11'));
+  seg($('#osWallTabs'),k=>{store.set('osWall',k);if(typeof osEl!=='undefined'&&osEl)osEl.dataset.wall=k},store.get('osWall','bloom'));
+};
+
+/* ---- 8. Personalization ---- */
+PANES.personal=()=>grp('You','Small touches.',
+  row('Nickname','Used in your greeting on Home and on the desktop start menu.',
+    '<input class="field w" id="nick" maxlength="24" placeholder="What should we call you?" value="'+esc(store.get('nick','Guest'))+'">')
+ +row('Start on','Which section the launcher opens on.','<span id="startTabHost"></span>'))
+ +grp('Getting started','',
+  row('Replay the tutorial','The short guided tour from your first visit: where everything is and how it works.',
+    '<button class="btn sec sm" id="obReplay" type="button">'+svgi('play')+'Replay tutorial</button>'));
+WIRE.personal=()=>{
+  $('#obReplay').onclick=()=>obStart(true);
+  const n=$('#nick');
+  n.oninput=()=>{store.set('nick',n.value.trim());tick();if(at==='home')fillHomeDynamic()};
+  dd($('#startTabHost'),{
+    label:'Start on',
+    value:store.get('startTab','home'),
+    items:TABS.map(([k,,,nm])=>({value:k,label:nm})),
+    onChange:v=>store.set('startTab',v)
+  });
+};
+
+/* ---- 9. Advanced ---- */
+function storeBytes(){
+  let n=0,c=0;
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('ichl.')===0){c++;n+=k.length+(localStorage.getItem(k)||'').length}}}catch(_){}
+  return[c,n];
+}
+PANES.advanced=()=>{
+  const[c,n]=storeBytes();
+  return grp('Stored data','Everything the launcher keeps, in this browser only. Nothing is sent anywhere.',
+    '<div class="kvs">'
+     +'<div class="kv"><small>Settings stored</small><b>'+c+' keys · '+(n/1024).toFixed(1)+' KB</b></div>'
+     +'<div class="kv"><small>Favorites</small><b>'+fav().length+'</b></div>'
+     +'<div class="kv"><small>Recently opened</small><b>'+rec().length+'</b></div>'
+     +'<div class="kv"><small>Things opened</small><b>'+store.get('opens',0)+'</b></div>'
+    +'</div>'
+   +row('Clear favorites and recents','Leaves every other setting alone.','<button class="btn sec sm" id="reset" type="button">Clear</button>')
+   +row('Clear the game cache','Multi-file games keep their downloaded files in the browser cache so they start instantly. Clearing it means the next launch downloads them again.',
+     '<button class="btn sec sm" id="clrCache" type="button">'+svgi('trash')+'Clear cache</button>')
+   +row('Reset all settings','Puts every setting back to its default. Favorites, recents and the tutorial being done are kept.',
+     '<button class="btn sec sm danger" id="resetAll" type="button">'+svgi('alert')+'Reset settings</button>'))
+   +grp('Diagnostics','Useful if something is not behaving.',
+     '<div class="kvs">'
+      +'<div class="kv"><small>Interface</small><b>Modern 3.1</b></div>'
+      +'<div class="kv"><small>Cloak</small><b>'+(cloakOn()?esc(cloakSite().n):'Normal')+'</b></div>'
+      +'<div class="kv"><small>Open apps in</small><b>'+((OPENMODES.find(x=>x[0]===openMode())||[,''])[1])+(openMode()==='auto'&&autoBlankOn()?' · about:blank':'')+'</b></div>'
+      +'<div class="kv"><small>Running in about:blank</small><b>'+(inBlank()?'Yes':'No')+'</b></div>'
+      +'<div class="kv"><small>Theme</small><b>'+esc((TH[curKey]||TH.default).n)+((curRes&&curRes.auto)?' (auto)':'')+'</b></div>'
+      +'<div class="kv"><small>Holiday themes</small><b>'+(autoHol()?'Automatic':'Off')+'</b></div>'
+      +'<div class="kv"><small>Effects</small><b>'+effects()+'</b></div>'
+      +'<div class="kv"><small>Reduced motion</small><b>'+(reduce?'Yes':'No')+'</b></div>'
+      +'<div class="kv"><small>Launch delay</small><b>'+Math.round(loadDelay()/1000)+'s</b></div>'
+      +'<div class="kv"><small>Catalogue</small><b>'+ALL.length+' items</b></div>'
+      +'<div class="kv"><small>Themes</small><b>'+Object.keys(TH).length+'</b></div>'
+      +'<div class="kv"><small>Storage</small><b>'+(storeOK()?'Available':'Blocked — session only')+'</b></div>'
+      +'<div class="kv"><small>Tutorial</small><b>'+(obDone()?'Done':'Not yet')+'</b></div>'
+     +'</div>');
+};
+WIRE.advanced=()=>{
+  $('#reset').onclick=()=>{store.set('fav',[]);store.set('rec',[]);badge();toast('Favorites and recents cleared');showCat('advanced')};
+  $('#clrCache').onclick=async()=>{
+    let n=0;
+    try{if(window.caches){const ks=await caches.keys();for(const k of ks)if(k.indexOf('rl-')===0){await caches.delete(k);n++}}}catch(_){}
+    try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k.indexOf('rl_tree_')===0||k.indexOf('rl_ver_')===0))localStorage.removeItem(k)}}catch(_){}
+    try{RLMEM.clear()}catch(_){}
+    toast(n?'Cleared '+n+' cached game'+(n>1?'s':''):'Cache was already empty');
+  };
+  $('#resetAll').onclick=()=>{
+    const b=$('#resetAll');
+    if(b.dataset.sure!=='1'){b.dataset.sure='1';b.innerHTML=svgi('alert')+'Tap again to confirm';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.innerHTML=svgi('alert')+'Reset settings'}},4000);return}
+    const keepF=fav(),keepR=rec(),keepO=store.get('opens',0),keepOb=obDone();
+    try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf('ichl.')===0&&k.indexOf('ichl.onboarding.')!==0)localStorage.removeItem(k)}}catch(_){}
+    /* the in-memory copy has to forget the old values too, or a blocked-storage
+       session would keep reading them back */
+    Object.keys(mem).forEach(k=>{if(k.indexOf('onboarding.')!==0)delete mem[k]});
+    store.set('fav',keepF);store.set('rec',keepR);store.set('opens',keepO);store.set('mig2',true);store.set('mig3fx',true);store.set('mig4theme',true);store.set('mig5',true);
+    if(keepOb)obMark();
+    applyDesign();applyEffects();applyLook();applyOS();
+    renderNav();renderTopbar();at='';go('set');
+    toast('Settings reset to defaults');
+  };
+};
+
+/* ---- 10. About ---- */
+PANES.about=()=>grp('Itsukis Chat Hub Launcher',' ',
+  '<div class="kvs">'
+   +'<div class="kv"><small>Version</small><b>3.1</b></div>'
+   +'<div class="kv"><small>Design</small><b>Modern 3.1</b></div>'
+   +'<div class="kv"><small>Catalogue</small><b>'+ALL.length+' games, apps, hubs and proxies</b></div>'
+   +'<div class="kv"><small>Made by</small><b>Jace</b></div>'
+  +'</div>'
+ +row('Replay the tutorial','The guided tour from your first visit.','<button class="btn sec sm" id="abTour" type="button">'+svgi('play')+'Replay</button>')
+ +row('Download launcher','The auto-updating loader.','<button class="btn sec sm" id="abDl" type="button">'+svgi('dl')+'Download</button>'))
+ +grp('What changed in 3.1','',
+   '<ul class="chg">'
+   +'<li>Website cloaks: pick from '+CLOAKS.length+' sites; launched tabs carry its title and icon, and the shortcut opens it full-screen.</li>'
+   +'<li>Auto open mode, with “Open Auto in about:blank” — apps start only once the launcher has finished loading.</li>'
+   +'<li>Settings no longer jump to the top when you switch categories, and every section remembers where you were.</li>'
+   +'<li>Refined liquid glass with pointer-lit highlights, smoother transitions everywhere, and a theme-tinted ripple.</li>'
+   +'<li>Less work in the background: overlays pause the scenery, and the background is no longer rebuilt on every page change.</li>'
+   +'</ul>')
+ +grp('What changed in 3.0','',
+   '<ul class="chg">'
+   +'<li>A completely redesigned interface: layered glass, ambient light that follows your theme, new cards, dashboard, search and settings.</li>'
+   +'<li>Holiday themes now work in the main design — colours, background, decorations and particles — and are opt-in with “Automatically apply holiday themes”.</li>'
+   +'<li>Your normal theme is kept while a holiday is showing and returns by itself afterwards.</li>'
+   +'<li>A first-visit tour, with a Replay button in Personalization.</li>'
+   +'<li>A tab bar on phones and tablets, and clearer new-tab buttons on cards.</li>'
+   +'<li>The old Classic design has been retired; existing settings, favorites and recents carried over.</li>'
+   +'</ul>'
+ +note('Every proxy, hub and game here belongs to its original creators. Full credit to them.'));
+WIRE.about=()=>{
+  $('#abTour').onclick=()=>obStart(true);
+  $('#abDl').onclick=dlLauncher;
+};
+

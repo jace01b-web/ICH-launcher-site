@@ -1,0 +1,91 @@
+/* ======================================================================
+   7 · CARDS, GRIDS, GROUP HEADINGS
+   ====================================================================== */
+/* A slightly wider minimum and a touch more gap. At 262px a three-up row on
+   a 1100px stage left the cards just narrow enough that a two-word app name
+   wrapped, which is what made the grid look busier than it is; 272 holds the
+   same column counts at every breakpoint and gives the text room. */
+.grid{grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
+
+.card{
+  gap:12px;padding:15px;border-radius:var(--r3);
+  background:var(--s1);border:1px solid var(--line);
+  box-shadow:var(--lip);
+  transition:background var(--t1),border-color var(--t1),
+             transform var(--t2) var(--ease),box-shadow var(--t2);
+}
+/* the soft local reflection that follows the pointer */
+.card::after{
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,0),
+    rgba(255,255,255,.06),transparent 68%);
+  transition:opacity var(--t2);
+}
+/* The lit top edge, as a second background layer rather than a third
+   pseudo-element. ::before and ::after are both positioned boxes here, and a
+   positioned box paints above its parent's in-flow text however little
+   z-index you give it — an overlay gradient would sit on the app's name, not
+   behind it. A background layer cannot, by construction. It also means the
+   lift and the light are one transition instead of two. */
+.card:hover,.card:focus-visible{
+  background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 42%),var(--s2);
+  border-color:var(--line3);box-shadow:var(--lip2),var(--sh2);
+}
+html[data-fxlevel="full"] .card:hover,
+html[data-fxlevel="full"] .card:focus-visible{transform:translateY(-3px)}
+
+.hub-ic{
+  width:40px;height:40px;border-radius:11px;font-size:11.5px;font-weight:650;
+  letter-spacing:-.03em;
+  /* the catalogue's per-app tint is kept in the data but pulled almost all
+     the way to grayscale here, so the grid reads as one monochrome system
+     and a hover still gives back a whisper of the app's own colour */
+  filter:grayscale(.78) brightness(.96) contrast(1.02);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),var(--lip);
+  transition:filter var(--t2) var(--ease),transform var(--t2) var(--ease);
+}
+.card:hover .hub-ic{filter:grayscale(.42) brightness(1.04)}
+html[data-fxlevel="full"] .card:hover .hub-ic{transform:scale(1.05)}
+
+.card .nm{padding-right:22px}
+.hub-nm{font-size:13.5px;font-weight:570;line-height:1.3;letter-spacing:-.019em;color:#efefef}
+.hub-desc{margin-top:4px;font-size:12px;line-height:1.5;color:var(--tx3)}
+.card .tag{
+  margin-top:9px;font-size:9.5px;font-weight:600;letter-spacing:.09em;
+  padding:3px 7px;border-radius:6px;background:var(--s3);
+  border:1px solid var(--line);color:var(--tx3);
+}
+
+.heart{
+  top:9px;right:9px;width:28px;height:28px;border-radius:8px;
+  color:var(--tx4);border:1px solid transparent;
+  transition:background var(--t1),color var(--t1),border-color var(--t1),transform var(--t1);
+}
+.heart:hover{background:var(--s4);border-color:var(--line);color:var(--bad)}
+.heart.on{color:var(--bad)}
+.ext{
+  bottom:9px;right:9px;width:26px;height:26px;border-radius:7px;
+  color:var(--tx4);border:1px solid transparent;
+}
+.ext:hover{background:var(--s4);border-color:var(--line);color:var(--tx)}
+@media(hover:none){.ext{opacity:.75}}
+
+.grp-h{
+  margin:22px 0 4px;gap:10px;font-size:9.5px;font-weight:600;
+  letter-spacing:.15em;color:var(--tx4);
+}
+.grp-h::after{background:var(--line)}
+.grp-h i{
+  font-weight:600;padding:2px 7px;border-radius:6px;background:var(--s2);
+  border:1px solid var(--line);color:var(--tx3);
+}
+.credit{font-size:11.5px;color:var(--tx4);padding:4px 2px}
+
+.empty2{padding:64px 16px;color:var(--tx3);font-size:13px}
+.empty2 .em2{
+  width:52px;height:52px;margin-bottom:16px;border-radius:15px;
+  background:var(--s2);border:1px solid var(--line2);color:var(--tx3);
+  box-shadow:var(--lip);
+}
+.empty2 .em2 svg{width:22px;height:22px}
+.empty2 b{font-size:15px;font-weight:600;letter-spacing:-.022em;color:#ededed;margin-bottom:6px}
+

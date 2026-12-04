@@ -1,0 +1,83 @@
+/* ======================================================================
+   OS MODE — 2.0 refresh
+   Two kinds of change only. The first block is a correctness pass that
+   applies to every skin: dynamic viewport height so a phone's address bar
+   can't cut the taskbar off, and safe-area padding so nothing hides behind
+   a gesture bar or a notch. The second is a polish pass scoped to the
+   Modern design, so each skin keeps its own identity rather than all three
+   turning into the same window.
+   ====================================================================== */
+
+/* ---- correctness: dynamic viewport + safe areas, all skins ---- */
+.os{--tbs:calc(var(--tb) + env(safe-area-inset-bottom,0px))}
+.os-tb{
+  height:var(--tbs);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-left:calc(12px + env(safe-area-inset-left,0px));
+  padding-right:calc(12px + env(safe-area-inset-right,0px));
+}
+.os-icons{
+  top:calc(10px + env(safe-area-inset-top,0px));
+  left:calc(10px + env(safe-area-inset-left,0px));
+  bottom:calc(var(--tbs) + 16px);
+}
+.os-win{height:calc(100dvh - 120px)}
+.os-win.max{height:calc(100dvh - var(--tbs))}
+.os-start{
+  bottom:calc(var(--tbs) + 8px);
+  max-height:calc(100dvh - var(--tbs) - 24px);
+}
+.os-menubar{padding-top:env(safe-area-inset-top,0px);height:calc(26px + env(safe-area-inset-top,0px))}
+.os[data-skin="winxp"] .os-tb{padding-left:calc(4px + env(safe-area-inset-left,0px));padding-right:calc(4px + env(safe-area-inset-right,0px))}
+.os[data-skin="winxp"] .os-start{bottom:calc(var(--tbs) + 2px)}
+.os[data-skin="mac"] .os-tb{bottom:calc(8px + env(safe-area-inset-bottom,0px));height:62px;padding-bottom:0}
+.os[data-skin="mac"] .os-win{height:calc(100dvh - 150px)}
+.os[data-skin="mac"] .os-win.max{height:calc(100dvh - 26px - var(--tbs) - 6px)}
+.os[data-skin="mac"] .os-start{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.os[data-skin="mac"] .os-icons{top:calc(36px + env(safe-area-inset-top,0px))}
+@media(max-width:860px){
+  .os-win{height:calc(100dvh - var(--tbs) - 16px)}
+  .os-icons{bottom:auto}
+}
+
+/* ---- polish: Modern only. Each skin keeps its own character. ---- */
+html[data-design="modern"] .os-win{
+  border-radius:14px;
+  background:rgba(16,16,16,.84);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 40px 110px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:box-shadow .3s cubic-bezier(.22,.78,.26,1);
+}
+html[data-design="modern"] .os-win.max{box-shadow:none}
+html[data-design="modern"] .os-bar{
+  height:42px;background:rgba(255,255,255,.04);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+html[data-design="modern"] .os-bar b{font-weight:550;letter-spacing:-.014em;color:#eee}
+html[data-design="modern"] .os-bar .wi{border-radius:7px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+html[data-design="modern"] .os-tbtn{border-radius:10px}
+html[data-design="modern"] .os-tbtn.on::after{background:#e6e6e6}
+html[data-design="modern"] .os-icn .gl{border-radius:12px;box-shadow:0 8px 18px -6px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1)}
+html[data-design="modern"] .os-start{
+  border-radius:16px;background:rgba(20,20,20,.92);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 44px 110px -28px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06);
+}
+html[data-design="modern"] .os-start .osq{
+  border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.12);font-size:13.5px;
+}
+html[data-design="modern"] .os-start .osq:focus{
+  border-color:rgba(255,255,255,.3);box-shadow:0 0 0 3px rgba(255,255,255,.05);
+}
+html[data-design="modern"] .os-start h6{letter-spacing:.14em;text-transform:uppercase;font-size:9.5px;color:#696969}
+html[data-design="modern"] .os-app,
+html[data-design="modern"] .os-rec button{border-radius:10px}
+html[data-design="modern"] .os-pw .who i{background:#242424;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+/* Windows 11 and macOS get the graphite treatment; XP keeps its own chrome,
+   which is the whole point of having it. */
+html[data-design="modern"] .os[data-skin="win11"] .os-tb{background:rgba(16,16,16,.78);border-top:1px solid rgba(255,255,255,.09)}
+html[data-design="modern"] .os[data-skin="mac"] .os-tb{background:rgba(18,18,18,.68);border:1px solid rgba(255,255,255,.14)}
+html[data-design="modern"] .os[data-skin="mac"] .os-menubar{background:rgba(14,14,14,.6)}
+html[data-design="modern"] .os[data-skin="winxp"] .os-win{border-radius:8px 8px 0 0;background:rgba(14,14,14,.92)}
+html[data-design="modern"] .os[data-skin="winxp"] .os-bar{height:30px;border-bottom:0}

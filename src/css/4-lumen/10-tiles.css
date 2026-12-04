@@ -1,0 +1,24 @@
+/* ======================================================================
+   10 · TILES
+   ====================================================================== */
+.tiles{gap:14px}
+.tile{padding:18px;border-radius:18px;background:var(--panel-hi),var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.tile:hover{background:var(--panel-hi),var(--panel2);border-color:var(--line3);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--sh2)}
+.tile h4{color:var(--tx3)}
+.tile h4 svg{color:var(--ac-tx)}
+.tile .big{font-size:28px;font-weight:650;color:#fff}
+.tile.hol{cursor:pointer}
+.tile.hol:hover{border-color:var(--ac-line)}
+.bar{height:5px;background:rgba(255,255,255,.07)}
+.bar i{background:var(--ac-grad);box-shadow:0 0 12px var(--ac-glow)}
+.wk i{border-radius:9px;background:rgba(255,255,255,.03);border-color:var(--line)}
+.wk i.dn{background:rgba(255,255,255,.07);color:var(--tx2)}
+.wk i.now{background:var(--ac-grad);border-color:transparent;color:var(--ac-ink);box-shadow:0 6px 16px -8px var(--ac-glow)}
+#rgg stop:first-child{stop-color:var(--ac)!important}
+#rgg stop:last-child{stop-color:var(--ac2)!important}
+.opt{padding:18px;border-radius:18px;background:var(--panel-hi),var(--panel);border-color:var(--line)}
+.opt:hover{background:var(--panel-hi),var(--panel2);border-color:var(--line3)}
+.opt .ic{background:var(--ac-soft);border-color:color-mix(in srgb,var(--ac) 26%,transparent);color:var(--ac-tx)}
+.foot{border-top:1px solid var(--line)}
+.tqq{background:var(--panel)}
+

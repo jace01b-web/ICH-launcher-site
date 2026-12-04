@@ -1,0 +1,13 @@
+/* ======================================================================
+   4 · TYPOGRAPHY
+   ====================================================================== */
+.ph h2{font-size:clamp(30px,5.2vw,48px);font-weight:680;letter-spacing:-.045em;color:#fff}
+.ph p{color:var(--tx2)}
+.sec-h{margin:44px 0 16px;padding-bottom:0;border-bottom:0;position:relative}
+.sec-h h3{font-size:clamp(16px,1.9vw,20px);font-weight:640;letter-spacing:-.03em;color:#f6f6fb}
+.sec-h h3 svg{width:18px;height:18px;padding:6px;box-sizing:content-box;border-radius:10px;color:var(--ac-tx);
+  background:var(--ac-soft);border:1px solid color-mix(in srgb,var(--ac) 22%,transparent)}
+.sec-h h3 i{background:var(--panel2);border-color:var(--line2);color:var(--tx2)}
+.sec-h a{height:30px;padding:0 11px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--tx2)}
+.sec-h a:hover{border-color:var(--line3);background:rgba(255,255,255,.05);color:#fff}
+

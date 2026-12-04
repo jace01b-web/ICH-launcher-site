@@ -1,0 +1,26 @@
+/* ======================================================================
+   17 · DESKTOP (OS) MODE
+   The sidebar can't be full height inside a draggable window, so it lies
+   down as a bar across the top of the window and the content scrolls
+   under it. The skins themselves keep their own identities — see css-os.
+   ====================================================================== */
+html.os-mode .shell{grid-template-columns:minmax(0,1fr);min-height:0}
+html.os-mode .nav{
+  position:static;height:auto;flex-direction:row;align-items:center;gap:4px;
+  padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  transform:none!important;box-shadow:none;width:auto;background:#121212;
+}
+html.os-mode .nav::-webkit-scrollbar{display:none}
+html.os-mode .brand{padding:0 10px 0 2px}
+html.os-mode .brand .bt small{display:none}
+html.os-mode .nav .nlabel,html.os-mode .nav .nspace,html.os-mode .nav .nfoot{display:none}
+html.os-mode .tabs{flex-direction:row;gap:3px}
+html.os-mode .tabs button{padding:7px 11px;min-height:34px}
+html.os-mode .tabs button.on::before{display:none}
+html.os-mode .topbar{position:static;height:54px;padding-top:0;background:#101010}
+html.os-mode .main{min-height:0}
+html.os-mode .menub{display:none}
+html.os-mode .bgfx,html.os-mode #dots,html.os-mode #dotglow,html.os-mode #wavefx{display:none!important}
+html.os-mode .stage{padding-bottom:28px}
+html.os-mode .setnav,html.os-mode .pxside{top:8px}

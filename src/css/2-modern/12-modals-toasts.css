@@ -1,0 +1,67 @@
+/* ======================================================================
+   12 · MODALS, TOASTS, TROUBLE, TO-TOP
+   ====================================================================== */
+.modal-bg{z-index:200;padding:16px;background:rgba(6,6,6,.76)}
+html[data-blur="high"] .modal-bg.show{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{
+  max-width:460px;max-height:calc(100dvh - 32px - var(--safeT) - var(--safeB));
+  padding:24px;border-radius:var(--r5);
+  background:#151515;border:1px solid var(--line3);
+  box-shadow:var(--sh3),var(--lip2);
+}
+.modal .m-x{
+  top:15px;right:15px;width:30px;height:30px;border-radius:9px;
+  background:var(--s3);border:1px solid var(--line);color:var(--tx3);
+  transition:background var(--t1),color var(--t1);
+}
+.modal .m-x:hover{background:var(--s4);color:var(--tx)}
+.modal .mi{
+  width:40px;height:40px;margin-bottom:15px;border-radius:12px;
+  background:var(--s3);border:1px solid var(--line2);color:var(--tx2);box-shadow:var(--lip);
+}
+.modal h2{font-size:18px;font-weight:600;letter-spacing:-.028em;color:#fff;padding-right:36px}
+.modal p{margin-top:9px;font-size:13px;line-height:1.65;color:var(--tx2)}
+.modal p b{color:var(--tx);font-weight:550}
+.modal .mact{gap:9px;margin-top:20px}
+.mode-status{
+  margin-top:18px;padding:12px 14px;border-radius:var(--r2);
+  background:var(--s2);border:1px solid var(--line);font-size:12.5px;
+  font-weight:500;color:var(--tx2);
+}
+.mode-status.err{color:#fecaca;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.08)}
+.mode-status button{height:30px;padding:0 12px;border-radius:8px;background:#ededed;color:#111;font-weight:600}
+.spinr{width:15px;height:15px;border:2px solid var(--s4);border-top-color:var(--tx);animation:spin .7s linear infinite}
+
+.toasts{
+  bottom:calc(16px + var(--safeB));right:calc(16px + var(--safeR));gap:8px;
+  max-width:min(340px,calc(100vw - 32px));
+}
+.toast{
+  gap:10px;padding:11px 15px;border-radius:var(--r2);
+  background:#1b1b1b;border:1px solid var(--line3);
+  box-shadow:var(--sh2),var(--lip);font-size:12.5px;font-weight:500;color:var(--tx);
+}
+.toast i{width:6px;height:6px;background:var(--tx3)}
+.toast.ok i{background:var(--ok)}
+.toast.err i{background:var(--bad)}
+.toast.load i{background:var(--ac)}
+
+.trouble{
+  bottom:calc(18px + var(--safeB));gap:13px;width:min(520px,calc(100vw - 24px));
+  padding:13px 15px;border-radius:var(--r3);
+  background:#181818;border:1px solid var(--line3);box-shadow:var(--sh3),var(--lip);
+}
+.trouble .te{width:34px;height:34px;border-radius:10px;background:var(--s4);border:1px solid var(--line);color:var(--warn)}
+.trouble .tx b{font-size:13px;font-weight:550;letter-spacing:-.014em;color:var(--tx)}
+.trouble .tx small{font-size:12px;color:var(--tx3);line-height:1.5}
+.tclose{width:28px;height:28px;border-radius:8px;background:var(--s4);border:1px solid var(--line);color:var(--tx3)}
+.tclose:hover{color:var(--tx);background:var(--s5)}
+
+.totop{
+  right:calc(16px + var(--safeR));bottom:calc(16px + var(--safeB));
+  width:40px;height:40px;border-radius:var(--r2);
+  background:#1b1b1b;border:1px solid var(--line2);color:var(--tx2);
+  box-shadow:var(--sh2),var(--lip);
+}
+.totop:hover{background:var(--s4);border-color:var(--line3);color:var(--tx)}
+

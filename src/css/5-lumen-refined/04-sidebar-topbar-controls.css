@@ -1,0 +1,44 @@
+/* ---------- 4 · sidebar ---------- */
+/* the marker is the highlight itself: one glass pill that slides */
+.tabs .ind{
+  left:0;top:0;width:auto;height:44px;border-radius:13px;opacity:0;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 19%,transparent),color-mix(in srgb,var(--ac) 5%,transparent) 74%),rgba(255,255,255,.02);
+  border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 26px -18px var(--ac-glow);
+  transition:transform .5s var(--ease-out),height .5s var(--ease-out),width .3s var(--ease),opacity .25s var(--ease);
+}
+.tabs .ind::before{content:"";position:absolute;left:-13px;top:50%;width:3px;height:20px;margin-top:-10px;border-radius:0 3px 3px 0;background:var(--ac);box-shadow:0 0 14px 1px var(--ac-glow)}
+.tabs.ready .ind{opacity:1}
+.tabs button{z-index:1}
+.tabs button.on{background:transparent;border-color:transparent;box-shadow:none}
+.tabs button .ni{transition:background var(--t2) var(--ease),color var(--t1),border-color var(--t1),transform .42s var(--spring),box-shadow var(--t2)}
+html.os-mode .tabs button.on{background:var(--ac-soft);border-color:var(--ac-line)}
+html[data-fxlevel="off"] .tabs .ind{transition:none}
+.nbtn .nck{flex:none;width:17px;height:17px;border-radius:5px;background:#fff;padding:1px;object-fit:contain}
+.nbtn[hidden]{display:none}
+.nbtn s[hidden]{display:none}
+
+/* ---------- 5 · top bar ---------- */
+.search{transition:background var(--t1),border-color var(--t2),box-shadow var(--t3) var(--ease)}
+.abtn{transition:background var(--t1),border-color var(--t1),color var(--t1),transform .12s var(--ease),box-shadow var(--t2)}
+.abtn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px -14px rgba(0,0,0,.9)}
+
+/* ---------- 6 · controls ---------- */
+.btn{transition:background var(--t1),border-color var(--t1),color var(--t1),transform .14s var(--ease),box-shadow var(--t2) var(--ease),filter var(--t1)}
+.btn.sec,.btn.ghost{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.btn:focus-visible,.abtn:focus-visible,.tg:focus-visible{outline-offset:3px}
+/* toggles: the thumb stretches as it is pressed and springs across */
+.tg{transition:background .3s var(--ease),border-color .3s,box-shadow .3s}
+.tg:hover{border-color:var(--line3)}
+.tg i{transition:transform .42s var(--spring),width .22s var(--ease),background .22s,box-shadow .3s}
+.tg.on i{box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.06)}
+/* segmented: the indicator keeps its spring; the label colour follows it */
+.segc button{transition:color .26s var(--ease)}
+/* dropdowns: a little more depth on the way in, a clean fade on the way out */
+html[data-fxlevel="full"] .dd-pop.in{animation:ddIn .28s var(--ease-out) both}
+html[data-fxlevel="full"] .dd-pop.up.in{animation-name:ddInUp}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px) scale(.965)}}
+@keyframes ddInUp{from{opacity:0;transform:translateY(6px) scale(.965)}}
+.dd-o{transition:background .14s,color .14s}
+.dd-t .dd-cv{transition:transform .32s var(--ease-out)}
+

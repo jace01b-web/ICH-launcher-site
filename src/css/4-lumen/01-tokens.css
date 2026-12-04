@@ -1,0 +1,102 @@
+/* ======================================================================
+   LAUNCHER 3.0 — "LUMEN"
+   The redesign layer. It sits on top of css-base and css-modern (which keep
+   the geometry and behaviour every component relies on) and restyles the
+   whole interface: layered dark surfaces, ambient light that follows the
+   theme, selective liquid glass, new cards, dashboard, settings and dialogs.
+
+   Rules of the house
+   · Glass only where something floats: the sidebar, the top bar, menus,
+     dialogs, the hero card, the tour. Never on the hundreds of cards — those
+     are translucent panels with no backdrop filter, which is what keeps
+     scrolling cheap.
+   · Colour comes from the theme (--a/--b/--c) through the accent tokens, so a
+     holiday recolours the launcher in one move. Graphite is still available.
+   · Every animation is keyed to data-fxlevel, so Off / Subtle / Full and
+     reduced motion are honoured without exceptions.
+
+   Sections
+     1 tokens · 2 glass · 3 background + theme layers · 4 typography
+     5 sidebar · 6 top bar + search · 7 controls · 8 cards
+     9 dashboard · 10 tiles · 11 settings · 12 dialogs + floating UI
+     13 viewer, Quick Pause, boot · 14 tab bar · 15 tour
+     16 motion · 17 responsive · 18 desktop mode
+   ====================================================================== */
+
+/* ======================================================================
+   1 · TOKENS
+   ====================================================================== */
+:root{
+  /* the canvas: near-black, carrying a trace of the theme's own background */
+  --bg:color-mix(in srgb,var(--g1,#08080d) 62%,#05050a);
+  --bg2:color-mix(in srgb,var(--g2,#10101a) 55%,#07070c);
+
+  /* solid surfaces, cool graphite */
+  --s1:#101018; --s2:#14141e; --s3:#1a1a26; --s4:#222230; --s5:#2b2b3b;
+  /* translucent panels: cards, tiles, settings groups */
+  --panel:rgba(19,19,30,.62);
+  --panel2:rgba(26,26,40,.74);
+  --panel-hi:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 38%);
+
+  --line:rgba(255,255,255,.07);
+  --line2:rgba(255,255,255,.1);
+  --line3:rgba(255,255,255,.16);
+  --line4:rgba(255,255,255,.26);
+
+  --tx:#f3f4fa;
+  --tx2:#a7a9bd;
+  --tx3:#7a7c92;
+  --tx4:#5f6176;
+
+  /* accent: the theme's own colours unless a fixed accent is chosen */
+  --ac:var(--a,#8b7bff);
+  --ac2:var(--b,#4fd1ff);
+  --ac3:var(--c,#5b4bff);
+  --ac-tx:color-mix(in srgb,var(--ac) 58%,#fff);
+  --ac-soft:color-mix(in srgb,var(--ac) 15%,transparent);
+  --ac-line:color-mix(in srgb,var(--ac) 42%,transparent);
+  --ac-glow:color-mix(in srgb,var(--ac) 38%,transparent);
+  --ac-ink:#fff;
+  --ac-grad:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ac2)));
+
+  --r1:9px; --r2:12px; --r3:16px; --r4:20px; --r5:26px;
+  --sb:264px; --topbar:64px;
+  --mbar:0px;
+
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --spring:cubic-bezier(.34,1.36,.64,1);
+  --t1:.16s; --t2:.28s; --t3:.44s;
+
+  --sh1:0 1px 2px rgba(0,0,0,.45);
+  --sh2:0 14px 34px -16px rgba(0,0,0,.85);
+  --sh3:0 32px 80px -24px rgba(0,0,0,.92);
+  --lip:inset 0 1px 0 rgba(255,255,255,.06);
+  --lip2:inset 0 1px 0 rgba(255,255,255,.11);
+
+  /* glass */
+  --glass-bg:rgba(15,15,24,.56);
+  --glass-bg2:rgba(20,20,32,.66);
+  --glass-line:rgba(255,255,255,.11);
+  --glass-blur:22px;
+  --glass-sat:170%;
+
+  --bd:rgba(255,255,255,.12);
+  --muted:#a7a9bd;
+}
+/* fixed accents (css-base defines blue/violet/teal/rose/theme; graphite is new here) */
+html[data-accent="modern"]{
+  --ac:#e9e9ef;--ac2:#9a9aa8;--ac3:#c9c9d4;--ac-tx:#f2f2f6;
+  --ac-soft:rgba(255,255,255,.08);--ac-line:rgba(255,255,255,.26);--ac-glow:rgba(255,255,255,.16);
+}
+html[data-accent="blue"]{--ac3:#2563eb;--ac-glow:rgba(59,130,246,.38)}
+html[data-accent="violet"]{--ac3:#7c3aed;--ac-glow:rgba(139,92,246,.38)}
+html[data-accent="teal"]{--ac3:#0d9488;--ac-glow:rgba(20,184,166,.38)}
+html[data-accent="rose"]{--ac3:#e11d48;--ac-glow:rgba(244,63,94,.38)}
+html[data-accent="theme"]{--ac-tx:color-mix(in srgb,var(--a) 58%,#fff);--ac-glow:color-mix(in srgb,var(--a) 38%,transparent)}
+
+html{background:var(--bg)}
+body{letter-spacing:-.008em}
+::selection{background:color-mix(in srgb,var(--ac) 32%,transparent);color:#fff}
+:focus-visible{outline:2px solid color-mix(in srgb,var(--ac) 80%,#fff);outline-offset:2px;border-radius:8px}
+
+/* ======================================================================

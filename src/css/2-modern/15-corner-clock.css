@@ -1,0 +1,96 @@
+/* ======================================================================
+   14b · THE CORNER CLOCK
+   Sits at the bottom-left of the content area rather than the viewport, so
+   on a desktop it never lands on top of the sidebar's own footer buttons.
+   On a phone the sidebar has no width, so it falls into the bottom-left
+   corner proper, clear of the safe area.
+   ====================================================================== */
+#timeWrap{
+  display:block;position:fixed;z-index:90;
+  left:calc(var(--sb) + 16px + var(--safeL));
+  bottom:calc(16px + var(--safeB));
+}
+/* out of the way whenever the shell is not what the person is looking at
+   (the viewer and Quick Pause already cover it, but hiding it stops the
+   popover from being left open behind them) */
+html.app-open #timeWrap,html.os-mode #timeWrap,html.drawer #timeWrap{display:none}
+
+#timeChip{
+  display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;
+  border-radius:30px;background:rgba(20,20,20,.82);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border:1px solid var(--line2);box-shadow:var(--lip),var(--sh1);
+  font-size:12px;font-weight:550;letter-spacing:-.008em;color:var(--tx2);
+  font-variant-numeric:tabular-nums;
+  transition:background var(--t1),border-color var(--t1),color var(--t1),transform var(--t1);
+}
+#timeChip svg{width:14px;height:14px;flex:none;color:var(--tx4);transition:color var(--t1)}
+#timeChip b{font-weight:550}
+#timeChip i{
+  width:5px;height:5px;border-radius:50%;background:var(--warn);flex:none;
+  box-shadow:0 0 6px rgba(251,191,36,.55);
+}
+/* It floats over the page, so at rest it sits back and lets the content have
+   the space; reaching for it, or opening it, brings it forward. A clock only
+   needs to be glanceable, not loud. */
+#timeChip{opacity:.56}
+#timeChip:hover,#timeChip:focus-visible,#timeWrap.open #timeChip{
+  opacity:1;background:rgba(28,28,28,.92);border-color:var(--line3);color:var(--tx);
+}
+#timeChip:hover svg{color:var(--tx2)}
+#timeWrap.open #timeChip{background:var(--s3)}
+/* a flagged date is worth noticing, so it does not fade */
+#timeWrap.ov #timeChip{opacity:1}
+@media(hover:none){#timeChip{opacity:.72}}
+
+#timePop{
+  position:absolute;left:0;bottom:calc(100% + 9px);width:min(306px,calc(100vw - 32px));
+  padding:14px;border-radius:var(--r4);
+  background:#161616;border:1px solid var(--line3);
+  box-shadow:var(--sh3),var(--lip2);
+  animation:vin .2s var(--ease) both;
+}
+#timePop[hidden]{display:none}
+.tp-head{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.tp-big{font-size:27px;font-weight:600;letter-spacing:-.04em;color:#f4f4f4;font-variant-numeric:tabular-nums;line-height:1.1}
+.tp-date{margin-top:3px;font-size:12px;color:var(--tx3)}
+.tp-sec{padding-top:12px}
+.tp-lab{display:block;font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tx4)}
+.tp-row{display:flex;gap:7px;margin-top:9px}
+.tp-row .field{flex:1;min-width:0;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tp-row .btn{flex:none}
+.tp-note{margin-top:9px;font-size:11.5px;line-height:1.55;color:var(--tx4)}
+.tp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tp-chips button{
+  display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:4px 9px;
+  border-radius:8px;background:var(--s2);border:1px solid var(--line);
+  font-size:11.5px;font-weight:500;color:var(--tx2);
+  transition:background var(--t1),border-color var(--t1),color var(--t1);
+}
+.tp-chips button:hover{background:var(--s3);border-color:var(--line3);color:var(--tx)}
+.tp-chips button.on{background:var(--s4);border-color:var(--line4);color:#fff}
+.tp-opts{display:flex;flex-direction:column;gap:2px;margin-top:2px;border-top:1px solid var(--line)}
+.tp-opt{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;min-height:34px;padding:6px 8px;border-radius:var(--r1);
+  font-size:12.5px;font-weight:500;color:var(--tx2);
+  transition:background var(--t1),color var(--t1);
+}
+.tp-opt:hover{background:var(--s2);color:var(--tx)}
+.tp-opt i{
+  flex:none;position:relative;width:34px;height:20px;border-radius:30px;
+  background:var(--s4);border:1px solid var(--line2);
+  transition:background var(--t2) var(--ease);
+}
+.tp-opt i::after{
+  content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--tx3);transition:transform var(--t2) var(--ease),background var(--t2);
+}
+.tp-opt[aria-checked="true"] i{background:var(--ac);border-color:transparent}
+.tp-opt[aria-checked="true"] i::after{transform:translateX(14px);background:#101010}
+@media(max-width:560px){
+  #timeWrap{left:calc(12px + var(--safeL));bottom:calc(12px + var(--safeB))}
+  #timePop{width:min(298px,calc(100vw - 24px))}
+  .tp-opt{min-height:40px}
+  .tp-chips button{min-height:32px}
+}

@@ -1,0 +1,111 @@
+/* ======================================================================
+   13 · VIEWER, APP FRAME, QUICK PAUSE, BOOT
+   ====================================================================== */
+#viewer{background:#0c0c0c}
+.vbar{
+  gap:7px;padding:calc(8px + var(--safeT)) 10px 8px;
+  background:#121212;border-bottom:1px solid var(--line);
+}
+.vbar .vt{font-size:13px;font-weight:550;letter-spacing:-.014em;color:var(--tx)}
+.vbar .vt i{width:6px;height:6px;background:var(--ok);box-shadow:0 0 6px rgba(74,222,128,.6)}
+.vb{
+  height:32px;padding:0 11px;border-radius:9px;background:var(--s3);
+  border:1px solid var(--line);font-size:12.5px;font-weight:500;color:var(--tx2);
+  box-shadow:var(--lip);
+  transition:background var(--t1),color var(--t1),border-color var(--t1);
+}
+.vb:hover{background:var(--s4);border-color:var(--line3);color:var(--tx)}
+.vb.cl{background:#ededed;border-color:#ededed;color:#111;font-weight:600}
+.vb.cl:hover{background:#fff;border-color:#fff;color:#111}
+.vload{top:calc(var(--vbar,49px) + var(--safeT));background:#0c0c0c;color:var(--tx3);font-size:12.5px;font-weight:500}
+#viewer.bare .vload{top:var(--safeT)}
+.vload .spinr{width:30px;height:30px;border-width:3px}
+.vl-box{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  width:min(360px,calc(100vw - 48px));text-align:center;
+}
+.vl-box b{font-size:15.5px;font-weight:600;letter-spacing:-.024em;color:#ededed}
+.vl-box small{font-size:12.5px;line-height:1.6;color:var(--tx3)}
+.vl-bar{
+  position:relative;width:100%;height:3px;border-radius:3px;
+  background:rgba(255,255,255,.085);overflow:hidden;
+}
+.vl-bar i{
+  position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;
+  background:linear-gradient(90deg,var(--ac2),var(--ac));
+  transition:width .35s var(--ease);
+}
+/* nothing is known about the progress, so the bar says exactly that rather
+   than inventing a percentage */
+.vl-bar.ind i{width:38%;animation:vlSweep 1.25s var(--ease) infinite;transition:none}
+@keyframes vlSweep{
+  0%{transform:translateX(-110%)}
+  100%{transform:translateX(330%)}
+}
+.vl-slow{color:var(--tx4)!important;max-width:34ch}
+.vl-slow[hidden]{display:none}
+.vl-act{display:flex;gap:8px;pointer-events:auto}
+.vl-act:empty{display:none}
+html[data-fxlevel="off"] .vl-bar.ind i{animation:none;width:100%;opacity:.35}
+#viewer .vexit{top:calc(10px + var(--safeT));right:10px;background:rgba(0,0,0,.72);border-color:var(--line3)}
+
+#appFrame{background:var(--bg)}
+html.app-open .bgfx,html.app-open #dots,html.app-open #dotglow,html.app-open #wavefx{display:none!important}
+.appbar{
+  top:calc(9px + var(--safeT));right:calc(9px + var(--safeR));
+  padding:5px;border-radius:12px;background:rgba(14,14,14,.88);
+  border:1px solid var(--line3);box-shadow:var(--sh2);
+}
+.appbar button{height:30px;padding:0 11px;border-radius:8px;background:var(--s3);color:var(--tx);font-size:12px;font-weight:550}
+.appbar button:hover{background:var(--s4)}
+.appbar .x{background:#ededed;color:#111;font-weight:600}
+.appbar .x:hover{background:#fff}
+
+/* ---- Quick Pause: a deliberate privacy curtain ---- */
+#qpause{background:#0a0a0a;color:var(--tx)}
+#qpause .qp-amb{
+  background:
+    radial-gradient(760px 460px at 50% -10%,rgba(255,255,255,.05),transparent 62%),
+    radial-gradient(600px 400px at 50% 110%,rgba(255,255,255,.025),transparent 66%);
+}
+/* its own dotted field — a static masked halftone, so the curtain costs nothing */
+#qpause .qp-dots{
+  display:block;position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.34) 1px,transparent 1px);
+  background-size:17px 17px;
+  -webkit-mask:radial-gradient(68% 62% at 50% 44%,transparent 14%,#000 76%,transparent 100%);
+          mask:radial-gradient(68% 62% at 50% 44%,transparent 14%,#000 76%,transparent 100%);
+}
+#qpause .qp-in{padding:28px;max-width:430px}
+#qpause .qp-lg{
+  width:64px;height:64px;margin-bottom:24px;border-radius:20px;
+  box-shadow:0 0 0 1px var(--line2),0 0 0 6px rgba(255,255,255,.02),var(--sh2);
+}
+#qpause h2{font-size:clamp(22px,4.2vw,30px);font-weight:620;letter-spacing:-.04em;color:#fff}
+#qpause p{margin-top:11px;font-size:13.5px;line-height:1.65;color:var(--tx2)}
+#qpause .qp-btn{
+  height:44px;margin-top:26px;padding:0 22px;border-radius:var(--r2);
+  font-size:14px;font-weight:600;letter-spacing:-.014em;color:#0d0d0d;background:#ededed;
+  border:1px solid #ededed;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  transition:background var(--t1),transform var(--t1);
+}
+#qpause .qp-btn:hover{background:#fff}
+#qpause .qp-btn:active{transform:scale(.985)}
+#qpause .qp-hint{margin-top:18px;font-size:11.5px;color:var(--tx4)}
+#qpause .qp-hint kbd{background:var(--s3);border-color:var(--line2);color:var(--tx3)}
+#qpause .qp-clock{
+  top:calc(22px + var(--safeT));font-size:12px;font-weight:500;color:var(--tx4);
+}
+
+/* ---- boot ---- */
+#boot{background:var(--bg)}
+#boot .bring{
+  width:62px;height:62px;margin-bottom:24px;border-radius:20px;
+  box-shadow:0 0 0 1px var(--line2),0 0 0 6px rgba(255,255,255,.02);
+}
+#boot .bring svg,#boot img{border-radius:0}
+#boot h1{font-size:15.5px;font-weight:600;letter-spacing:-.025em;color:var(--tx)}
+#boot .bbar{width:176px;height:2px;margin:20px auto 13px;background:var(--s4)}
+#boot .bbar i{background:var(--ac)}
+#boot p{font-size:11.5px;font-weight:500;color:var(--tx4)}
+

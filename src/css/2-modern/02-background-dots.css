@@ -1,0 +1,224 @@
+/* ======================================================================
+   2 · BACKGROUND — the signature dot field, across the whole document
+
+   Every layer here is position:absolute inside <body> and as tall as the
+   document, not the viewport. That is the whole point: the background is a
+   property of the page, so scrolling slides it with the content the way a
+   painted wall slides past a window. Nothing recalculates, nothing resets,
+   there is no seam where one screenful ends and the next begins, and the
+   main thread does no work at all while the page scrolls — the compositor
+   already holds these layers and simply moves them.
+
+   The dots are painted on a canvas (#dots) once per size change: tens of
+   thousands of individually placed dots, each with its own opacity,
+   distributed on a falloff that runs the length of the page (see dotBuild).
+   There is no animation loop behind it. Everything that moves is either a
+   compositor-only CSS layer or a small dirty region of this canvas.
+   ====================================================================== */
+.bgfx{
+  position:absolute;top:0;left:0;z-index:0;
+  width:100%;
+  /* Tall enough for the glow and the wash to finish, and not one pixel
+     taller. The gradient below resolves to exactly var(--bg) by 900px, and
+     <html> is painted var(--bg), so past the cap the page simply continues
+     in the same colour — there is nothing left to draw and no seam to see.
+     Keeping the box page-tall instead cost a re-raster of a gradient the
+     whole way down a scroll, for a region that is a flat colour. */
+  height:min(var(--docH,100%),1400px);pointer-events:none;
+  /* overflow:hidden is load-bearing, not tidiness. ::after below is inset by
+     a negative percentage so its drift never exposes an edge, which means it
+     hangs past the bottom of this box — and an unclipped overflow of an
+     absolutely positioned child of <body> adds to the document's scrollable
+     height. The page would grow, --docH is measured from the page, the box
+     would grow with it, and round again: the background would walk itself
+     taller every time it was measured. Clipping here ends that, and
+     pageMeasure skips these layers as well. Two locks on one door. */
+  overflow:hidden;
+  /* The base wash is a page-long vertical gradient, plus one glow at the very
+     top of the document. Both are document-anchored, so the top glow reads as
+     light falling on the head of the page and stays there as you scroll down
+     instead of following you. */
+  background:
+    radial-gradient(1100px 620px at 50% -2%,rgba(255,255,255,.05),transparent 62%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 900px);
+}
+/* The ambient drift — and the one layer here that stays with the viewport.
+
+   This is light, not paint. The wash and the dot field are properties of the
+   page and scroll with it; a soft glow drifting across the screen is the
+   room the page is being read in, and a viewport-sized one is both the right
+   model and, by some distance, the cheaper one: fixed means the browser
+   rasterises a single screenful once and composites it during a scroll for
+   nothing. Measured on a long page, making this page-tall was the largest
+   single cost in a scroll — more than the dot canvas and the wash together —
+   because a tiled pair of radial gradients has to be re-rastered tile by
+   tile the whole way down. Nothing about it is scroll-dependent in the way
+   that matters: there is no seam to see, no repeat to notice, and no
+   position that resets.
+
+   Transform only, so the drift itself costs a composite and never a paint. */
+.bgfx::after{
+  content:"";position:fixed;inset:-14%;pointer-events:none;
+  background:
+    radial-gradient(44% 38% at 30% 22%,rgba(255,255,255,.034),transparent 70%),
+    radial-gradient(40% 34% at 74% 70%,rgba(255,255,255,.022),transparent 72%);
+  animation:amb 34s var(--ease) infinite alternate;
+}
+@keyframes amb{
+  from{transform:translate3d(-2.6%,-1.1%,0) scale(1)}
+  to{transform:translate3d(2.6%,1.3%,0) scale(1.07)}
+}
+
+/* No CSS mask here on purpose. The field's own falloff feathers the far
+   edges, and a mask would also clip the click ripples, which are drawn on
+   this same canvas and need to survive a tap in the corner of the screen. */
+#dots{
+  display:block;position:absolute;top:0;left:0;z-index:0;
+  width:100%;height:var(--docH,100%);pointer-events:none;
+}
+/* If the canvas can't be used, a masked CSS halftone stands in for it. */
+html.nodots #dots{display:none}
+/* The stand-in has to run the length of the page too, so the mask is a
+   vertical corridor rather than one viewport-sized ellipse: dark down the
+   middle where the content sits, brighter towards the left and right, and
+   feathered at both edges. That is the same shape dotBuild draws, and being
+   purely horizontal it cannot repeat or seam however long the page is. */
+html.nodots .bgfx::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.3) .9px,transparent 1px);
+  background-size:17px 17px;
+  -webkit-mask:linear-gradient(90deg,transparent 0%,#000 17%,#000 33%,transparent 47%,transparent 53%,#000 67%,#000 83%,transparent 100%);
+          mask:linear-gradient(90deg,transparent 0%,#000 17%,#000 33%,transparent 47%,transparent 53%,#000 67%,#000 83%,transparent 100%);
+}
+
+/* The soft light that trails the pointer — a cursor halo on a desktop, the
+   light under a fingertip on a phone. It is a fixed-size element moved with
+   translate3d and nothing else, so following the pointer costs a composite
+   rather than a repaint of a full-screen gradient. Its opacity and scale are
+   written by the same animation frame that paints the dots, which is why
+   there is no CSS transition on either.
+
+   It lives inside #wavefx in the markup, and not as a sibling of it, for one
+   concrete reason: it is positioned in document coordinates and is 600px
+   across, so near the foot of a page its own box would hang past the end of
+   the document and add up to 300px of scrollable height. The page would grow,
+   --docH would grow with it, the canvas would be rebuilt one size larger, and
+   round it would go again. #wavefx clips, so nothing inside it can push the
+   page out. */
+#dotglow{
+  display:block;position:absolute;top:0;left:0;z-index:0;pointer-events:none;
+  width:600px;height:600px;margin:-300px 0 0 -300px;
+  opacity:0;transform:translate3d(-9999px,-9999px,0);
+  will-change:transform,opacity;contain:strict;
+  background:radial-gradient(closest-side circle,
+    rgba(255,255,255,.085),rgba(255,255,255,.032) 36%,
+    rgba(255,255,255,.009) 62%,transparent 78%);
+}
+
+/* ----------------------------------------------------------------------
+   THE WAVEFRONT — the big circular sweep a click sends across the screen.
+
+   Why this is not on the canvas. The dot field repaints by dirty region:
+   each frame it clears and redraws only a band around each live wave. That
+   is what keeps the dot interaction cheap, and it works precisely because
+   the band is small. A wave that crosses the whole viewport would mean
+   clearing and repainting most of the screen every frame — on a mid-range
+   Android that is the difference between 60fps and a slideshow.
+
+   So the work is split by what each surface is good at. The canvas keeps
+   the part that has to touch individual dots: the displacement, the
+   brightening, the thin luminous rings near the origin. This layer carries
+   the part that only has to look like light: a feathered disc that sweeps
+   out across everything. It is transform and opacity only, which the
+   compositor does on the GPU without ever asking the main thread to paint,
+   so the sweep is free no matter how large it gets.
+
+   Both are driven by the one animation frame in dfxFrame. There is no
+   second loop, no CSS animation per click, and no element is created or
+   destroyed on a tap — the pool below is allocated once and reused.
+
+   The gradient is read from the outside in, and it is shaped like a cross
+   section through a real ripple rather than like a ring: a feathered outer
+   edge, a bright luminous crest, a dark trough immediately behind it where
+   the surface dips, then a second, fainter crest, a second trough, and a
+   gently lifted interior that settles back to nothing. Those alternating
+   bands are what the eye reads as water: one circle reads as a drawn
+   outline, a crest-trough-crest train reads as a surface deforming.
+
+   Because the whole element is scaled, every band thickens as the disc
+   grows, which is how a real wavefront disperses.
+
+   The layer is document-tall and absolutely positioned, like the dots, so a
+   ripple belongs to the spot on the page that was clicked. Scroll away and
+   come back mid-ripple and it is still where you left it.
+   ---------------------------------------------------------------------- */
+#wavefx{
+  position:absolute;top:0;left:0;z-index:0;
+  width:100%;height:var(--docH,100%);pointer-events:none;
+  overflow:hidden;contain:paint;
+}
+#wavefx .wf{
+  position:absolute;left:0;top:0;display:block;
+  width:10px;height:10px;margin:-5px 0 0 -5px;   /* set per spawn in JS */
+  border-radius:50%;opacity:0;
+  transform:translate3d(-9999px,-9999px,0) scale(.02);
+  will-change:transform,opacity;
+  background:radial-gradient(closest-side circle,
+    rgba(255,255,255,.042) 0%,
+    rgba(255,255,255,.050) 44%,
+    rgba(255,255,255,.088) 62%,                  /* inner crest            */
+    rgba(255,255,255,.012) 72%,                  /* inner trough           */
+    rgba(255,255,255,.150) 83%,                  /* second crest           */
+    rgba(255,255,255,.006) 89.5%,                /* the trough: a lens edge */
+    rgba(255,255,255,.255) 94%,
+    rgba(255,255,255,.480) 96.6%,                /* the luminous boundary  */
+    rgba(255,255,255,.105) 99%,                  /* feathered outer edge   */
+    transparent 100%);
+}
+/* The trailing wave is dimmer and cooler, and its crests sit a shade
+   further in — two or three of these at slightly different scales and
+   speeds is what gives the sweep its depth and its refractive quality. */
+#wavefx .wf.w2{
+  background:radial-gradient(closest-side circle,
+    rgba(255,255,255,.026) 0%,
+    rgba(255,255,255,.030) 52%,
+    rgba(255,255,255,.062) 68%,
+    rgba(255,255,255,.008) 78%,
+    rgba(255,255,255,.098) 88%,
+    rgba(255,255,255,.004) 92.5%,
+    rgba(255,255,255,.240) 97.2%,
+    rgba(255,255,255,.048) 99.3%,
+    transparent 100%);
+}
+/* The third layer is the deep one: almost no crest, mostly a broad dim lens
+   that lags well behind the others and reads as the swell underneath. */
+#wavefx .wf.w3{
+  background:radial-gradient(closest-side circle,
+    rgba(255,255,255,.020) 0%,
+    rgba(255,255,255,.016) 60%,
+    rgba(255,255,255,.044) 84%,
+    rgba(255,255,255,.003) 93%,
+    rgba(255,255,255,.120) 98%,
+    transparent 100%);
+}
+/* Subtle keeps the sweep at about half the presence and drops the trailing
+   layer — that is decided in fxCfg, because opacity here is written inline
+   by the frame loop and a stylesheet rule could not win against it. Off is
+   belt and braces: fxCfg already returns null, and this makes it visual. */
+/* Off and reduced motion hide the waves, not the box. #wavefx is also the
+   clipping layer for the pointer light that lives inside it (see the note on
+   #dotglow above), and a display:none box would take that with it — and
+   would also let the light extend the page's scrollable height, which is how
+   a background layer ends up changing the size of the document it is
+   measuring itself against. */
+html[data-fxlevel="off"] #wavefx .wf{display:none}
+@media(prefers-reduced-motion:reduce){#wavefx .wf{display:none}}
+
+/* Retired Classic furniture never appears. (#fx, #deco and .bgx are back in
+   3.0 as the theme layers — see css-v3.) */
+.hsign,.dly,.rbx,.abp,#cover,#shield{display:none!important}
+#themeBtn{display:none!important}
+.pop{display:none}
+.hero,.holi-pill,.pass,.a-card .a-vis,.foot-keys{display:none}
+.tbtn{display:none}
+

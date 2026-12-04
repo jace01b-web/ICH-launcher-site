@@ -1,0 +1,23 @@
+/* ======================================================================
+   16 · MOTION
+   Off is off; Subtle is short and restrained; Full gets the richer moves.
+   ====================================================================== */
+html[data-fxlevel="full"] .sv.on .grid>.card{animation:cardIn .46s var(--ease) both;animation-delay:calc(var(--i,0) * 22ms)}
+html[data-fxlevel="subtle"] .sv.on .grid>.card{animation:cardIn .26s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}}
+html[data-fxlevel="full"] .hero3>*{animation:mvrise .6s var(--ease) both}
+html[data-fxlevel="full"] .hero3 h2{animation-delay:.04s}
+html[data-fxlevel="full"] .hero3 p{animation-delay:.09s}
+html[data-fxlevel="full"] .hero3 .h3-stats{animation-delay:.14s}
+html[data-fxlevel="full"] #s-home.on>.wrap>.feat{animation:mvrise .6s var(--ease) .1s both}
+html[data-fxlevel="full"] .setpane.on .grpset{animation:mvrise .42s var(--ease) both}
+html[data-fxlevel="full"] .setpane.on .grpset:nth-child(2){animation-delay:.05s}
+html[data-fxlevel="full"] .setpane.on .grpset:nth-child(3){animation-delay:.1s}
+@keyframes mvrise{from{opacity:0;transform:translate3d(0,12px,0)}}
+html[data-fxlevel="off"] .bgfx::after,html[data-fxlevel="off"] .feat .fi::after{animation:none}
+html.page-hidden .bgfx::after{animation-play-state:paused}
+/* reduced motion: honoured unless the person explicitly chose more in Effects */
+@media(prefers-reduced-motion:reduce){
+  html:not(.fx-override) .bgfx::after{animation:none}
+}
+

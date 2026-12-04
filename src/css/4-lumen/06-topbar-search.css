@@ -1,0 +1,97 @@
+/* ======================================================================
+   6 · TOP BAR AND SEARCH
+   ====================================================================== */
+.topbar{
+  gap:12px;background:linear-gradient(180deg,rgba(12,12,20,.72),rgba(12,12,20,.5));
+  border-bottom:1px solid var(--glass-line);
+  box-shadow:0 10px 30px -24px rgba(0,0,0,.9);
+}
+html[data-blur="off"] .topbar,html[data-blur="low"] .topbar{background:color-mix(in srgb,var(--bg) 92%,#000)}
+.sbar{flex:0 1 520px;max-width:520px}
+.search{
+  height:42px;padding:0 76px 0 42px;border-radius:14px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(0,0,0,.2);
+  font-size:13.5px;
+}
+.search::placeholder{color:var(--tx3)}
+.search:hover{background:rgba(255,255,255,.05);border-color:var(--line3)}
+.search:focus{
+  background:rgba(255,255,255,.06);border-color:var(--ac-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 4px var(--ac-soft),0 12px 30px -16px var(--ac-glow);
+}
+.sbar .si{left:14px;width:16px;height:16px;color:var(--tx3)}
+.sbar:focus-within .si{color:var(--ac-tx)}
+.sbar kbd{right:12px;min-width:22px;text-align:center;background:rgba(255,255,255,.05);border-color:var(--line2);color:var(--tx3)}
+.sbar .sclear{width:26px;height:26px;right:9px;background:rgba(255,255,255,.07);border-color:var(--line2)}
+.sbar .sclear:hover{background:rgba(255,255,255,.14);color:#fff}
+.lsbar{max-width:none;margin:0 0 16px}
+.lsbar .search{padding-right:16px;height:44px}
+
+/* results: nearly opaque (it hangs below the top bar, whose glass can't reach
+   past its own edge), with type badges you can read at a glance */
+.sres{
+  top:calc(100% + 10px);padding:6px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(26,26,40,.985),rgba(18,18,28,.985));
+  border:1px solid var(--line3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px -20px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4);
+  max-height:min(64vh,470px);
+}
+.sres-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 8px;font-size:10.5px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.sres-h .kh{letter-spacing:0;text-transform:none;font-weight:500;font-size:11px;color:var(--tx4)}
+.sres-h kbd,.sbar.filled .sres-h kbd{position:static;translate:none;display:inline-block;padding:2px 5px;font-size:9.5px;pointer-events:none}
+.sres .row{position:relative;gap:12px;padding:9px 10px;border-radius:12px;border:1px solid transparent}
+.sres .row .hub-ic{width:36px;height:36px;border-radius:11px}
+.sres .row b{font-size:13.5px;font-weight:600}
+.sres .row b mark{background:none;color:var(--ac-tx);text-decoration:underline;text-decoration-color:var(--ac-line);text-underline-offset:3px}
+.sres .row small{color:var(--tx3)}
+.sres .row:hover{background:rgba(255,255,255,.04)}
+.sres .row.sel{background:linear-gradient(90deg,var(--ac-soft),rgba(255,255,255,.02));border-color:color-mix(in srgb,var(--ac) 28%,transparent)}
+.sres .row.sel::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--ac);box-shadow:0 0 10px var(--ac-glow)}
+.sres .row .ty{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:30px;font-size:10px;letter-spacing:.06em;border:1px solid transparent}
+.sres .row .ty svg{width:11px;height:11px;stroke-width:2}
+.ty.t-apps{color:#c4b5fd;background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.3)!important}
+.ty.t-hubs{color:#67e8f9;background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.28)!important}
+.ty.t-links{color:#fcd34d;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.28)!important}
+.ty.t-proxies{color:#86efac;background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.28)!important}
+.sres .none{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px;color:var(--tx3);font-size:12.5px}
+.sres .none b{color:var(--tx);font-size:13.5px;font-weight:600}
+.sres .none .ne{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--tx3)}
+.sres .none .ne svg{width:18px;height:18px}
+.sres .none a{cursor:pointer;color:var(--ac-tx);border-bottom:1px solid var(--ac-line)}
+.sres .none.more{padding:10px 12px 6px}
+.sres .none.more a{display:inline-flex;align-items:center;gap:5px;border:0}
+html[data-fxlevel="full"] .sres{animation:sresIn .22s var(--ease) both}
+html[data-fxlevel="subtle"] .sres{animation:sresIn .14s var(--ease) both}
+@keyframes sresIn{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+html[data-fxlevel="full"] .sres .row{animation:rowIn .26s var(--ease) both;animation-delay:calc(var(--ri,0) * 18ms)}
+@keyframes rowIn{from{opacity:0;transform:translateY(4px)}}
+
+.tact{gap:8px}
+.abtn{
+  height:40px;padding:0 14px;border-radius:13px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line2);color:var(--tx2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+.abtn:hover{background:rgba(255,255,255,.07);border-color:var(--line3);color:#fff}
+.abtn.icon{width:40px}
+.abtn.icon:hover svg{transform:rotate(40deg)}
+.abtn svg{transition:transform var(--t3) var(--ease)}
+.menub{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.04);border-color:var(--line2)}
+/* holiday indicator: only while a holiday theme is applied automatically */
+.holchip{
+  display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px 0 10px;border-radius:13px;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--a) 22%,rgba(15,15,24,.6)),rgba(15,15,24,.55));
+  border:1px solid color-mix(in srgb,var(--a) 40%,transparent);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px -14px var(--ac-glow);
+  transition:transform var(--t1),border-color var(--t1);
+}
+.holchip[hidden]{display:none}
+.holchip .hc-e{font-size:16px;line-height:1}
+.holchip em{font-style:normal;font-size:9px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;border-radius:20px;background:rgba(255,255,255,.14);color:#fff}
+.holchip:hover{border-color:color-mix(in srgb,var(--a) 70%,transparent)}
+html[data-fxlevel="full"] .holchip:not([hidden]){animation:chipIn .5s var(--spring) both}
+@keyframes chipIn{from{opacity:0;transform:translateY(-6px) scale(.9)}}
+@media(max-width:1180px){.holchip b{display:none}}
+@media(max-width:560px){.holchip em{display:none}.holchip{padding:0 10px;width:40px;justify-content:center}}
+

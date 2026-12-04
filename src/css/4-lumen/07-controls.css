@@ -1,0 +1,62 @@
+/* ======================================================================
+   7 · CONTROLS
+   ====================================================================== */
+.btn{height:40px;border-radius:13px;font-weight:600}
+.btn.pri{
+  background:var(--ac-grad);color:var(--ac-ink);border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.18),0 10px 24px -12px var(--ac-glow);
+  overflow:hidden;
+}
+.btn.pri:hover{background:var(--ac-grad);filter:brightness(1.08) saturate(1.05);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 14px 30px -12px var(--ac-glow)}
+.btn.sec{background:rgba(255,255,255,.045);border-color:var(--line2);color:var(--tx);box-shadow:var(--lip)}
+.btn.sec:hover{background:rgba(255,255,255,.08);border-color:var(--line3)}
+.btn.ghost{border-color:var(--line2);color:var(--tx2)}
+.btn.ghost:hover{background:rgba(255,255,255,.05);color:#fff}
+.btn.sm{height:34px;border-radius:10px}
+/* a sheen that sweeps across primary buttons on hover */
+.btn.pri .shine,.btn.pri::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-160%) skewX(-18deg)}
+html[data-fxlevel="full"] .btn.pri:hover::before{transition:transform .7s var(--ease);transform:translateX(330%) skewX(-18deg)}
+
+.segc{padding:4px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid var(--line2);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.segc button{border-radius:9px;color:var(--tx3);font-weight:560}
+.segc button.on{color:#fff}
+.segc .segi{border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 26%,#24243a),color-mix(in srgb,var(--ac) 14%,#1c1c2c));
+  border:1px solid color-mix(in srgb,var(--ac) 38%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 14px -6px var(--ac-glow);
+  transition:transform .34s var(--spring),width .34s var(--spring)}
+html[data-fxlevel="subtle"] .segc .segi{transition-timing-function:var(--ease);transition-duration:.22s}
+
+.tg{width:48px;height:28px;background:rgba(255,255,255,.08);border:1px solid var(--line2);box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.tg i{width:20px;height:20px;top:3px;left:3px;background:#c9cad6;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .34s var(--spring),width .2s var(--ease),background .2s}
+.tg.on{background:var(--ac-grad);border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -8px var(--ac-glow)}
+.tg.on i{transform:translateX(20px);background:#fff}
+.tg:active i{width:24px}
+.tg.on:active i{transform:translateX(16px)}
+
+.field{height:38px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.field:focus{background:rgba(255,255,255,.06);border-color:var(--ac-line);box-shadow:0 0 0 4px var(--ac-soft)}
+.pill{background:rgba(255,255,255,.04);border-color:var(--line2)}
+.pill:hover{background:rgba(255,255,255,.08)}
+.stp{background:rgba(255,255,255,.05);border-color:var(--line2)}
+.keycap{background:rgba(255,255,255,.04);border-color:var(--line2)}
+.keycap.live{border-color:var(--ac-line);color:var(--ac-tx);box-shadow:0 0 0 4px var(--ac-soft)}
+kbd{background:rgba(255,255,255,.05);border-color:var(--line2);color:var(--tx2)}
+
+.dd-t{height:38px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.dd-t:hover{background:rgba(255,255,255,.07);border-color:var(--line3)}
+.dd.open .dd-t{border-color:var(--ac-line);box-shadow:0 0 0 4px var(--ac-soft)}
+.dd-pop{
+  position:absolute;padding:6px;border-radius:15px;background:var(--glass-bg2);
+  border:1px solid var(--glass-line);box-shadow:var(--lip2),0 28px 64px -18px rgba(0,0,0,.9);
+}
+.dd-o{border-radius:10px}
+.dd-o:hover,.dd-o.cur{background:rgba(255,255,255,.07)}
+.dd-o.on{color:#fff}
+.dd-o.on .dd-ck{color:var(--ac-tx)}
+.dd-o.on.cur,.dd-o.on:hover{background:var(--ac-soft)}
+html[data-fxlevel="full"] .dd-pop.in{animation:ddIn .22s var(--spring) both}
+html[data-fxlevel="full"] .dd-pop.up.in{animation-name:ddInUp}
+
+/* press feedback picks up the accent */
+@keyframes pressRing{from{outline-color:color-mix(in srgb,var(--ac) 45%,transparent);outline-offset:-1px}to{outline-color:transparent;outline-offset:12px}}
+

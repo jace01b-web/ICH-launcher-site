@@ -1,0 +1,68 @@
+/* ---------- toasts / trouble / to-top ---------- */
+.toasts{position:fixed;bottom:16px;right:16px;z-index:500;display:flex;flex-direction:column-reverse;gap:7px;pointer-events:none;max-width:min(340px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:var(--r2);background:var(--s3);border:1px solid var(--line2);box-shadow:var(--sh2);font-size:13px;font-weight:550;animation:tin .22s var(--ease),tout .25s ease 2.9s forwards}
+.toast i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--tx3)}
+.toast.ok i{background:var(--ok)}
+.toast.err i{background:var(--bad)}
+.toast.load i{background:var(--ac);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.35}}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+@keyframes tout{to{opacity:0;transform:translateY(4px)}}
+html[data-fxlevel="off"] .toast{animation:none}
+.trouble{position:fixed;left:50%;bottom:18px;z-index:450;display:flex;align-items:center;gap:12px;width:min(520px,calc(100vw - 24px));padding:12px 14px;border-radius:var(--r3);background:var(--s2);border:1px solid var(--line2);box-shadow:var(--sh3);transform:translate(-50%,16px);opacity:0;transition:transform var(--t2) var(--ease),opacity var(--t2)}
+.trouble.in{transform:translate(-50%,0);opacity:1}
+.trouble .te{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--s4);color:var(--warn)}
+.trouble .te svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.trouble .tx{flex:1;min-width:0}
+.trouble .tx b{display:block;font-size:13px;font-weight:600}
+.trouble .tx small{display:block;margin-top:1px;font-size:12px;color:var(--tx2);line-height:1.45}
+.tclose{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:var(--s4);color:var(--tx3)}
+.tclose svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.tclose:hover{color:var(--tx)}
+@media(max-width:560px){.trouble{flex-wrap:wrap}.trouble .tx{flex:1 1 60%}.trouble .btn{width:100%}}
+.totop{position:fixed;right:16px;bottom:16px;z-index:40;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--s3);border:1px solid var(--line2);color:var(--tx2);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity var(--t2),transform var(--t2)}
+.totop svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--s4);color:var(--tx)}
+html.app-open .totop,#qpause.on~.totop{display:none}
+
+/* ---------- boot ---------- */
+html.booting,html.booting body{overflow:hidden}
+#boot{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);transition:opacity .34s ease,visibility 0s .34s}
+#boot.done{opacity:0;visibility:hidden;pointer-events:none}
+#boot .b-stars,#boot .b-orb{display:none}
+#boot .bw{text-align:center;padding:24px}
+#boot .bring{position:relative;width:66px;height:66px;margin:0 auto 20px;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line2),0 0 0 7px rgba(255,255,255,.02)}
+#boot .bring span{display:none}
+#boot .bring svg,#boot img{width:100%;height:100%;display:block;border-radius:50%}
+#boot h1{font-size:16px;font-weight:650;letter-spacing:-.015em;color:var(--tx)}
+#boot .bbar{width:168px;height:3px;margin:18px auto 11px;border-radius:3px;background:var(--s3);overflow:hidden}
+#boot .bbar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ac);transition:width .3s var(--ease)}
+#boot p{font-size:12px;font-weight:550;color:var(--tx3)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:12.5px;color:var(--tx3)}
+.foot-card{display:flex;align-items:center;gap:11px}
+.foot-card .fc-i{flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line2)}
+.foot-card .fc-i svg,.foot-card img{width:100%;height:100%;display:block}
+.foot-card b{display:block;font-size:12.5px;font-weight:600;color:var(--tx)}
+.foot-card span{font-size:12px;color:var(--tx3)}
+.foot strong{color:var(--tx2)}
+.tqq{display:flex;align-items:center;gap:10px;margin-left:auto;padding:7px 12px 7px 8px;border-radius:20px;background:var(--s1);border:1px solid var(--line)}
+.tqq-badge{padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.07em;background:var(--s4);color:var(--tx2)}
+.tqq-txt small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.tqq-txt b{font-size:12px;font-weight:600;color:var(--tx2)}
+.tqq-sis{display:flex}
+.tqq-sis i{width:13px;height:13px;border-radius:50%;border:2px solid var(--s1);margin-left:-5px}
+.tqq-sis i:first-child{margin-left:0}
+@media(max-width:700px){.tqq{margin-left:0}}
+
+/* ---------- reduced motion + hidden page ---------- */
+/* reduced motion is honoured everywhere unless the person explicitly picked
+   Subtle or Full in Settings → Effects (html.fx-override) */
+@media(prefers-reduced-motion:reduce){
+  html:not(.fx-override) *,html:not(.fx-override) *::before,html:not(.fx-override) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+html[data-fxlevel="off"] *,html[data-fxlevel="off"] *::before,html[data-fxlevel="off"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animation-play-state:paused!important}
+

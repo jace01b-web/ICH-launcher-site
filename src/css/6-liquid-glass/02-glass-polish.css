@@ -1,0 +1,17 @@
+/* ======================================================================
+   3.3 · GLASS POLISH
+   Same rules as before (blur only on floating surfaces, gradients elsewhere);
+   the shared glass tokens get a deeper bevel, a curved specular and a soft
+   under-glow, and every pane that uses them picks it up at once.
+   ====================================================================== */
+:root{
+  --lg-top:rgba(255,255,255,.3);
+  --lg-bot:rgba(0,0,0,.44);
+  --lg-gloss:radial-gradient(140% 62% at 50% -20%,rgba(255,255,255,.2),rgba(255,255,255,0) 62%),linear-gradient(180deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.035) 26%,rgba(255,255,255,0) 54%,rgba(255,255,255,.02) 100%);
+  --lg-edge2:inset 0 1px 0 var(--lg-top),inset 0 0 0 1px rgba(255,255,255,.055),inset 1px 0 0 rgba(255,255,255,.07),inset -1px 0 0 rgba(255,255,255,.035),inset 0 -1px 0 var(--lg-bot),inset 0 14px 24px -18px rgba(255,255,255,.2),inset 0 -16px 26px -20px rgba(0,0,0,.55);
+  --lg-float:0 1px 2px rgba(0,0,0,.3),0 12px 28px -12px rgba(0,0,0,.6),0 34px 80px -34px rgba(0,0,0,.88);
+}
+/* the loading note is one panel, so it can afford a real lens like the featured card */
+.loadnote{-webkit-backdrop-filter:blur(calc(var(--gl-blur) * .7)) saturate(170%);backdrop-filter:blur(calc(var(--gl-blur) * .7)) saturate(170%)}
+html[data-blur="low"] .loadnote,html[data-blur="off"] .loadnote{-webkit-backdrop-filter:none;backdrop-filter:none}
+

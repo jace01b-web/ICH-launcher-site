@@ -1,0 +1,75 @@
+/* ---------- 12 · website cloaks ---------- */
+/* the cloak screen: the real website, full-screen, under a slim neutral bar */
+#cloakv{
+  position:fixed;inset:0;z-index:2147482500;display:flex;flex-direction:column;background:#fff;color:#202124;
+  opacity:0;transform:scale(1.012);transform-origin:50% 40%;
+  transition:opacity .28s var(--ease),transform .38s var(--ease-out);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+#cloakv[hidden]{display:none}
+#cloakv.in{opacity:1;transform:none}
+#cloakv.now{transition:none}
+#cloakv.out{opacity:0;transform:scale(1.006);transition:opacity .22s ease,transform .26s var(--ease)}
+.ckbar{flex:none;display:flex;align-items:center;gap:4px;height:38px;padding:0 6px;background:#f6f7f9;border-bottom:1px solid #e2e4e8;
+  padding-top:var(--safeT,0px)}
+.ckb{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#5f6368;transition:background .15s,color .15s}
+.ckb svg{width:16px;height:16px;stroke-width:2}
+.ckb:hover{background:#e8eaed;color:#202124}
+.ckb:focus-visible{outline:2px solid #1a73e8;outline-offset:1px}
+.ck-id{min-width:0;display:flex;align-items:center;gap:8px;padding:0 6px;font-size:13px}
+.ck-id b{font-weight:600;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-id small{font-size:12px;color:#80868b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-ic{flex:none;width:18px;height:18px;border-radius:4px;object-fit:contain}
+.ck-sp{flex:1}
+.ck-stage{position:relative;flex:1;min-height:0}
+#ckFrame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.ck-load{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;
+  background:#fff;color:#5f6368;font-size:13px;transition:opacity .28s var(--ease),visibility 0s .28s}
+#cloakv.loaded .ck-load{opacity:0;visibility:hidden;pointer-events:none}
+.ck-load b{font-size:16px;font-weight:600;color:#202124;max-width:40ch}
+.ck-load small{font-size:13px;line-height:1.6;color:#5f6368;max-width:46ch}
+.ck-load .ck-big{width:56px;height:56px;border-radius:14px;object-fit:contain;box-shadow:0 1px 3px rgba(60,64,67,.25),0 6px 20px -8px rgba(60,64,67,.3)}
+.ck-load .spinr{width:22px;height:22px;border:2.5px solid #e2e4e8;border-top-color:#1a73e8}
+.ck-load .btn.pri{background:#1a73e8;color:#fff;box-shadow:none;border:0}
+.ck-load .btn.pri:hover{filter:brightness(1.06)}
+.ck-load .btn.ghost{color:#3c4043;border-color:#dadce0}
+.ck-load .btn.ghost:hover{background:#f1f3f4;color:#202124}
+.ck-hint{z-index:6}
+@media(max-width:560px){.ck-id small{display:none}}
+/* the picker */
+.ck-pick .lbl small i.ck-key{display:inline-grid;place-items:center;width:16px;height:16px;margin:0 1px;border-radius:5px;vertical-align:-3px}
+.ck-key svg,.ck-f svg{width:10px;height:10px;stroke-width:2.6}
+.ck-key.ok,.ck-f.ok{background:rgba(74,222,128,.16);color:#86efac}
+.ck-key.no,.ck-f.no{background:rgba(251,191,36,.14);color:#fcd34d}
+.ck-sb{flex:none;max-width:none;margin:12px 0 2px}
+.ck-sb .search{height:40px;padding-right:14px}
+.ck-list{max-height:min(56vh,480px);overflow:auto;overscroll-behavior:contain;margin:8px -4px 0;padding:0 4px 6px;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 10px,#000 calc(100% - 14px),transparent);mask:linear-gradient(180deg,transparent,#000 10px,#000 calc(100% - 14px),transparent)}
+.ck-gh{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-size:9.5px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3)}
+.ck-gh:first-child{margin-top:8px}
+.ck-gh i{font-style:normal;letter-spacing:0;padding:1px 6px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--tx3)}
+.ck-gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.ck-t{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border-radius:13px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--tx2);font-size:12.8px;font-weight:550;
+  transition:background .18s,border-color .18s,color .18s,transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.ck-t:hover{background:rgba(255,255,255,.06);border-color:var(--line3);color:#fff}
+html[data-fxlevel="full"] .ck-t:hover{transform:translateY(-2px)}
+.ck-t.on{color:#fff;border-color:color-mix(in srgb,var(--ac) 60%,transparent);
+  background:linear-gradient(100deg,var(--ac-soft),rgba(255,255,255,.02));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent),0 12px 28px -18px var(--ac-glow)}
+.ck-ti{flex:none;width:28px;height:28px;padding:3px;border-radius:9px;background:#fff;object-fit:contain;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ck-tn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-f{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:6px}
+.ck-t.on .ck-tn::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac-glow);vertical-align:1px}
+.ck-none{padding:22px 8px;text-align:center;color:var(--tx3);font-size:12.5px}
+/* the live tab preview */
+.ck-tab{display:inline-flex;align-items:center;gap:8px;max-width:min(300px,62vw);height:34px;padding:0 10px 0 11px;border-radius:11px 11px 4px 4px;
+  background:linear-gradient(180deg,#2a2a36,#22222c);border:1px solid var(--line2);border-bottom-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px -12px rgba(0,0,0,.8);font-size:12.5px;font-weight:520;color:#e8e8ee}
+.ck-tab img{flex:none;width:16px;height:16px;border-radius:3px;object-fit:contain}
+.ck-tab b{flex:1;min-width:0;font-weight:520;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck-tab i{flex:none;display:grid;place-items:center;width:16px;height:16px;color:#8a8a96}
+.ck-tab i svg{width:10px;height:10px;stroke-width:2.6}
+.ck-bi{width:16px;height:16px;border-radius:4px;background:#fff;padding:1px;object-fit:contain}
+
