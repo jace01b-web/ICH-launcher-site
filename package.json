@@ -1,0 +1,7 @@
+{
+  "name": "ich-launcher-and-backend",
+  "private": true,
+  "description": "The ICH launcher (index.html) plus the ICH backend (api/z.js). No build step.",
+  "engines": { "node": ">=18" },
+  "dependencies": { "firebase-admin": "^12.7.0" }
+}
