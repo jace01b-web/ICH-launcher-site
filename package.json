@@ -1,7 +1,7 @@
 {
-  "name": "ich-launcher-and-backend",
+  "name": "ich-backend",
   "private": true,
-  "description": "The ICH launcher (index.html) plus the ICH backend (api/z.js). No build step.",
+  "description": "The Itsuki's Chat Hub backend (api/z.js) on its own. Not a launcher, not the site.",
   "engines": { "node": ">=18" },
   "dependencies": { "firebase-admin": "^12.7.0" }
 }
