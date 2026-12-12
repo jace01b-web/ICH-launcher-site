@@ -154,7 +154,8 @@ async function openInTab(h,opt){
   }catch(e){
     try{
       win.document.body.innerHTML='<p style="max-width:34ch;text-align:center;line-height:1.6">Couldn’t load '
-       +esc(h.name)+'.<br>Close this tab and try again from the launcher.</p>';
+       +esc(h.name)+'.<br>Close this tab and try again from the launcher.'
+       +'<br><small style="opacity:.55;font-size:12px;word-break:break-word">'+esc(String(e&&e.message||e).slice(0,220))+'</small></p>';
     }catch(_){}
     toast('Failed to load '+h.name,'err');
   }

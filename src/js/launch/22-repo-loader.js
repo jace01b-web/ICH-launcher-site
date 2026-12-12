@@ -62,6 +62,9 @@ var A=window.Audio;if(A){window.Audio=function(u){var a=new A();if(u!==undefined
 }catch(e){try{console.error('vfs',e)}catch(_){}}};
 
 const RLSKIP=/(^|\/)(\.gitattributes|\.gitignore|license[^\/]*|readme[^\/]*|[^\/]*\.(bat|sh|md))$/i;
+/* server-only files (Cloudflare Pages functions/config, e.g. Surge's AI server). A page never asks for them, and a
+   failed download of one used to stop the whole app from opening, so they are never downloaded. */
+const RLSERVER=/^(functions\/.*|_routes\.json|_headers|_redirects|wrangler\.(toml|jsonc?))$/i;
 const RLPACK=/\.(ssp|br|gz|unityweb)\.js$/i;
 const rlEnc=p=>p.split('/').map(encodeURIComponent).join('/');
 const rlLS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
@@ -200,7 +203,7 @@ async function rlInflate(R,treeFiles,path,bytes){
 function rlPlan(files){
   const have=new Set(files.map(f=>f[0])),plan=[];
   for(const [p,v,s] of files){
-    if(RLSKIP.test(p))continue;
+    if(RLSKIP.test(p)||RLSERVER.test(p))continue;
     if(RLPACK.test(p)){
       const real=p.replace(/\.ssp\.js$/i,'').replace(/\.js$/i,'');
       if(have.has(real))continue;                   // the plain file is there, ignore the pack copy
