@@ -43,7 +43,7 @@ function ico(h){
 const heartBtn=h=>'<button class="heart'+(isFav(h)?' on':'')+'" data-fav="'+esc(h.key)+'" type="button" aria-pressed="'+isFav(h)+'" aria-label="Favorite '+esc(h.name)+'">'+svgi('heart')+'</button>';
 function card(h,i){
   return '<div class="card" role="button" tabindex="0" data-k="'+esc(h.key)+'" aria-label="Open '+esc(h.name)+'" style="--i:'+Math.min(i||0,14)+'">'
-   +heartBtn(h)+ico(h)
+   +'<i class="xm-cap" aria-hidden="true"></i>'+heartBtn(h)+ico(h)
    +'<div class="nm"><div class="hub-nm">'+esc(h.name)+'</div>'
      +(h.desc?'<div class="hub-desc">'+esc(h.desc)+'</div>':'')
      +(h.group?'<span class="tag">'+esc(h.group)+'</span>':'')
@@ -52,13 +52,14 @@ function card(h,i){
    +'</div>';
 }
 function arena(h){
+  if(h.ai)return aiCard(h);                 /* 3.2: an AI app gets its own card (js_whatsnew.js) */
   const tags=(h.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('');
-  const parts=String(h.name).split('.');
-  return '<div class="a-card" role="button" tabindex="0" data-k="'+esc(h.key)+'" aria-label="Play '+esc(h.name)+'">'
-   +'<div class="a-main"><div class="a-top"><span class="a-badge">Featured game</span><span class="a-by">by Suki</span></div>'
-   +'<div class="a-title">'+esc(parts[0])+'<span>.'+esc(parts.slice(1).join('.'))+'</span></div>'
+  const parts=String(h.name).split('.'),cta=h.cta||'Play now';     /* "1v1.ARENA" -> 1v1 + small .ARENA; a name without a dot stays whole */
+  return '<div class="a-card" role="button" tabindex="0" data-k="'+esc(h.key)+'" aria-label="'+esc(cta+': '+h.name)+'">'
+   +'<div class="a-main"><div class="a-top"><span class="a-badge">'+esc(h.badge||'Featured game')+'</span><span class="a-by">by Suki</span></div>'
+   +'<div class="a-title">'+esc(parts[0])+(parts.length>1?'<span>.'+esc(parts.slice(1).join('.'))+'</span>':'')+'</div>'
    +'<div class="a-desc">'+esc(h.desc||'')+'</div><div class="a-tags">'+tags+'</div></div>'
-   +'<span class="a-play">Play now '+svgi('arrow')+'</span></div>';
+   +'<span class="a-play">'+esc(cta)+' '+svgi('arrow')+'</span></div>';
 }
 const mini=h=>'<button class="mini" type="button" data-k="'+esc(h.key)+'">'+ico(h)+'<span class="t">'+esc(h.name)+'</span></button>';
 const setT=(id,v)=>{const e=$('#'+id);if(e&&e.textContent!==String(v))e.textContent=v};

@@ -8,7 +8,7 @@ const nthDow=(y,m,dow,n)=>D(y,m,1+((dow-D(y,m,1).getDay()+7)%7)+(n-1)*7);
 const lastDow=(y,m,dow)=>{const l=D(y,m+1,0);return addD(l,-((l.getDay()-dow+7)%7))};
 const easter=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,t=h+l-7*m+114;return D(y,(t/31|0)-1,t%31+1)};
 const LUNAR={2024:[1,10],2025:[0,29],2026:[1,17],2027:[1,6],2028:[0,26],2029:[1,13],2030:[1,3],2031:[0,23],2032:[1,11],2033:[0,31],2034:[1,19],2035:[1,8],2036:[0,28],2037:[1,15],2038:[1,4],2039:[0,24],2040:[1,12]};
-/* Hanukkah and Eid come from the browser's built-in Hebrew / Islamic calendars */
+/* Eid comes from the browser's built-in Islamic calendar */
 const calCache={};
 function calFind(cal,test,y,from,days){
   const key=cal+y+from;if(key in calCache)return calCache[key];
@@ -36,7 +36,6 @@ const HOL={
   halloween:y=>({s:D(y,9,1),e:D(y,9,31),p:D(y,9,31)}),
   veterans:y=>({s:D(y,10,9),e:D(y,10,11),p:D(y,10,11)}),
   thanks:y=>{const p=nthDow(y,10,4,4);return{s:D(y,10,20),e:p,p}},
-  hanukkah:y=>{const k=calFind('hebrew',p=>/Kislev/i.test(p.month)&&+p.day===25,y,300,100);return k?{s:addD(k,-1),e:addD(k,7),p:k}:null},
   xmas:y=>({s:D(y,11,1),e:D(y,11,26),p:D(y,11,25)}),
   eid:y=>{const a=calFind('islamic-umalqura',p=>/Shaww/i.test(p.month)&&+p.day===1,y,0,380),b=calFind('islamic-umalqura',p=>/Hijjah/i.test(p.month)&&+p.day===10,y,0,380);return[a&&{s:addD(a,-1),e:addD(a,2),p:a},b&&{s:addD(b,-1),e:addD(b,2),p:b}]}
 };

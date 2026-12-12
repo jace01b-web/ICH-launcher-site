@@ -10,7 +10,7 @@ function renderNav(){
       +'<b>'+n+'</b>'+(k==='favs'?'<em id="fb"></em>':'')+'</button>').join('')
    +'</div>';
   nav.innerHTML='<div class="brand"><span class="bi">'+ichMark({label:'ICH'})+'</span>'
-    +'<span class="bt"><b>Itsukis Chat Hub</b><small>Launcher 3.1</small></span></div>'
+    +'<span class="bt"><b>Itsukis Chat Hub</b><small>Launcher '+LVER+'</small></span></div>'
     +'<div class="nlabel">Library</div>'+tabsHtml
     +'<div class="nspace"></div>'
     +'<div class="nfoot">'

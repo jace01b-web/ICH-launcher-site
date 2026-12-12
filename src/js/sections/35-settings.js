@@ -442,13 +442,24 @@ WIRE.advanced=()=>{
 /* ---- 10. About ---- */
 PANES.about=()=>grp('Itsukis Chat Hub Launcher',' ',
   '<div class="kvs">'
-   +'<div class="kv"><small>Version</small><b>3.1</b></div>'
+   +'<div class="kv"><small>Version</small><b>'+LVER+'</b></div>'
    +'<div class="kv"><small>Design</small><b>Modern 3.1</b></div>'
    +'<div class="kv"><small>Catalogue</small><b>'+ALL.length+' games, apps, hubs and proxies</b></div>'
    +'<div class="kv"><small>Made by</small><b>Jace</b></div>'
   +'</div>'
+ +row('What’s new','What changed in the latest update ('+LVER+').','<button class="btn sec sm" id="abNew" type="button">'+svgi('spark')+'Open</button>')
  +row('Replay the tutorial','The guided tour from your first visit.','<button class="btn sec sm" id="abTour" type="button">'+svgi('play')+'Replay</button>')
  +row('Download launcher','The auto-updating loader.','<button class="btn sec sm" id="abDl" type="button">'+svgi('dl')+'Download</button>'))
+ +grp('What changed in 3.2','',
+   '<ul class="chg">'
+   +'<li>Surge, an AI chatbot made by Suki, is built in and featured on Home. It runs from GitHub with jsDelivr and built-in backups.</li>'
+   +'<li>A new AI feature card with a live chat preview, so it’s clear Surge is an AI.</li>'
+   +'<li>1v1.ARENA is now a regular card in Suki’s Games.</li>'
+   +'<li>A brand-new Christmas theme: a snowy village, a big decorated tree under the moon, Santa’s sleigh, falling snow, candy-cane buttons, a countdown to Christmas and an “Open a gift” button with Christmas jokes.</li>'
+   +'<li>Much less lag: nothing moves behind the frosted glass any more, and Christmas lowers its own quality on computers that can’t keep up.</li>'
+   +'<li>Removed the Hanukkah theme. Christmas still turns on automatically in December.</li>'
+   +'<li>An update log that shows once per browser when the launcher updates.</li>'
+   +'</ul>')
  +grp('What changed in 3.1','',
    '<ul class="chg">'
    +'<li>Website cloaks: pick from '+CLOAKS.length+' sites; launched tabs carry its title and icon, and the shortcut opens it full-screen.</li>'
@@ -469,6 +480,7 @@ PANES.about=()=>grp('Itsukis Chat Hub Launcher',' ',
  +note('Every proxy, hub and game here belongs to its original creators. Full credit to them.'));
 WIRE.about=()=>{
   $('#abTour').onclick=()=>obStart(true);
+  $('#abNew').onclick=()=>wnOpen();
   $('#abDl').onclick=dlLauncher;
 };
 

@@ -114,6 +114,7 @@ function obEnd(skipped){
   if(at!==back)go(back);
   if(OB.replay&&back==='set'){setTimeout(()=>{try{showCat(setCat)}catch(_){}},0)}
   try{if(OB.from&&OB.from.focus&&OB.from.isConnected)OB.from.focus({preventScroll:true})}catch(_){}
+  try{wnAuto(1400)}catch(_){}            /* 3.2: the update log comes right after a first tour */
   toast(skipped?'Tutorial skipped — replay it any time in Settings':'You’re all set. Enjoy the launcher!');
 }
 function obShow(i,dir){

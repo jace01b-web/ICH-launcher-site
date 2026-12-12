@@ -19,7 +19,7 @@ $('#stage').addEventListener('click',e=>{
   if(k&&byKey[k.dataset.k]){const sr=$('#sres');if(sr)sr.hidden=true;launch(byKey[k.dataset.k])}
 });
 $('#stage').addEventListener('keydown',e=>{
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card,.a-card,.tile.hol')){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.card,.a-card,.ai-card,.tile.hol')){
     e.preventDefault();
     if(e.target.id==='holTile'){go('set');setTimeout(()=>showCat('themes'),0);return}
     launch(byKey[e.target.dataset.k]);
@@ -31,7 +31,7 @@ $('#stage').addEventListener('keydown',e=>{
    highlight on every piece of glass answers the pointer. Mouse and pen only:
    a finger has no hover. */
 let hovEl=null,hovX=0,hovY=0,hovRaf=0;
-const GLOW_SEL='.card,.feat,.a-card,.qpanel,.tile,.grpset,.setnav,.topbar,.nav,.loadnote,.opt,.dlcard,.ck-t,.tt,.modal';
+const GLOW_SEL='.card,.feat,.a-card,.ai-card,.qpanel,.tile,.grpset,.setnav,.topbar,.nav,.loadnote,.opt,.dlcard,.ck-t,.tt,.modal';
 document.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||effects()==='off')return;
   const c=e.target.closest&&e.target.closest(GLOW_SEL);if(!c)return;

@@ -1,0 +1,158 @@
+/* ======================================================================
+   3.2 — SURGE AI FEATURE CARD + WHAT'S NEW
+   Its own colours (cyan → indigo → violet) so it reads as "AI", not as a game.
+   Moving parts are transform/opacity only; Effects Off freezes everything.
+   ====================================================================== */
+.grid>.ai-card{grid-column:1/-1}
+.ai-card{--ai1:#22d3ee;--ai2:#818cf8;--ai3:#c084fc;
+  position:relative;isolation:isolate;overflow:hidden;cursor:pointer;
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:26px;align-items:center;
+  padding:28px 28px 22px;border-radius:24px;color:#eef2ff;outline:none;
+  background:
+    radial-gradient(520px 300px at 8% -10%,rgba(34,211,238,.20),transparent 62%),
+    radial-gradient(560px 340px at 100% 110%,rgba(192,132,252,.22),transparent 60%),
+    radial-gradient(400px 260px at 60% 40%,rgba(129,140,248,.10),transparent 70%),
+    linear-gradient(160deg,#0b1222 0%,#0a0d1c 55%,#120b22 100%);
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.95),0 18px 60px -34px rgba(129,140,248,.55),inset 0 1px 0 rgba(255,255,255,.07)}
+/* gradient border: a spinning conic ring behind a 1.5px inset mask */
+.ai-ring{position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(34,211,238,.75),rgba(129,140,248,.35) 40%,rgba(192,132,252,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* soft dotted grid + pointer light */
+.ai-card::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(165,180,252,.22) .8px,transparent 1px);background-size:18px 18px;
+  -webkit-mask:radial-gradient(70% 90% at 70% 50%,#000,transparent);mask:radial-gradient(70% 90% at 70% 50%,#000,transparent)}
+.ai-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(129,140,248,.16),transparent 60%)}
+.ai-card:hover::after{opacity:1}
+.ai-card:focus-visible{box-shadow:0 0 0 3px rgba(129,140,248,.55),0 30px 70px -34px rgba(0,0,0,.95)}
+
+.ai-main{min-width:0}
+.ai-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 9px;border-radius:999px;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#e0e7ff;
+  background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(192,132,252,.22));border:1px solid rgba(165,180,252,.38)}
+.ai-badge svg{width:13px;height:13px;fill:#a5f3fc;stroke:none}
+.ai-new{padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0b1020;background:linear-gradient(135deg,#67e8f9,#a5b4fc)}
+.ai-by{font-size:12px;color:rgba(224,231,255,.55)}
+.ai-head{display:flex;align-items:center;gap:14px;margin-top:16px}
+.ai-logo{width:56px;height:56px;flex:none;border-radius:16px;display:grid;place-items:center;color:#f4f4f5;
+  background:linear-gradient(160deg,#2b2b31,#121216);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 30px -12px rgba(129,140,248,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.ai-logo svg{width:36px;height:36px}
+.ai-title{font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1;letter-spacing:-.045em;
+  background:linear-gradient(100deg,#f0fdff 10%,#a5f3fc 45%,#c4b5fd 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ai-sub{margin-top:6px;font-size:14px;font-weight:600;color:#a5b4fc}
+.ai-desc{margin-top:14px;max-width:46ch;font-size:14px;line-height:1.6;color:rgba(224,231,255,.74)}
+.ai-desc b{color:#e0f2fe}
+.ai-feats{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px 10px}
+.ai-feats li{display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:10px;font-size:12.5px;font-weight:600;color:#dbeafe;background:rgba(255,255,255,.045);border:1px solid rgba(165,180,252,.16)}
+.ai-feats svg{width:15px;height:15px;fill:none;stroke:#67e8f9;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ai-cta{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.ai-go{position:relative;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 22px;border-radius:14px;font-size:15px;font-weight:750;color:#07101f;
+  background:linear-gradient(135deg,#67e8f9,#818cf8 55%,#c084fc);box-shadow:0 14px 30px -12px rgba(129,140,248,.85),inset 0 1px 0 rgba(255,255,255,.45);overflow:hidden}
+.ai-go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ai-go::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%)}
+.ai-meta{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:rgba(224,231,255,.55)}
+.ai-meta svg{width:13px;height:13px;fill:#a5b4fc;stroke:none}
+.ai-fine{grid-column:1/-1;display:flex;align-items:center;gap:7px;margin:-6px 0 0;padding-top:12px;border-top:1px solid rgba(165,180,252,.12);font-size:11.5px;color:rgba(224,231,255,.5)}
+.ai-fine svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* the little chat window */
+.ai-demo{min-width:0;display:flex;justify-content:flex-end}
+.ai-win{width:100%;max-width:440px;border-radius:16px;overflow:hidden;background:#17171a;border:1px solid rgba(255,255,255,.09);
+  box-shadow:0 26px 60px -24px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4);transform:perspective(900px) rotateY(-6deg) rotateX(2deg)}
+.ai-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1f1f23;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:#d4d4d8}
+.ai-bar>i{width:9px;height:9px;border-radius:50%;background:#3f3f46}
+.ai-bar>i:nth-child(1){background:#f87171}.ai-bar>i:nth-child(2){background:#fbbf24}.ai-bar>i:nth-child(3){background:#4ade80}
+.ai-bar span{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-weight:650}
+.ai-bar span svg{width:13px;height:13px}
+.ai-bar b{margin-left:auto;font-weight:600;font-size:10.5px;padding:2px 7px;border-radius:6px;color:#c4b5fd;background:rgba(139,92,246,.18)}
+.ai-msgs{padding:14px 14px 6px;display:flex;flex-direction:column;gap:12px;min-height:168px}
+.ai-u{align-self:flex-end;max-width:85%;padding:8px 13px;border-radius:16px 16px 4px 16px;background:#2c2c30;font-size:12.5px;color:#f4f4f5}
+.ai-b{display:flex;gap:9px;align-items:flex-start}
+.ai-av{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);color:#f4f4f5;position:relative}
+.ai-av svg{width:14px;height:14px}
+.ai-reply{position:relative;min-width:0;flex:1}
+.ai-reply p{margin:0;font-size:12.5px;line-height:1.6;color:#e4e4e7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-reply p span{display:inline-block}
+.ai-dots{position:absolute;left:0;top:4px;display:flex;gap:4px;opacity:0}
+.ai-dots i{width:6px;height:6px;border-radius:50%;background:#71717a}
+.ai-input{display:flex;align-items:center;margin:4px 12px 12px;padding:7px 7px 7px 13px;border-radius:14px;background:#202024;border:1px solid rgba(255,255,255,.08);font-size:12px;color:#71717a}
+.ai-input i{margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e4e4e7;color:#18181b}
+.ai-input svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- motion (Subtle and Full) ---- */
+@keyframes aiFloat{0%,100%{transform:perspective(900px) rotateY(-6deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(-6deg) rotateX(2deg) translateY(-5px)}}
+@keyframes aiShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes aiBadge{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.18,1.5);opacity:0}}
+/* the chat plays out on a 9s loop: question pops in, dots, then the reply types line by line */
+@keyframes aiQ{0%,3%{opacity:0;transform:translateY(8px) scale(.96)}8%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes aiDots{0%,10%{opacity:0}13%,24%{opacity:1}27%,100%{opacity:0}}
+@keyframes aiDot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+@keyframes aiT1{0%,27%{clip-path:inset(0 100% 0 0)}39%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes aiT2{0%,39%{clip-path:inset(0 100% 0 0)}51%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes aiT3{0%,51%{clip-path:inset(0 100% 0 0)}63%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes aiT4{0%,63%{clip-path:inset(0 100% 0 0)}75%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes aiFade{0%,92%{opacity:1}97%,100%{opacity:0}}
+@keyframes aiAv{0%,12%{transform:scale(1);opacity:0}14%{opacity:.7}40%{transform:scale(1.7);opacity:0}100%{opacity:0}}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-card{transition:transform .35s var(--ease),box-shadow .35s ease}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-card:hover{transform:translateY(-3px)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-card:active{transform:translateY(-1px) scale(.995)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-go svg{transition:transform .25s var(--ease)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-card:hover .ai-go svg{transform:translateX(4px)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-card:hover .ai-go::after{animation:aiShine 1.1s var(--ease) both}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-logo{transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-card:hover .ai-logo{transform:rotate(-8deg) scale(1.06)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-feats li{transition:transform .25s var(--ease),border-color .2s ease,background-color .2s ease}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-feats li:hover{transform:translateY(-2px);border-color:rgba(103,232,249,.45);background:rgba(103,232,249,.08)}
+html[data-fxlevel="full"] .ai-win{animation:aiFloat 6s ease-in-out infinite}
+.ai-badge{position:relative}
+html[data-fxlevel="full"] .ai-badge::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(103,232,249,.6);pointer-events:none;animation:aiBadge 3s ease-out infinite}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-u{animation:aiQ 9s var(--ease) infinite}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-dots{animation:aiDots 9s linear infinite}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-dots i{animation:aiDot .9s ease-in-out infinite}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-dots i:nth-child(2){animation-delay:.15s}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-dots i:nth-child(3){animation-delay:.3s}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-reply{animation:aiFade 9s linear infinite}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-reply p span{clip-path:inset(0 100% 0 0);animation:aiT1 9s linear infinite}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-reply p:nth-of-type(1) span{animation-name:aiT1}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-reply p:nth-of-type(2) span{animation-name:aiT2}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-reply p:nth-of-type(3) span{animation-name:aiT3}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .ai-reply p:nth-of-type(4) span{animation-name:aiT4}
+html[data-fxlevel="full"] .ai-av::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #818cf8;opacity:0;animation:aiAv 9s ease-out infinite}
+@media (prefers-reduced-motion:reduce){html:not(.fx-override) .ai-card *{animation:none!important}html:not(.fx-override) .ai-reply p span{clip-path:none!important}}
+
+@media(max-width:900px){
+  .ai-card{grid-template-columns:1fr;padding:22px 20px 18px;gap:18px}
+  .ai-demo{justify-content:stretch}.ai-win{max-width:none;transform:none!important;animation:none!important}
+  .ai-feats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .ai-demo{display:none}.ai-feats{grid-template-columns:1fr}.ai-go{width:100%;justify-content:center}
+  .ai-head{margin-top:12px}.ai-logo{width:46px;height:46px}.ai-logo svg{width:30px;height:30px}
+}
+
+/* ======================= WHAT'S NEW =======================
+   Plain on purpose: it is the launcher's normal dialog with a bullet list, reused for every update. */
+.modal.wn{max-width:480px}
+.modal.wn .wn-date{margin-top:3px;font-size:12px;color:var(--tx3,var(--tx2))}
+.wn-list{margin:14px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:7px}
+.wn-list li{font-size:13px;line-height:1.55;color:var(--tx2)}
+.wn-list li::marker{color:var(--ac-tx,var(--tx2))}
+.wn-old{margin-top:14px;border-top:1px solid var(--line2);padding-top:10px}
+.wn-old summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--tx2)}
+.wn-prev{margin-top:10px}
+.wn-prev b{font-size:12.5px}.wn-prev span{margin-left:8px;font-size:12px;color:var(--tx3,var(--tx2))}
+.wn-prev .wn-list{margin-top:6px}
+
+/* paused while scrolled away or under the top bar (see aiWatch) */
+.ai-card.ai-idle,.ai-card.ai-idle *{animation-play-state:paused!important}
+
+/* cursor tilt: the demo leans toward a nearby cursor (see aiTiltFrame); eases home when it leaves */
+.ai-demo{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.ai-demo.tilt{transition:transform .18s ease-out}
+.ai-win{position:relative}
+.ai-win::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.10),transparent 60%)}
+.ai-demo.tilt .ai-win::after{opacity:1}
+html[data-fxlevel="off"] .ai-demo{transform:none}
+@media(max-width:900px){.ai-demo{transform:none!important}}

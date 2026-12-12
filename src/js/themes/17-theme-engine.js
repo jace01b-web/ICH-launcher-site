@@ -58,7 +58,7 @@ function decoPaint(instant){
   const k=curKey,t=TH[k]||TH.default;
   const html=!themeFxOn()?'':seasonal(k)?buildDeco(t):(t.special==='aurora'||t.special==='neon')?buildDeco({special:t.special}):'';
   ROOT.classList.toggle('xm-side',!!html&&t.special==='xmas');
-  ROOT.classList.toggle('hk-side',!!html&&t.special==='hanukkah');
+  xmFront(!!html&&t.special==='xmas');           /* the falling snow, in front of the glass */
   d.classList.add('out');clearTimeout(decoTimer);
   decoTimer=setTimeout(()=>{
     d.innerHTML=html;d.classList.remove('out');

@@ -24,7 +24,7 @@ const SITE_FEATURES=[
   ['cog','Settings','Style your bubbles, set a personal background, tune blur and add pronouns.']
 ];
 const FOOT='<footer class="foot">'
- +'<div class="foot-card"><span class="fc-i">'+ichMark({label:'ICH'})+'</span><div><b>Itsukis Chat Hub Launcher</b><span>Version 3.1 · made by <strong>Jace</strong></span></div></div>'
+ +'<div class="foot-card"><span class="fc-i">'+ichMark({label:'ICH'})+'</span><div><b>Itsukis Chat Hub Launcher</b><span>Version '+LVER+' · made by <strong>Jace</strong></span></div></div>'
  +'<div class="tqq"><span class="tqq-badge">TQQ</span><div class="tqq-txt"><small>Name inspiration</small><b>The Quintessential Quintuplets</b></div>'
  +'<div class="tqq-sis" aria-hidden="true"><i style="background:#ff9ec4"></i><i style="background:#b78cff"></i><i style="background:#5aa9ff"></i><i style="background:#5ee08a"></i><i style="background:#ff5d73"></i></div></div>'
  +'<div class="foot-keys"><kbd>1</kbd>–<kbd>5</kbd> sections · <kbd>/</kbd> search · <kbd>Esc</kbd> close</div></footer>';
@@ -34,7 +34,7 @@ const FOOT='<footer class="foot">'
 function brandArt(label){return ichMark({label:label||'ICH'})}
 function featCard(){
   const chips=[['chat','Global chat'],['bell','DMs'],['music','Music'],['ticket','VIP & daily spin'],['gift','Seasonal passes']];
-  return '<section class="feat">'
+  return '<section class="feat"><i class="xm-cap" aria-hidden="true"></i>'
    +'<div class="fi">'+brandArt("Itsuki's Chat Hub")+'</div>'
    +'<div class="fb"><span class="tagline"><i></i>Main site</span><h3>Itsuki’s Chat Hub</h3>'
      +'<p>The global chat hub: rooms, DMs, music, the VIP lounge and seasonal passes. Sign in with your account and jump straight into chat.</p>'
@@ -74,7 +74,7 @@ function renderHome(){
   const h=[];
   h.push('<div class="wrap">');
   h.push('<header class="ph hero3">'
-    +'<div class="h3-top"><span class="h3-date" id="greetDate"></span><span class="h3-hol" id="greetHol" hidden></span></div>'
+    +'<div class="h3-top"><span class="h3-date" id="greetDate"></span><span class="h3-hol" id="greetHol" hidden></span><button class="xm-gift" id="xmGift" type="button" hidden><span aria-hidden="true">🎁</span>Open a gift</button></div>'
     +'<h2 id="greetLine">Home</h2><p id="greetSub"></p>'
     +'<div class="h3-stats" id="homeStats"></div></header>');
   h.push(featCard());
@@ -93,6 +93,7 @@ function renderHome(){
   h.push(FOOT);
   h.push('</div>');
   $('#s-home').innerHTML=h.join('');
+  try{aiWatch()}catch(_){}
   fillHomeDynamic();
 }
 function fillHomeDynamic(){
@@ -111,8 +112,9 @@ function fillHomeDynamic(){
   if(gh){
     const on=seasonal(curKey)&&!!t.m;
     gh.hidden=!on;
-    if(on){const r=curRes||resolveTheme();gh.textContent=t.m+(r.auto?' · applied automatically':'')}
+    if(on){const r=curRes||resolveTheme();gh.textContent=(t.special==='xmas'?xmCountdown():t.m)+(r.auto&&t.special!=='xmas'?' · applied automatically':'')}
   }
+  const xg=$('#xmGift');if(xg)xg.hidden=!(seasonal(curKey)&&t.special==='xmas'&&themeFxOn());
   const hs=$('#homeStats');
   if(hs){
     const r=curRes||resolveTheme();

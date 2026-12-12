@@ -3,7 +3,6 @@ let hwBurstOn=false;
 function buildDeco(t){
   let h='';
   if(t.special==='xmas')h+=xmBuild();
-  if(t.special==='hanukkah')h+=hkBuild();
   if(t.special==='halloween')h+=hwBuild();
   if(t.special==='aurora')h+='<i class="aur"></i><i class="aur b"></i>';
   if(t.special==='neon')h+='<i class="grid3d"></i>';

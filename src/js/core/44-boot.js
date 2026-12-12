@@ -38,10 +38,10 @@
         bootEl.classList.add('done');ROOT.classList.remove('booting');
         setTimeout(()=>bootEl.remove(),500);
         bootReady();
-        obAuto();
+        obAuto();wnAuto();
       },wait);
     });
-  }else{ROOT.classList.remove('booting');bootReady();obAuto()}
+  }else{ROOT.classList.remove('booting');bootReady();obAuto();wnAuto()}
   /* Boot is over: release anything waiting on READY (an Auto launch), and
      fetch the cloak's real icon in the background so the next launched tab
      already has it. */

@@ -596,7 +596,7 @@ document.addEventListener('visibilitychange',()=>{
    delegated listener and one class — no per-element handlers, and nothing to
    clean up but the class, which comes off when the animation ends. */
 const PRESSABLE='.btn,.abtn,.vb,.a-play,.pill,.stp,.menub,.keycap,.nbtn,.heart,.ext,'
-              +'.card,.a-card,.feat,.opt,.dlcard,.mode-card,.tt,.tile.hol,.m-x,'
+              +'.card,.a-card,.ai-card,.feat,.opt,.dlcard,.mode-card,.tt,.tile.hol,.m-x,'
               +'.tclose,.totop,.tabs button,.setnav button,.pxside button,.segc button';
 let pressEl=null,pressT=0;
 function fxPress(t,cx,cy){
