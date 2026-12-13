@@ -80,6 +80,7 @@ function vIdent(h){
   if(ic){
     ic.style.background='';ic.style.color='';ic.textContent='';ic.innerHTML='';
     if(h&&h.main)ic.innerHTML=ichMark({label:"Itsuki's Chat Hub"});
+    else if(h&&iconSrc(h))ic.innerHTML='<img src="'+iconSrc(h)+'" alt="">';
     else if(h){
       const c=HUB_COLORS[(h.color||'').toLowerCase()]||HUB_COLORS.grey;
       ic.style.background=c.bg;ic.style.color=c.fg;

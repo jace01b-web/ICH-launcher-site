@@ -38,6 +38,8 @@ function toggleFav(k){
 function ico(h){
   const c=HUB_COLORS[(h.color||'').toLowerCase()]||HUB_COLORS.grey;
   if(h&&h.main)return '<div class="hub-ic" style="background:#000">'+ichMark({label:"Itsuki's Chat Hub"})+'</div>';
+  const pic=iconSrc(h);
+  if(pic)return '<div class="hub-ic has-img"><img src="'+pic+'" alt="" draggable="false"></div>';
   return '<div class="hub-ic" style="background:'+c.bg+';color:'+c.fg+'">'+esc(String(h.icon||h.name.slice(0,2)).slice(0,4))+'</div>';
 }
 const heartBtn=h=>'<button class="heart'+(isFav(h)?' on':'')+'" data-fav="'+esc(h.key)+'" type="button" aria-pressed="'+isFav(h)+'" aria-label="Favorite '+esc(h.name)+'">'+svgi('heart')+'</button>';

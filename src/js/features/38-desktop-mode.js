@@ -7,6 +7,7 @@ let osEl=null,osWin=null,osT=0;
 const osOn=()=>store.get('os',false)===true;
 function osGl(h){
   if(h&&h.main)return '<span class="gl"><img src="'+ICON+'" alt=""></span>';
+  if(iconSrc(h))return '<span class="gl"><img src="'+iconSrc(h)+'" alt=""></span>';
   const c=h?(HUB_COLORS[(h.color||'').toLowerCase()]||HUB_COLORS.grey):null;
   return '<span class="gl"'+(c?' style="background:'+c.bg+';color:'+c.fg+'"':'')+'>'+esc(h?String(h.icon||h.name.slice(0,2)).slice(0,3):'?')+'</span>';
 }
