@@ -21,7 +21,7 @@ function renderNav(){
     +'</div>';
   $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){go(b.dataset.s);closeDrawer()}};
   $('#navTab').onclick=()=>{closeDrawer();openTabDialog()};
-  $('#navPause').onclick=()=>{closeDrawer();qpOn('button')};
+  $('#navPause').onclick=()=>{closeDrawer();quickHide('button')};
   $('#navCloak').onclick=()=>{closeDrawer();cloakOpen('button')};
   $('#navDl').onclick=dlLauncher;
   navKeySync();
@@ -43,7 +43,12 @@ function navKeySync(){
   if(c){c.hidden=!on;const tx=$('#navCkTx');if(tx)tx.textContent='Show '+s.n;const ic=$('#navCkIc');if(ic)ic.src=cloakIconSrc(s);c.title=s.n+' ('+k+')'}
   if(ck)ck.textContent=k;
   if(pk){pk.textContent=k;pk.parentNode.hidden=on}
-  const tp=$('#btnPause');if(tp)tp.title=on?'Quick Pause':'Quick Pause ('+k+')';
+  /* 3.3.2: in Cloak mode the sidebar's quick-hide is the "Show <site>"
+     button above, so the Quick Pause one steps aside; the top-bar button
+     becomes "Quick hide" and shows the cloak site too (see quickHide) */
+  const np=$('#navPause');if(np)np.hidden=on;
+  const tp=$('#btnPause');
+  if(tp){tp.title=(on?'Quick hide — show '+s.n:'Quick Pause')+' ('+k+')';const lb=tp.querySelector('.lb');if(lb)lb.textContent=on?'Quick hide':'Quick Pause'}
 }
 function renderTopbar(){
   const tb=$('#topbar');if(!tb)return;
@@ -62,11 +67,12 @@ function renderTopbar(){
    +'</div>';
   $('#menub').onclick=()=>toggleDrawer();
   $('#btnTab').onclick=()=>openTabDialog();
-  $('#btnPause').onclick=()=>qpOn('button');
+  $('#btnPause').onclick=()=>quickHide('button');
   $('#btnSet').onclick=()=>go('set');
   $('#holChip').onclick=()=>{go('set');showCat('themes')};
   wireSearch($('#q'));
   holChip();
+  navKeySync();
 }
 function ind(){
   const t=$('#tabs');

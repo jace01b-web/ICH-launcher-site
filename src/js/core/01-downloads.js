@@ -11,9 +11,9 @@ const LOADER=/*@jsstring assets/loader.html*/null;   // the page lives in src/as
 function loaderDoc(){
   try{
     return LOADER
-      .replace('<title>Itsukis Chat Hub Launcher</title>','<title>'+esc(tabTitle())+'</title>')
+      .replace('<title>Itsukis Chat Hub Launcher</title>','<title>'+esc(launcherTitle())+'</title>')
       .replace('<link rel="icon" type="image/png" href="https://aniitsukicoded.github.io/backups/icon.png">',
-               '<link rel="icon" type="image/svg+xml" href="'+tabIcon()+'">');
+               '<link rel="icon" href="'+esc(launcherIcon())+'">');
   }catch(_){return LOADER}
 }
 const dlLauncher=()=>{downloadText('itsukis-launcher-loader.html',loaderDoc());try{toast('Auto-updating launcher downloaded')}catch(_){}};

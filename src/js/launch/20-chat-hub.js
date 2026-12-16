@@ -48,6 +48,7 @@ async function openMainInTab(waitReady){
   if(!win){launching=false;popupBlocked(MAIN_ITEM);return}
   try{win.document.open();win.document.write(SPLASH(MAIN_APP.name));win.document.close()}catch(_){}
   stampIdentity(win);
+  cloakAfterLaunch();
   toast('Opened in a new tab. Loading '+MAIN_APP.name+'…','load');
   armTrouble(MAIN_ITEM);
   if(waitReady&&!READY_DONE)await READY;
@@ -63,6 +64,7 @@ async function openMainInTab(waitReady){
       f.addEventListener('load',show);setTimeout(show,2500);
       handOffInvite(f,win);ichUpdates(f,win);
       f.srcdoc=text;win.document.body.appendChild(f);void f.offsetWidth;
+      stampIdentity(win,false);
     }
   }catch(e){toast('Failed to load '+MAIN_APP.name,'err')}
   launching=false;

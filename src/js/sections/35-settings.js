@@ -226,48 +226,74 @@ function ckTile(c,on){
 }
 function ckGrid(q){
   q=String(q||'').trim().toLowerCase();
-  const cur=cloakSite().id;
-  const list=CLOAKS.filter(c=>!q||c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q)||c.d.includes(q)||c.g.toLowerCase().includes(q));
+  const cur=cloakSite().id,own=ckCustom();
+  const list=(own?[own]:[]).concat(CLOAKS).filter(c=>!q||c.n.toLowerCase().includes(q)||c.t.toLowerCase().includes(q)||c.d.includes(q)||c.g.toLowerCase().includes(q));
   if(!list.length)return '<div class="ck-none">Nothing matches “'+esc(q)+'”.</div>';
   return CLOAK_GROUPS.map(g=>{
     const it=list.filter(c=>c.g===g);if(!it.length)return '';
     return '<div class="ck-gh">'+esc(g)+'<i>'+it.length+'</i></div><div class="ck-grid">'+it.map(c=>ckTile(c,c.id===cur)).join('')+'</div>';
   }).join('');
 }
-function ckPreview(){
-  const s=cloakSite(),on=cloakOn();
-  const t=on?s.t:tabTitle(),ic=on?cloakIconSrc(s):tabIcon();
+/* Credits for every website the cloaks use. Built from CLOAKS itself, so it
+   always matches the list; CREDITS-CLOAKS.md in the repo is the same list. */
+function ckCredits(){
+  const body=CLOAK_GROUPS.filter(g=>g!=='Your own').map(g=>{
+    const it=CLOAKS.filter(c=>c.g===g);if(!it.length)return '';
+    return '<div class="ck-cr-g"><b>'+esc(g)+'</b><ul>'+it.map(c=>'<li><a href="'+esc(c.u)+'" target="_blank" rel="noopener noreferrer">'+esc(c.n)+'</a><small>'+esc(c.d)+'</small></li>').join('')+'</ul></div>';
+  }).join('');
+  return '<div class="setrow col ck-cr"><details><summary><b>Credits</b><small>The '+CLOAKS.length+' websites the cloaks use, and who they belong to</small></summary>'
+    +'<p>Every website name, logo and icon below belongs to its owner. Itsukis Chat Hub isn’t affiliated with, sponsored by or endorsed by any of them; they’re listed here only so you can pick what your tab looks like. '
+    +'Icons are loaded from each website, Google’s favicon service (google.com/s2/favicons) and DuckDuckGo’s icon service (icons.duckduckgo.com). A site you add yourself under “Your own website” belongs to its owner too.</p>'
+    +'<div class="ck-cr-list">'+body+'</div></details></div>';
+}
+function ckTabChip(t,ic){
   return '<span class="ck-tab"><img src="'+esc(ic)+'" alt="" width="16" height="16"><b>'+esc(t)+'</b><i>'+svgi('x')+'</i></span>';
 }
-PANES.privacy=()=>grp('Website cloak','Choose what a launched app’s browser tab is called and which icon it shows. In Cloak mode the website you pick here names every tab the launcher opens for an app — the loading screen, the about:blank page and the app itself — and the '+esc(keyLabel(pauseKey()))+' key opens that website full-screen inside the launcher.',
-   segRow('Mode','Cloak is on by default. Normal keeps the launcher’s own tab name and icon, and puts Quick Pause back on the shortcut.','ckMode',[['normal','Normal'],['cloak','Cloak']])
-  +row('Launched tabs look like','A live preview of the tab.','<span id="ckPrev">'+ckPreview()+'</span>')
-  +'<div class="setrow col ck-pick'+(cloakOn()?'':' dim')+'" id="ckPick"><span class="lbl"><b>Website</b><small>Search or pick. <i class="ck-key ok">'+svgi('check')+'</i> opens inside the launcher, <i class="ck-key no">'+svgi('ext')+'</i> only in its own tab; the rest are tried and offer a new tab if they stay blank.</small></span>'
+function ckPreview(){
+  const s=cloakSite(),on=cloakOn();
+  const app=ckTabChip(on?s.t:tabTitle(),on?cloakTabIcon(s):tabIcon());
+  const me=ckTabChip(launcherTitle(),cloakSelfOn()?cloakSelfIcon(s):tabIcon());
+  return '<span class="ck-prevs"><span class="ck-pv"><small>Launcher</small>'+me+'</span><span class="ck-pv"><small>Apps</small>'+app+'</span></span>';
+}
+PANES.privacy=()=>{const own=store.get('ckCustom',null)||{};return grp('Website cloak','Choose what your browser tabs are called and which icon they show. In Cloak mode the website you pick here names this launcher tab and every tab the launcher opens for an app — the loading screen, the about:blank page and the app itself — and the '+esc(keyLabel(pauseKey()))+' key opens that website full-screen inside the launcher.',
+   segRow('Mode','Cloak is on by default. Normal turns the cloak off everywhere: tabs use the launcher’s own name and icon (or yours, below), and the shortcut is Quick Pause again.','ckMode',[['normal','Normal'],['cloak','Cloak']])
+  +tgl('ckSelf','Cloak this launcher tab too','On by default. Off keeps the launcher’s own name and icon while you browse it, and cloaks only the apps you launch.',store.get('cloakSelf',true)!==false)
+  +tgl('ckAfter','Show the cloak site after launching','On by default. When an app opens in a new tab, this tab switches to the website you picked, full-screen. Esc or the shortcut key brings the launcher back.',store.get('ckAfter',true)!==false)
+  +row('Your tabs look like','A live preview.','<span id="ckPrev">'+ckPreview()+'</span>')
+  +'<div class="setrow col ck-own'+(cloakOn()?'':' dim')+'" id="ckOwn"><span class="lbl"><b>Your own website</b><small>Use any site as the cloak, like your school’s homepage. Type the title the tab should show and the site’s address; its icon is fetched automatically.</small></span>'
+    +'<div class="ck-ownf"><input class="field" id="ckOwnT" maxlength="80" placeholder="Tab title, e.g. Lincoln High School" value="'+esc(own.t||'')+'" aria-label="Tab title">'
+    +'<input class="field" id="ckOwnU" maxlength="300" placeholder="Website, e.g. lincolnhs.org" value="'+esc(own.u||'')+'" aria-label="Website address" inputmode="url" autocomplete="off" spellcheck="false">'
+    +'<button class="btn pri sm" id="ckOwnGo" type="button">Use it</button>'
+    +(own.u?'<button class="btn ghost sm" id="ckOwnX" type="button">Remove</button>':'')+'</div></div>'
+  +'<div class="setrow col ck-pick'+(cloakOn()?'':' dim')+'" id="ckPick"><span class="lbl"><b>Website</b><small>Search or pick. <i class="ck-key ok">'+svgi('check')+'</i> always shows over the launcher (the Wikipedia articles are the safest pick). <i class="ck-key no">'+svgi('ext')+'</i> the site blocks being shown inside other pages, so Quick hide shows the browser’s own “refused to connect” page instead; those are fine for the tab name and icon. The rest usually work.</small></span>'
     +'<div class="sbar ck-sb"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS.search+'"/></svg><input class="search" id="ckQ" placeholder="Search '+CLOAKS.length+' websites…" autocomplete="off" spellcheck="false" aria-label="Search websites"></div>'
     +'<div class="ck-list" id="ckList">'+ckGrid('')+'</div></div>'
-  +row('Try it','Opens the selected website the way the shortcut does. Esc or the × brings you back to exactly where you were.',
+  +row('Try it','Shows the selected website over the launcher, the same as Quick hide and the shortcut — just the website, nothing else on screen. Press Esc or the shortcut key again to come back exactly where you were. While it’s up you can scroll the site and click its links, but not type into it, so Esc always works.',
     '<button class="btn sec sm" id="ckTry" type="button"><img class="ck-bi" id="ckTryIc" alt="" width="16" height="16" src="'+esc(cloakIconSrc(cloakSite()))+'"><span id="ckTryTx">Open '+esc(cloakSite().n)+'</span></button>')
+  +ckCredits()
   +note('<b>What this does:</b> it changes the title and the icon your browser shows for a tab, and opens the real website when you press the shortcut. It does not hide your browsing history, the address bar, your network traffic or anything monitoring software on the device records, and it never shows a sign-in page.'))
  +grp('Quick Pause and the shortcut','Quick Pause covers the launcher with a neutral, launcher-branded screen until you bring it back. Your place, your favorites and anything you have open are all still there when you resume.',
   row('Shortcut','<span id="pkDesc"></span> Esc always brings you back. Click to change, then press the key you want.',
     '<button class="keycap" id="pkBtn" type="button">'+svgi('key')+'<span id="pkLbl">'+keyLabel(pauseKey())+'</span></button>')
  +tgl('thd','Cover when I switch away','<span id="thdDesc"></span>',autoPause())
- +row('Quick Pause','Always available here, in the sidebar and in the top bar, whichever mode the shortcut is in.',
+ +row('Quick Pause','In Cloak mode the top-bar and sidebar quick-hide buttons show your cloak site instead; in Normal mode they pause. This button always pauses.',
    '<button class="btn sec sm" id="pkTry" type="button">'+svgi('pause')+'Pause now</button>')
  +note('<b>What Quick Pause does:</b> it changes what is drawn on your screen, and nothing else. It does not hide anything from your browser history, your network, or any monitoring software installed on the device.'))
- +grp('Launcher tab name and icon','What this launcher tab is called and the icon it shows while you are using the launcher. In Normal mode launched tabs use these too.',
+ +grp('Launcher tab name and icon','What this launcher tab is called and the icon it shows when it isn’t cloaked — in Normal mode, or with “Cloak this launcher tab” off. In Normal mode launched tabs use these too.',
    row('Tab title','Your own label for the tab, for example "Launcher". Up to 60 characters.',
      '<input class="field w" id="tabNm" maxlength="60" placeholder="'+esc(APP_TITLE)+'" value="'+esc(tabName())+'">')
   +segRow('Tab icon','The launcher’s own mark, an emoji, or your initials on the same dark disc.','tabIc',
       [['mark','ICH mark'],['emoji','Emoji'],['mono','Letters']])
   +row('Your icon','One emoji, or one or two letters. Drawn here rather than fetched, so it can never fail to load.',
      '<span class="icrow"><input class="field" id="tabIcV" maxlength="8" placeholder="✨" value="'+esc(iconChar())+'" aria-label="Icon character">'
-    +'<img class="icprev" id="tabIcP" alt="" width="22" height="22"></span>'));
+    +'<img class="icprev" id="tabIcP" alt="" width="22" height="22"></span>'))};
 function ckPaneSync(){
   const on=cloakOn(),s=cloakSite(),k=keyLabel(pauseKey());
   const pv=$('#ckPrev');if(pv)pv.innerHTML=ckPreview();
   const pk=$('#ckPick');if(pk)pk.classList.toggle('dim',!on);
-  const d=$('#pkDesc');if(d)d.textContent=on?('In Cloak mode, '+k+' opens '+s.n+' full-screen.'):('In Normal mode, '+k+' pauses and resumes the launcher.');
+  const ow=$('#ckOwn');if(ow)ow.classList.toggle('dim',!on);
+  ['#ckSelf','#ckAfter'].forEach(id=>{const t=$(id);if(t){const r=t.closest('.setrow');if(r)r.classList.toggle('dim',!on)}});
+  const d=$('#pkDesc');if(d)d.textContent=on?('In Cloak mode, '+k+' shows '+s.n+' over the launcher, and '+k+' again brings it back.'):('In Normal mode, '+k+' pauses and resumes the launcher.');
   const td=$('#thdDesc');if(td)td.textContent=on?('When this tab loses focus, '+s.n+' covers the launcher; it goes away again when you come back.'):'Pauses automatically when this tab loses focus, and resumes when you come back.';
   const ti=$('#ckTryIc');if(ti)ti.src=cloakIconSrc(s);
   const tt=$('#ckTryTx');if(tt)tt.textContent='Open '+s.n;
@@ -279,13 +305,44 @@ WIRE.privacy=()=>{
   const list=$('#ckList'),q=$('#ckQ');
   /* the real favicons arrive in the background; the drawn ones stand in
      until each has actually loaded, so nothing is ever a broken image */
-  const upgrade=()=>{$$('img[data-ckid]',list).forEach(im=>{const c=CLOAK_BY[im.dataset.ckid];if(!c)return;cloakIconResolve(c).then(u=>{if(im.isConnected&&im.getAttribute('src')!==u)im.src=u})})};
+  const upgrade=()=>{$$('img[data-ckid]',list).forEach(im=>{const c=ckById(im.dataset.ckid);if(!c)return;cloakIconResolve(c).then(u=>{if(im.isConnected&&im.getAttribute('src')!==u)im.src=u})})};
+  bindToggle('ckSelf','cloakSelf',on=>{ckPaneSync();identitySync();toast(on?'This tab is cloaked too':'Only launched apps are cloaked')});
+  bindToggle('ckAfter','ckAfter',on=>toast(on?'Launching an app shows '+cloakSite().n+' here':'The launcher stays put when you launch an app'));
+  /* your own website */
+  const oT=$('#ckOwnT'),oU=$('#ckOwnU'),oGo=$('#ckOwnGo');
+  const ownUse=()=>{
+    const u=oU.value.trim(),d=ckHost(u);
+    if(!d){toast('Type a website address, like myschool.org','err');try{oU.focus()}catch(_){}return}
+    store.set('ckCustom',{t:oT.value.trim(),u:u});
+    store.set('cloakSite','custom');
+    if(!cloakOn()){store.set('cloakMode','cloak');const sg=segs.find(x=>x.el===$('#ckMode'));if(sg)sg.set('cloak',true)}
+    const c=ckCustom();
+    if(list){list.innerHTML=ckGrid(q?q.value:'');upgrade()}
+    if(!$('#ckOwnX')){oGo.insertAdjacentHTML('afterend','<button class="btn ghost sm" id="ckOwnX" type="button">Remove</button>');$('#ckOwnX').onclick=ownDel}
+    ckPaneSync();identitySync();
+    cloakIconResolve(c).then(()=>{ckPaneSync();identitySync()});
+    toast('Cloak: '+c.n);
+  };
+  const ownDel=()=>{
+    store.set('ckCustom',null);
+    if(store.get('cloakSite',CK_DEFAULT)==='custom')store.set('cloakSite',CK_DEFAULT);
+    oT.value='';oU.value='';
+    const x=$('#ckOwnX');if(x)x.remove();
+    if(list){list.innerHTML=ckGrid(q?q.value:'');upgrade()}
+    ckPaneSync();identitySync();
+    toast('Removed your own website — back to '+cloakSite().n);
+  };
+  if(oGo){
+    oGo.onclick=ownUse;
+    [oT,oU].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ownUse()}}));
+    const x=$('#ckOwnX');if(x)x.onclick=ownDel;
+  }
   if(list){
-    list.addEventListener('error',e=>{const im=e.target;if(im&&im.dataset&&im.dataset.ckid){const c=CLOAK_BY[im.dataset.ckid];if(c){ckIcons[c.id]='';const m=cloakMono(c);if(im.getAttribute('src')!==m)im.src=m}}},true);
+    list.addEventListener('error',e=>{const im=e.target;if(im&&im.dataset&&im.dataset.ckid){const c=ckById(im.dataset.ckid);if(c){ckIcons[ckKey(c)]='';const m=cloakMono(c);if(im.getAttribute('src')!==m)im.src=m}}},true);
     list.onclick=e=>{
       const b=e.target.closest('[data-ck]');if(!b)return;
-      const c=CLOAK_BY[b.dataset.ck];if(!c)return;
-      if(store.get('cloakSite','deltamath')===c.id&&cloakOn())return;
+      const c=ckById(b.dataset.ck);if(!c)return;
+      if(store.get('cloakSite',CK_DEFAULT)===c.id&&cloakOn()){identitySync();return}
       store.set('cloakSite',c.id);
       if(!cloakOn()){store.set('cloakMode','cloak');const sg=segs.find(x=>x.el===$('#ckMode'));if(sg)sg.set('cloak',true)}
       ckPaneSync();identitySync();

@@ -19,7 +19,7 @@ function b64(str){
 }
 function abDoc(){
   return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-   +'<title>'+esc(tabTitle())+'</title><link rel="icon" href="'+tabIcon()+'">'
+   +'<title>'+esc(launcherTitle())+'</title><link rel="icon" href="'+esc(launcherIcon())+'">'
    +'<style>html,body{margin:0;height:100%;background:#0b0c1a;color:#eef0ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;'
    +'display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}'
    +'.r{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:#7c6cff;border-right-color:#ff6cb4;animation:s .8s linear infinite}'

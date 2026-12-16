@@ -17,7 +17,10 @@ function pushRecent(h){store.set('opens',store.get('opens',0)+1);store.set('rec'
    the splash, the blank-tab wrapper, a page written into a tab and the guard
    that keeps an app from renaming its tab afterwards. */
 function launchTitle(fallback){return cloakOn()?cloakSite().t:(fallback||tabTitle())}
-function launchIcon(){return cloakOn()?cloakIconSrc(cloakSite()):tabIcon()}
+/* 3.3.1: launched tabs are about:blank, where Chrome won't reliably fetch a
+   web favicon (that was the grey globe). They get the embedded copy of the
+   site's icon, or the drawn one, never a URL. See cloakTabIcon. */
+function launchIcon(){return cloakOn()?cloakTabIcon(cloakSite()):tabIcon()}
 
 /* A page we write into a blank tab has no base URL, so a site's own
    <link rel=icon href="/favicon.ico"> can never resolve and the tab would sit
@@ -39,7 +42,7 @@ function stampIdentity(win,title){
 function cloakGuard(){
   if(!cloakOn())return '';
   const s=cloakSite();
-  return '(function(){try{var T='+JSON.stringify(s.t)+',I='+JSON.stringify(cloakIconSrc(s))+',b=0;'
+  return '(function(){try{var T='+JSON.stringify(s.t)+',I='+JSON.stringify(cloakTabIcon(s))+',b=0;'
    +'function f(){if(b)return;b=1;try{if(document.title!==T)document.title=T;var h=document.head;if(!h)return;'
    +'var L=document.querySelectorAll(\'link[rel~="icon"]\'),k=0;for(var i=0;i<L.length;i++){if(!k&&L[i].getAttribute("data-ck")==="1"){k=1;continue}L[i].parentNode.removeChild(L[i])}'
    +'if(!k){var l=document.createElement("link");l.rel="icon";l.href=I;l.setAttribute("data-ck","1");h.appendChild(l)}}catch(_){}b=0}'
@@ -105,6 +108,9 @@ function tabFrame(win,h,o){
   f.addEventListener('load',show);setTimeout(show,2500);   // no rAF: this tab is in the background
   if(o.srcdoc!=null)f.srcdoc=o.srcdoc;else f.src=o.src;
   d.body.appendChild(f);void f.offsetWidth;
+  /* the splash was stamped at the click; the site's embedded icon may have
+     arrived since, so put the newest one on the tab now the app is in */
+  stampIdentity(win,false);
   if(o.src){
     const a=d.createElement('a');a.className='ckh';a.href=o.src;a.target='_self';a.rel='noreferrer';
     a.textContent='Nothing showing? Open it directly';d.body.appendChild(a);
@@ -128,10 +134,13 @@ async function openInTab(h,opt){
   try{win.document.open();win.document.write(SPLASH(h.name));win.document.close()}catch(_){}
   stampIdentity(win);
   armTrouble(h);
+  cloakAfterLaunch();
   if(opt.ready&&!READY_DONE)await READY;
   if(direct){
     /* a site known to refuse framing can only ever work as the tab itself */
-    if(opt.embed&&!willRefuse(h)){
+    /* 3.3.3: with a cloak on, Separate tab frames the site too, so the tab
+       keeps the cloak's name and icon instead of becoming the app's own */
+    if((opt.embed||cloakOn())&&!willRefuse(h)){
       await new Promise(r=>setTimeout(r,Math.min(loadDelay(),2500)));
       if(win.closed)return win;
       try{tabFrame(win,h,{src:h.url})}catch(_){try{win.location.replace(h.url)}catch(e){}}
@@ -219,15 +228,17 @@ function openTab(h){
       try{win.document.open();win.document.write(SPLASH(h.name));win.document.close()}catch(_){}
       stampIdentity(win);
       try{tabFrame(win,h,{src:h.url})}catch(_){try{win.location.replace(h.url)}catch(e){}}
+      cloakAfterLaunch();
       return;
     }
-    if(!openPlain(h.url))popupBlocked(h);
+    if(!openPlain(h.url))popupBlocked(h);else cloakAfterLaunch();
     return;
   }
   const win=openBlank();
   if(!win){popupBlocked(h);return}
   try{win.document.open();win.document.write(SPLASH(h.name));win.document.close()}catch(_){}
   stampIdentity(win);
+  cloakAfterLaunch();
   const pg=rlProgress(h.name);
   appText(h,pg.fn).then(text=>{
     pg.done();if(win.closed)return;

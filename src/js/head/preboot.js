@@ -1,6 +1,7 @@
 /* Runs before the first paint, after the sheets exist so it can switch them.
-   Two jobs: hide the page while it boots, and restore a tab name and icon the
-   user chose themselves. Nothing here impersonates any website. */
+   Three jobs: hide the page while it boots, restore a tab name and icon the
+   user chose themselves, and put the website cloak on this tab (title and
+   icon only) when Cloak is on, so the stock name never flashes up first. */
 (function(){
   var R=document.documentElement;
   R.classList.add('booting');
@@ -37,6 +38,30 @@
         var l=document.createElement('link');
         l.rel='icon';l.type='image/svg+xml';l.href=href;
         document.head.appendChild(l);
+      }
+    }
+  }catch(_){}
+  /* 3.3: the website cloak, on by default, also names this tab. The main
+     script keeps a snapshot of it in ckNow (title + icon), because the list
+     of websites doesn't exist yet at this point. A fresh install has no
+     snapshot, so the default cloak (a Wikipedia article) is used. Normal mode, or
+     "Cloak this launcher tab" off, leaves the name and icon above alone. */
+  try{
+    if(get('cloakMode','cloak')!=='normal'&&get('cloakSelf',true)!==false){
+      var snap=get('ckNow',undefined),T,I;
+      if(snap&&typeof snap==='object'&&snap.t){T=String(snap.t);I=String(snap.i||'')}
+      else if(snap===undefined&&get('cloakSite','wp-algebra')==='wp-algebra'){T='Algebra - Wikipedia';I='https://en.wikipedia.org/static/favicon/wikipedia.ico'}
+      if(T){
+        /* drop the markup's stock <title> that came after cloak-early.js's */
+        var ts=document.getElementsByTagName('title');
+        for(var q=ts.length-1;q>0;q--)ts[q].parentNode.removeChild(ts[q]);
+        document.title=T;
+        if(I){
+          var o=document.querySelectorAll('link[rel~="icon"]');
+          for(var j=0;j<o.length;j++)o[j].parentNode.removeChild(o[j]);
+          var k=document.createElement('link');k.rel='icon';k.href=I;k.setAttribute('data-id','1');
+          document.head.appendChild(k);
+        }
       }
     }
   }catch(_){}

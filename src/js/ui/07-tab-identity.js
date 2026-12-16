@@ -1,7 +1,9 @@
 /* ===================== TAB IDENTITY =====================
    The launcher tab says what this actually is, unless the user types their own
-   name for it. (3.1's website cloaks — see WEBSITE CLOAKS — change the title
-   and icon of launched app tabs only; they never imitate a page's content.) */
+   name for it. (Website cloaks — see WEBSITE CLOAKS — change the title and
+   icon of launched app tabs and, from 3.3 and by default, of this tab too;
+   they never imitate a page's content. launcherTitle()/launcherIcon() there
+   decide which of the two this tab shows.) */
 const APP_TITLE='Itsukis Chat Hub Launcher';
 const tabName=()=>String(store.get('tabName','')||'').trim();
 const tabTitle=()=>tabName()||APP_TITLE;

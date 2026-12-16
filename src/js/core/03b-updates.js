@@ -7,6 +7,33 @@
    - open   optional: name of an app in the library, adds an "Open <name>" button
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.3.4',date:'December 2026',notes:[
+    'Fixed: after pressing K to hide the launcher, pressing K again now brings it back (Esc still works too).',
+    'The default cloak is now the Wikipedia article on Algebra.'
+  ]},
+  {v:'3.3.3',date:'December 2026',notes:[
+    'Quick hide is now only the website: no bar, no buttons, nothing from the launcher on screen. Press Esc to come back.',
+    'New default cloak: the Wikipedia article on Photosynthesis, which always shows properly. There are 10 Wikipedia articles to choose from, like the Pythagorean theorem, the Periodic table and World War II.',
+    'Launched apps’ tabs now always show the cloak’s icon.',
+    'With Cloak on, apps opened in a separate tab keep the cloak’s name and icon too.'
+  ]},
+  {v:'3.3.2',date:'December 2026',notes:[
+    'Quick hide in Cloak mode now just shows your cloak website over the launcher, with no bar on top. Press Esc to come back, or move the mouse to the very top edge and click ×.',
+    'The top-bar Quick Pause button becomes “Quick hide” in Cloak mode.',
+    'Every cloak website is shown directly now. A few (like Google Classroom) block that, so you’ll see the browser’s own “refused to connect” page with a button to open it in its own tab.',
+    'Added credits for all the cloak websites in Settings › Privacy & Quick Pause, and as CREDITS-CLOAKS.md in the launcher’s files.'
+  ]},
+  {v:'3.3.1',date:'December 2026',notes:[
+    'Launched apps now show the cloak’s icon in their tab instead of a grey globe.',
+    'When you open an app in a new tab, the launcher tab switches to your cloak website, full-screen. Press Esc or × to come back. You can turn this off in Settings › Privacy & Quick Pause.'
+  ]},
+  {v:'3.3',date:'December 2026',notes:[
+    'The website cloak now covers the launcher tab itself, not just the apps you open. It’s on by default and kicks in from the very first second the page loads.',
+    'When you launch an app, its tab gets the same cloak name and icon, in about:blank too.',
+    'Way more cloaks: Edgenuity, Imagine Learning, Apex, Blooket, Gimkit, Prodigy, Savvas, McGraw Hill, Blackboard, Aeries, StudentVUE, Lexia, MAP Growth, NoRedInk and lots more school and learning sites.',
+    'Use your own website as the cloak, like your school’s homepage: type a title and the address in Settings › Privacy and it grabs the icon for you.',
+    'Turn the cloak off any time with Normal mode in Settings, or keep it on only for apps with “Cloak this launcher tab too”.'
+  ]},
   {v:'3.2',date:'December 2026',open:'Surge',notes:[
     'Added Surge, an AI chatbot made by Suki. It’s the featured card on Home. Ask it anything, get help with homework and writing, or drop in a file. It’s an AI, so double-check anything important.',
     'Surge loads even when GitHub is blocked: it falls back to jsDelivr mirrors, then to a file list built into the launcher.',

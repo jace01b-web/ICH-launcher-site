@@ -6,6 +6,10 @@
 const pauseKey=()=>String(store.get('pkey','k')||'k').toLowerCase();
 const keyLabel=k=>k===' '?'Space':(k&&k.length===1?k.toUpperCase():(k||'K'));
 const autoPause=()=>store.get('hide',true)!==false;
+/* 3.3.2: the one "hide it now" action behind the top-bar and sidebar buttons.
+   Cloak mode: your cloak site, framed over the launcher (the same as K).
+   Normal mode: Quick Pause, as before. */
+function quickHide(why){if(cloakOn())cloakOpen(why||'button');else qpOn(why||'button')}
 let qpWhy='',qpRebind=false,qpClockT=0,qpReturn=null,qpT=0;
 /* ---- what is covering the launcher, in one place ----
    The viewer, Quick Pause, the cloak screen and the full-screen hub all sit
@@ -85,10 +89,12 @@ addEventListener('blur',()=>{
 addEventListener('focus',awayBack);
 /* ---- the shortcut ----
    Normal mode: K toggles Quick Pause, exactly as before.
-   Cloak mode:  K opens your cloak site full-screen. Pressing it again does
-                nothing — a panic key has to be safe to hammer — and Esc or
-                the Back button returns you. K still resumes Quick Pause if it
-                is up, and the key itself is still the one set in Settings. */
+   Cloak mode:  K shows your cloak site over the launcher, and K again (or
+                Esc) brings the launcher back. 3.3.4: K used to do nothing the
+                second time, which left people stuck on the cover. A press
+                within half a second of opening is still ignored, so a double
+                tap doesn't flash the launcher. K still resumes Quick Pause if
+                it is up, and the key itself is the one set in Settings. */
 document.addEventListener('keydown',e=>{
   const pOn=qpShown();
   if(e.key==='Escape'&&!qpRebind){
@@ -101,7 +107,7 @@ document.addEventListener('keydown',e=>{
   if(e.key.length===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')||t.isContentEditable))return;
   e.preventDefault();e.stopImmediatePropagation();
   if(pOn){qpOff();return}
-  if(CK.on)return;
+  if(CK.on){if(Date.now()-(CK.at||0)>500)cloakClose();return}
   if(cloakOn())cloakOpen('key');else qpOn('key');
 },true);
 
