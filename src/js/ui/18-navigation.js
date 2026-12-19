@@ -60,6 +60,7 @@ function renderTopbar(){
      +'<div class="sres" id="sres" role="listbox" aria-label="Search results" hidden></div></div>'
    +'<div class="tspace"></div>'
    +'<div class="tact">'
+     +hmBtnHtml()
      +'<button class="holchip" id="holChip" type="button" hidden></button>'
      +'<button class="abtn" id="btnTab" type="button" title="Open the launcher in a separate tab">'+svgi('tab')+'<span class="lb">Separate tab</span></button>'
      +'<button class="abtn pz" id="btnPause" type="button" title="Quick Pause">'+svgi('pause')+'<span class="lb">Quick Pause</span></button>'
@@ -72,6 +73,7 @@ function renderTopbar(){
   $('#holChip').onclick=()=>{go('set');showCat('themes')};
   wireSearch($('#q'));
   holChip();
+  hmWireBtn();
   navKeySync();
 }
 function ind(){

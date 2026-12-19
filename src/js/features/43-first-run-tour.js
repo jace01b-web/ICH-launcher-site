@@ -26,7 +26,7 @@ function obMark(){obMem=true;store.set(OB_KEY,true);try{localStorage.removeItem(
   else if(store.get(OB_PEND,false)!==true)obMark();
 })();
 
-const OB_STEPS=[
+const OB_ALL=[
   {kind:'welcome'},
   {ic:'menu',t:'Find your way around',sel:['#nav .tabs','#mtabs'],
    d:'This is the navigation. <b>Home</b> is your dashboard, <b>Games</b> holds every game, app and hub, <b>Proxies</b> opens blocked sites, <b>Favorites</b> keeps what you’ve pinned, and <b>Settings</b> is where you make it yours. Keys <kbd>1</kbd>–<kbd>5</kbd> jump between them.'},
@@ -40,11 +40,19 @@ const OB_STEPS=[
    d:'Web proxies for opening sites that are blocked on your network. Every one belongs to its original creators.'},
   {ic:'heart',t:'Favorites',sel:['#nav [data-s="favs"]','#mtabs [data-s="favs"]'],
    d:'Tap the <b>heart</b> on any card to save it here. Favorites also show up on Home, and they stay saved in this browser.'},
+  {ic:'music',t:'Holiday music',sel:['#hmBtn'],when:()=>hmAvail(),
+   d:'While a holiday with music is on, this button controls it: <b>switch songs</b>, pick one from the list, shuffle, change the volume or <b>turn it off</b>. It fades out when you leave the tab or open a game.'},
   {ic:'cog',t:'Make it yours',sel:['#nav [data-s="set"]','#mtabs [data-s="set"]','#btnSet'],
    d:'Settings has themes (including optional automatic holiday themes), effects, how apps open and the launch delay, Quick Pause, your tab name and icon, the clock, desktop mode and more.'},
   {kind:'finish'}
 ];
-const OB_N=OB_STEPS.filter(s=>!s.kind).length;
+/* 3.4: steps with when() only appear while they apply (the music step needs a holiday with music) */
+let OB_STEPS=OB_ALL,OB_N=OB_ALL.filter(s=>!s.kind).length;
+function obSteps(){
+  const st=OB_ALL.filter(s=>!s.when||s.when()),n=st.filter(s=>!s.kind).length;
+  if(OB.el&&n!==OB_N){OB.el.remove();OB.el=null}
+  OB_STEPS=st;OB_N=n;
+}
 const OB={el:null,i:0,ret:null,from:null,raf:0,replay:false,openedDrawer:false};
 
 function obVisible(el){
@@ -90,6 +98,7 @@ function obStart(replay){
   ddClose(true);searchClose();closeDrawer();
   if(V.classList.contains('show'))viewerClose();
   OB.replay=!!replay;OB.ret=at;OB.from=document.activeElement;
+  obSteps();
   const el=obBuild();
   el.hidden=false;
   ROOT.classList.add('ob-open');

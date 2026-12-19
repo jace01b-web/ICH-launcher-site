@@ -171,6 +171,7 @@ PANES.themes=()=>grp('Holiday themes','',
   +'<div id="holStatus"></div>')
  +grp('Your theme','Your normal theme. It stays saved while a holiday theme is showing, and comes back on its own afterwards. Holiday themes can be picked here any time too.',
    row('In use now','','<b id="setThemeNow" class="thnow"></b>')+'<div id="sg"></div>')
+ +hmSetGrp()
  +note('Seasonal decorations and particles follow <b>Settings → Effects</b>. Preview any date with the clock in the corner.');
 WIRE.themes=()=>{
   const sg=$('#sg');if(sg)sg.onclick=themeClick;
@@ -178,6 +179,7 @@ WIRE.themes=()=>{
     let r;themeSwap(()=>{r=applyTheme({burst:true});refreshThemeUI()});r=resolveTheme();
     toast(on?(r.auto?TH[r.k].n+' theme applied automatically':'Holiday themes on — they’ll switch on by themselves'):'Holiday themes off — your theme stays on');
   });
+  hmSetWire();
   refreshThemeUI();
 };
 
@@ -452,7 +454,7 @@ PANES.advanced=()=>{
    +row('Clear favorites and recents','Leaves every other setting alone.','<button class="btn sec sm" id="reset" type="button">Clear</button>')
    +row('Clear the game cache','Multi-file games keep their downloaded files in the browser cache so they start instantly. Clearing it means the next launch downloads them again.',
      '<button class="btn sec sm" id="clrCache" type="button">'+svgi('trash')+'Clear cache</button>')
-   +row('Reset all settings','Puts every setting back to its default. Favorites, recents and the tutorial being done are kept.',
+   +row('Reset all settings','Puts every setting back to its default. Favorites, recents, the tutorial being done and your holiday-music answer are kept.',
      '<button class="btn sec sm danger" id="resetAll" type="button">'+svgi('alert')+'Reset settings</button>'))
    +grp('Diagnostics','Useful if something is not behaving.',
      '<div class="kvs">'
@@ -483,13 +485,15 @@ WIRE.advanced=()=>{
   $('#resetAll').onclick=()=>{
     const b=$('#resetAll');
     if(b.dataset.sure!=='1'){b.dataset.sure='1';b.innerHTML=svgi('alert')+'Tap again to confirm';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.innerHTML=svgi('alert')+'Reset settings'}},4000);return}
-    const keepF=fav(),keepR=rec(),keepO=store.get('opens',0),keepOb=obDone();
+    const keepF=fav(),keepR=rec(),keepO=store.get('opens',0),keepOb=obDone(),keepM=hmPref();
     try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf('ichl.')===0&&k.indexOf('ichl.onboarding.')!==0)localStorage.removeItem(k)}}catch(_){}
     /* the in-memory copy has to forget the old values too, or a blocked-storage
        session would keep reading them back */
     Object.keys(mem).forEach(k=>{if(k.indexOf('onboarding.')!==0)delete mem[k]});
     store.set('fav',keepF);store.set('rec',keepR);store.set('opens',keepO);store.set('mig2',true);store.set('mig3fx',true);store.set('mig4theme',true);store.set('mig5',true);
     if(keepOb)obMark();
+    if(keepM!==null)store.set('music.on',keepM);   /* the music answer is kept, like the tutorial */
+    try{hmSetVol(hmVolPref(),true);hmSync()}catch(_){}
     applyDesign();applyEffects();applyLook();applyOS();
     renderNav();renderTopbar();at='';go('set');
     toast('Settings reset to defaults');

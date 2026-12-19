@@ -7,6 +7,17 @@
    - open   optional: name of an app in the library, adds an "Open <name>" button
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.4.1',date:'December 2026',notes:[
+    'Smoother: the Home dashboard no longer redraws its progress ring and bars every second, and the music panel no longer re-blurs the decorations behind it.',
+    'On a slow computer the launcher now switches Glass to Light by itself, once, unless you picked a Glass setting yourself.',
+    'Holiday music now plays when the launcher is opened straight from its files, shows “Loading…” while a song loads, and says clearly when the songs can’t be found.'
+  ]},
+  {v:'3.4',date:'December 2026',notes:[
+    'Christmas music! While the Christmas theme is on, nine cozy holiday songs can play softly in the background.',
+    'The first time, the launcher asks whether you want it. Change it any time with the new music button at the top, or in Settings › Themes.',
+    'Switch songs, pick one from the list, shuffle, or change the volume. Songs cross-fade into each other and are all the same loudness.',
+    'The music fades out and pauses when you switch tabs, open a game or use Quick Pause, and fades back in where it left off.'
+  ]},
   {v:'3.3.4',date:'December 2026',notes:[
     'Fixed: after pressing K to hide the launcher, pressing K again now brings it back (Esc still works too).',
     'The default cloak is now the Wikipedia article on Algebra.'

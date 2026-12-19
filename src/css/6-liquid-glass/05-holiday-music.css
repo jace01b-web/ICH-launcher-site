@@ -1,0 +1,197 @@
+/* ======================================================================
+   HOLIDAY MUSIC (3.4) — the top-bar button, its panel, the first-visit
+   question and the Settings controls. Colours come from the theme (--a, --b,
+   --c and the accent), and Christmas adds its own touches: string lights,
+   snow on top and the candy-cane button. Every animation is transform /
+   opacity / a step change, and stops at Effects: Off.
+   ====================================================================== */
+
+/* ---------- the button ---------- */
+.hm-btn{position:relative;overflow:visible}
+.hm-btn[hidden]{display:none!important}
+.hm-btn:hover svg{transform:none!important}
+.hm-btn .hm-note{width:16px;height:16px;transition:opacity .2s,transform .3s var(--ease)}
+.hm-btn .hm-eq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.5px;opacity:0;transition:opacity .2s}
+.hm-eq i{display:block;width:3px;height:14px;border-radius:2px;background:currentColor;transform-origin:50% 100%;transform:scaleY(.3)}
+.hm-btn[data-st="playing"]{color:#fff;border-color:color-mix(in srgb,var(--a) 55%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a) 26%,transparent),color-mix(in srgb,var(--b) 18%,transparent))}
+.hm-btn[data-st="playing"] .hm-eq{opacity:1}
+.hm-btn[data-st="playing"] .hm-note{opacity:0;transform:scale(.6)}
+.hm-btn .hm-eq i{background:linear-gradient(180deg,var(--b),var(--a))}
+html:not([data-fxlevel="off"]) .hm-btn[data-st="playing"] .hm-eq i{animation:hmEq .9s ease-in-out infinite alternate}
+.hm-eq i:nth-child(2){animation-delay:-.45s!important;animation-duration:.7s!important}
+.hm-eq i:nth-child(3){animation-delay:-.2s!important;animation-duration:1.05s!important}
+.hm-eq i:nth-child(4){animation-delay:-.6s!important;animation-duration:.8s!important}
+@keyframes hmEq{0%{transform:scaleY(.25)}100%{transform:scaleY(1)}}
+html[data-fxlevel="off"] .hm-btn[data-st="playing"] .hm-eq i{transform:scaleY(.7)}
+.hm-btn[data-st="off"] .hm-note{opacity:.6}
+html:not([data-fxlevel="off"]) .hm-btn[data-st="loading"] .hm-note{animation:hmLoad 1s ease-in-out infinite alternate}
+@keyframes hmLoad{from{opacity:.35}to{opacity:1}}
+.hm-btn .hm-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 2px var(--bg,#08080f);opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s var(--spring)}
+.hm-btn[data-st="waiting"] .hm-dot,.hm-btn[data-st="error"] .hm-dot{opacity:1;transform:none}
+.hm-btn[data-st="error"] .hm-dot{background:#ff5d5d}
+html:not([data-fxlevel="off"]) .hm-btn[data-st="waiting"] .hm-dot{animation:hmPing 1.6s ease-out infinite}
+@keyframes hmPing{0%{box-shadow:0 0 0 2px var(--bg,#08080f),0 0 0 2px color-mix(in srgb,var(--a) 70%,transparent)}100%{box-shadow:0 0 0 2px var(--bg,#08080f),0 0 0 9px transparent}}
+html:not([data-fxlevel="off"]) .hm-btn.hm-hi{animation:hmHi 1.2s var(--ease) 2}
+@keyframes hmHi{0%,100%{box-shadow:0 0 0 0 transparent}40%{box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 40%,transparent),0 0 26px 4px color-mix(in srgb,var(--a) 45%,transparent)}}
+/* Christmas: a red-and-green glass button while it plays */
+html[data-theme="xmas"] .hm-btn[data-st="playing"]{background:linear-gradient(135deg,rgba(214,40,57,.42),rgba(31,122,63,.42));border-color:rgba(255,209,102,.45)}
+html[data-theme="xmas"] .hm-btn .hm-eq i{background:linear-gradient(180deg,#fff3c4,#ffd166)}
+
+/* ---------- the panel ---------- */
+.hm-pop{position:fixed;z-index:190;width:368px;max-width:calc(100vw - 20px);padding:16px 16px 12px;border-radius:24px;color:var(--tx);
+  background:radial-gradient(360px 180px at 0% 0%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),radial-gradient(300px 160px at 100% 100%,color-mix(in srgb,var(--b) 12%,transparent),transparent 70%),var(--glass-bg2,rgba(20,20,32,.94));
+  border:1px solid var(--glass-line,rgba(255,255,255,.12));box-shadow:var(--lip2,none),0 34px 80px -24px rgba(0,0,0,.95),0 0 50px -24px color-mix(in srgb,var(--a) 70%,transparent);
+  background-color:#12121b;transform-origin:var(--ax,85%) 0;contain:layout paint}
+/* 3.4.1: no live blur here. The panel sits over the blinking lights and swinging decorations, so a
+   backdrop-filter had to be redrawn on every frame they moved; a near-solid panel costs nothing. */
+.hm-pop[hidden]{display:none}
+html:not([data-fxlevel="off"]) .hm-pop:not([hidden]){animation:hmPopIn .3s var(--spring) both}
+.hm-pop.closing{animation:hmPopOut .17s var(--ease) forwards!important}
+@keyframes hmPopIn{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes hmPopOut{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+@media(max-width:560px){.hm-pop{width:auto}}
+
+.hm-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hm-art{position:relative;flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;font-size:24px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--a) 40%,#000 10%),color-mix(in srgb,var(--c) 35%,#000 15%));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 24px -10px color-mix(in srgb,var(--a) 80%,transparent)}
+.hm-art::after{content:"";position:absolute;inset:-3px;border-radius:18px;border:2px solid transparent;
+  background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a)) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.hm-pop[data-st="playing"] .hm-art::after{opacity:.9}
+html[data-fxlevel="full"] .hm-pop[data-st="playing"] .hm-art span{animation:hmBob 2.4s ease-in-out infinite}
+@keyframes hmBob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.hm-ht{flex:1;min-width:0;display:flex;flex-direction:column}
+.hm-ht small{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac-tx,var(--tx2))}
+.hm-ht b{font-size:16px;font-weight:680;letter-spacing:-.02em;color:#fff}
+
+.hm-now{padding:12px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.hm-tt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hm-tt b{font-size:14.5px;font-weight:650;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-tt small{font-size:12px;color:var(--tx2)}
+.hm-prog{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:11px;font-variant-numeric:tabular-nums;color:var(--tx2)}
+.hm-prog span{flex:none;width:32px}
+.hm-prog span:last-child{text-align:right}
+
+/* the two sliders: a filled track and a white thumb */
+.hm-pop input[type=range],.hm-svol input[type=range]{flex:1;min-width:0;height:22px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer;--p:0%}
+.hm-pop input[type=range]::-webkit-slider-runnable-track,.hm-svol input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--b),var(--a)) 0 0/var(--p) 100% no-repeat,rgba(255,255,255,.13)}
+.hm-pop input[type=range]::-moz-range-track,.hm-svol input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.13)}
+.hm-pop input[type=range]::-moz-range-progress,.hm-svol input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--b),var(--a))}
+.hm-pop input[type=range]::-webkit-slider-thumb,.hm-svol input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.55);transition:transform .15s var(--ease)}
+.hm-pop input[type=range]::-moz-range-thumb,.hm-svol input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.55)}
+.hm-pop input[type=range]:hover::-webkit-slider-thumb,.hm-svol input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.18)}
+.hm-pop input[type=range]:focus-visible,.hm-svol input[type=range]:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+
+.hm-ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.hm-ib,.hm-pp{display:grid;place-items:center;border-radius:50%;color:var(--tx2);transition:background .15s,color .15s,transform .12s var(--ease)}
+.hm-ib{width:38px;height:38px}
+.hm-ib svg{width:18px;height:18px}
+.hm-ib:hover{background:rgba(255,255,255,.08);color:#fff}
+.hm-ib:active,.hm-pp:active{transform:scale(.92)}
+.hm-ib.on{color:var(--ac-tx,#fff);background:var(--ac-soft,rgba(255,255,255,.08))}
+.hm-ib svg.fl path,.hm-pp svg.fl path{fill:currentColor}
+.hm-pp{width:52px;height:52px;color:var(--ac-ink,#fff);background:var(--ac-grad,var(--ac));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px -10px var(--ac-glow,rgba(0,0,0,.6))}
+.hm-pp svg{width:22px;height:22px;stroke-width:2.4}
+.hm-pp:not(.on) svg{margin-left:3px}
+.hm-pp:hover{filter:brightness(1.1)}
+html[data-theme="xmas"] .hm-pp{color:#fff;background:repeating-linear-gradient(-45deg,#e8414f 0 8px,#c62a39 8px 16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.2),0 10px 24px -10px rgba(230,57,70,.85),0 0 0 2px rgba(255,209,102,.35)}
+
+.hm-vol{display:flex;align-items:center;gap:9px;margin-top:6px;padding:0 2px;color:var(--tx3)}
+.hm-vol>span svg{width:16px;height:16px}
+.hm-vol b{width:24px;text-align:right;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tx2)}
+
+.hm-list{position:relative;margin-top:10px;max-height:min(232px,34vh);overflow-y:auto;overscroll-behavior:contain;padding-right:2px;scrollbar-width:thin}
+.hm-row{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;text-align:left;color:var(--tx2);transition:background .15s,color .15s}
+.hm-row:hover{background:rgba(255,255,255,.06);color:#fff}
+.hm-row b{flex:1;min-width:0;font-size:13px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-row small{flex:none;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--tx3)}
+.hm-n{position:relative;flex:none;width:18px;height:16px;display:grid;place-items:center;font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--tx3)}
+.hm-n em{font-style:normal}
+.hm-n .hm-eq{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;gap:2px}
+.hm-n .hm-eq i{width:3px;height:13px;background:var(--a)}
+.hm-row.on{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 20%,transparent),color-mix(in srgb,var(--a) 6%,transparent));color:#fff}
+.hm-row.on b{font-weight:650}
+.hm-row.on .hm-n em{color:var(--a)}
+.hm-row.pl .hm-n em{display:none}
+.hm-row.pl .hm-n .hm-eq{display:flex}
+html:not([data-fxlevel="off"]) .hm-row.pl .hm-eq i{animation:hmEq .8s ease-in-out infinite alternate}
+.hm-foot{margin:8px 4px 0;font-size:11.5px;line-height:1.5;color:var(--tx3);text-align:center}
+.hm-offbox{padding:16px 6px 8px;text-align:center}
+.hm-offbox p{font-size:13px;line-height:1.55;color:var(--tx2);margin-bottom:14px}
+.hm-offbox .btn{width:100%;justify-content:center;gap:8px}
+.hm-offbox .btn svg{width:16px;height:16px}
+
+/* ---------- string lights (Christmas) ---------- */
+.hm-lights{display:none}
+html[data-theme="xmas"] .hm-lights{display:flex;justify-content:space-around;position:absolute;left:16px;right:16px;top:-5px;height:18px;pointer-events:none;z-index:4;
+  background:radial-gradient(60% 120% at 50% -40%,transparent 62%,rgba(20,40,28,.9) 64%,rgba(20,40,28,.9) 68%,transparent 70%) 0 0/calc(100% / 6) 100% repeat-x}
+html[data-theme="xmas"] .hm-lights i{width:7px;height:10px;margin-top:6px;border-radius:50% 50% 45% 45%;--lc:#ff4d5a;background:var(--lc);box-shadow:0 0 8px 2px color-mix(in srgb,var(--lc) 70%,transparent)}
+html[data-theme="xmas"] .hm-lights i:nth-child(4n+2){--lc:#ffd166}
+html[data-theme="xmas"] .hm-lights i:nth-child(4n+3){--lc:#3ddc84}
+html[data-theme="xmas"] .hm-lights i:nth-child(4n){--lc:#4cc9f0}
+html[data-theme="xmas"] .hm-lights i:nth-child(odd){margin-top:8px}
+html[data-theme="xmas"]:not([data-fxlevel="off"]) .hm-lights i{animation:hmBlink 2.4s steps(1) infinite}
+.hm-lights i:nth-child(3n+1){animation-delay:-.8s!important}
+.hm-lights i:nth-child(3n+2){animation-delay:-1.6s!important}
+@keyframes hmBlink{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+html[data-theme="xmas"] .hm-pop{padding-top:20px;border-color:rgba(255,209,102,.22);
+  background:radial-gradient(360px 180px at 0% 0%,rgba(255,60,80,.2),transparent 70%),radial-gradient(320px 180px at 100% 100%,rgba(40,200,120,.16),transparent 70%),#12121b}
+html[data-theme="xmas"] .hm-art{background:linear-gradient(135deg,#c62a39,#1f7a3f)}
+html[data-theme="xmas"] .hm-row.on{background:linear-gradient(90deg,rgba(214,40,57,.3),rgba(31,122,63,.14))}
+html[data-theme="xmas"] .hm-n .hm-eq i,html[data-theme="xmas"] .hm-row.on .hm-n em{background:#ffd166;color:#ffd166}
+
+/* ---------- the first-visit question ---------- */
+.hm-askbg{z-index:240}
+.hm-ask{max-width:440px;padding:34px 26px 18px;text-align:center;overflow:visible}
+.hm-ask.nudge{animation:obNudge .38s var(--ease)!important}
+.hm-ask h2{font-size:clamp(21px,4.6vw,25px);font-weight:700;letter-spacing:-.03em;color:#fff;margin-top:14px}
+.hm-ask>p{margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--tx2)}
+.hm-ask-art{position:relative;width:96px;height:96px;margin:0 auto}
+.hm-disc{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 50%,transparent 0 30%,rgba(255,255,255,.06) 31% 32%,transparent 33% 44%,rgba(255,255,255,.05) 45% 46%,transparent 47% 58%,rgba(255,255,255,.05) 59% 60%,transparent 61%),
+    conic-gradient(from 30deg,#15151d,#272734 15%,#15151d 30%,#2b2b38 48%,#15151d 62%,#262632 80%,#15151d);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 44px -14px rgba(0,0,0,.9),0 0 46px -8px color-mix(in srgb,var(--a) 60%,transparent)}
+.hm-disc span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:22px;
+  background:linear-gradient(135deg,var(--a),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-theme="xmas"] .hm-disc span{background:radial-gradient(circle at 35% 30%,#ff6b77,#c62a39 70%);box-shadow:0 0 0 3px #1f7a3f,0 0 0 5px rgba(255,209,102,.6)}
+html:not([data-fxlevel="off"]) .hm-disc{animation:hmSpin 9s linear infinite}
+html:not([data-fxlevel="off"]) .hm-disc span{animation:hmSpin 9s linear infinite reverse}
+@keyframes hmSpin{to{transform:rotate(360deg)}}
+.hm-notes i{position:absolute;font-style:normal;font-size:18px;font-weight:700;color:var(--b);opacity:0;text-shadow:0 0 12px color-mix(in srgb,var(--b) 70%,transparent)}
+.hm-notes i:nth-child(1){left:-18px;top:30px;color:var(--a)}
+.hm-notes i:nth-child(2){right:-20px;top:14px;font-size:21px}
+.hm-notes i:nth-child(3){right:-10px;top:62px;color:var(--c)}
+html:not([data-fxlevel="off"]) .hm-notes i{animation:hmNote 3s ease-in-out infinite}
+html[data-fxlevel="off"] .hm-notes i{opacity:.8}
+.hm-notes i:nth-child(2){animation-delay:-1s!important}
+.hm-notes i:nth-child(3){animation-delay:-2s!important}
+@keyframes hmNote{0%{opacity:0;transform:translateY(8px) rotate(-8deg)}30%,60%{opacity:.95}100%{opacity:0;transform:translateY(-18px) rotate(8deg)}}
+.hm-ask-list{list-style:none;margin:16px 0 0;padding:6px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-align:left}
+.hm-ask-list li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;font-size:12.5px;color:var(--tx2)}
+.hm-ask-list li+li{border-top:1px solid rgba(255,255,255,.05)}
+.hm-ask-list li span{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a)}
+.hm-ask-list li span svg{width:12px;height:12px}
+.hm-ask-list li b{flex:1;min-width:0;font-weight:560;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-ask-list li small{font-size:11px;font-variant-numeric:tabular-nums;color:var(--tx3)}
+.hm-ask-list li.more b{color:var(--tx3);font-weight:550}
+.hm-ask-list li.more span{background:none}
+html[data-theme="xmas"] .hm-ask-list li:nth-child(even) span{background:rgba(61,220,132,.18);color:#3ddc84}
+html[data-theme="xmas"] .hm-ask-list li:nth-child(odd):not(.more) span{background:rgba(255,77,90,.18);color:#ff6b77}
+.hm-ask .mact{flex-direction:column;gap:6px;margin-top:20px}
+.hm-ask .mact .btn{width:100%;height:48px;justify-content:center;font-size:14.5px;gap:8px}
+.hm-ask .mact .btn svg{width:17px;height:17px}
+.hm-ask .mact .btn.ghost{height:40px;font-size:13px}
+.hm-ask-foot{display:flex;align-items:flex-start;justify-content:center;gap:7px;margin-top:10px;font-size:11.5px;line-height:1.5;color:var(--tx3);text-align:left}
+.hm-ask-foot svg{flex:none;width:14px;height:14px;margin-top:1px}
+html[data-theme="xmas"] .hm-ask{border-color:rgba(255,209,102,.24);
+  background:radial-gradient(420px 220px at 0% 0%,rgba(255,60,80,.22),transparent 70%),radial-gradient(380px 220px at 100% 100%,rgba(40,200,120,.18),transparent 70%),var(--glass-bg2,rgba(20,20,32,.94))}
+html[data-theme="xmas"] .hm-ask h2{background:linear-gradient(135deg,#fff,#ffe3a3 60%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="xmas"] .hm-ask .hm-lights{left:26px;right:26px}
+html.xm-side .hm-ask>.xm-cap{left:22px;right:22px;height:11px}
+html.xm-side .hm-pop>.xm-cap{left:18px;right:18px}
+
+/* ---------- Settings ---------- */
+.hm-svol{display:flex;align-items:center;gap:10px;width:min(240px,46vw)}
+.hm-svol b{width:26px;text-align:right;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--tx2)}
+#hmSetStatus .hstat{margin-top:4px}
+

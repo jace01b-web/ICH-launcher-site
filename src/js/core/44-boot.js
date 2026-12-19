@@ -38,10 +38,10 @@
         bootEl.classList.add('done');ROOT.classList.remove('booting');
         setTimeout(()=>bootEl.remove(),500);
         bootReady();
-        obAuto();wnAuto();
+        hmGate(()=>{obAuto();wnAuto()});    /* 3.4: the holiday-music question comes before the tour */
       },wait);
     });
-  }else{ROOT.classList.remove('booting');bootReady();obAuto();wnAuto()}
+  }else{ROOT.classList.remove('booting');bootReady();hmGate(()=>{obAuto();wnAuto()})}
   /* Boot is over: release anything waiting on READY (an Auto launch), and
      fetch the cloak's real icon in the background so the next launched tab
      already has it. */
