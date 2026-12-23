@@ -5355,8 +5355,8 @@ function toast(msg,type){
 /* ======== js_config.js ======== */
 const MAIN_APP={
   name:"Itsuki's Chat Hub",
-  url:'https://raw.githubusercontent.com/jace01b-web/itsukis-chat-hub-obfuscated/refs/heads/main/launch.html',
-  repo:{o:'jace01b-web',r:'itsukis-chat-hub-obfuscated',b:'main',file:'launch.html'}
+  url:'https://raw.githubusercontent.com/jace01b-web/itsukis-chat-hub-obfuscated/refs/heads/main/index.html',
+  repo:{o:'jace01b-web',r:'itsukis-chat-hub-obfuscated',b:'main',file:'index.html'}
 };
 const ICON=window.__ICON;   // embedded so school filters can't block the image
 /* App icons. To give a library entry a real picture, drop a square image in src/assets/icons/, add it to
@@ -5374,6 +5374,9 @@ const iconSrc=h=>(h&&h.img&&ICONS[h.img])||'';
    - open   optional: name of an app in the library, adds an "Open <name>" button
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.4.2',date:'December 2026',notes:[
+    'Itsuki’s Chat Hub now opens from the site’s own files instead of one big file. After the first time it starts faster, and updates only download what changed.'
+  ]},
   {v:'3.4.1',date:'December 2026',notes:[
     'Smoother: the Home dashboard no longer redraws its progress ring and bars every second, and the music panel no longer re-blurs the decorations behind it.',
     'On a slow computer the launcher now switches Glass to Light by itself, once, unless you picked a Glass setting yourself.',
@@ -8344,8 +8347,9 @@ function vMoreSync(){
 }
 
 /* ======== js_fetchapp.js ======== */
-/* Itsuki's Chat Hub is a multi-file site; launch.html in the repo is the same site built into ONE file, which is
-   what a frame needs. The newest copy is used every launch:
+/* Itsuki's Chat Hub is a multi-file site. Its index.html (v1.24.0+, launch.html is gone) is a small page that works in a frame
+   too: it downloads the site's files itself, checks every one, and keeps them on this device. The newest index.html is
+   used every launch:
      1. raw.githubusercontent.com by branch (fresh within ~5 minutes; not counted against the GitHub API)
      2. the latest commit id (GitHub API, or jsDelivr's resolver when the API's 60-an-hour limit is hit),
         then jsDelivr pinned to that commit - never stale

@@ -7,6 +7,9 @@
    - open   optional: name of an app in the library, adds an "Open <name>" button
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.4.2',date:'December 2026',notes:[
+    'Itsuki’s Chat Hub now opens from the site’s own files instead of one big file. After the first time it starts faster, and updates only download what changed.'
+  ]},
   {v:'3.4.1',date:'December 2026',notes:[
     'Smoother: the Home dashboard no longer redraws its progress ring and bars every second, and the music panel no longer re-blurs the decorations behind it.',
     'On a slow computer the launcher now switches Glass to Light by itself, once, unless you picked a Glass setting yourself.',
