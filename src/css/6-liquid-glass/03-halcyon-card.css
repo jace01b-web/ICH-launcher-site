@@ -1,0 +1,51 @@
+/* ======================================================================
+   3.5: HALCYON FEATURE CARD + WHAT'S NEW
+   Black and white, like Halcyon's own icon. The picture is its real desktop.
+   ====================================================================== */
+.grid>.hal-card{grid-column:1/-1}
+.hal-card{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;outline:none;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:300px;
+  border-radius:24px;color:#f5f5f6;background:#060607;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 70px -34px rgba(0,0,0,.95)}
+.hal-card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.08),transparent 60%)}
+.hal-card:hover::after{opacity:1}
+.hal-card:hover{border-color:rgba(255,255,255,.3)}
+.hal-card:focus-visible{box-shadow:0 0 0 3px rgba(255,255,255,.6)}
+.hal-main{position:relative;z-index:1;min-width:0;padding:30px 12px 30px 30px;display:flex;flex-direction:column;justify-content:center}
+.hal-head{display:flex;align-items:center;gap:16px}
+.hal-head img{width:64px;height:64px;flex:none;border-radius:17px;display:block}
+.hal-title{display:flex;align-items:center;gap:11px;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.04em;color:#fff}
+.hal-title span{padding:4px 9px;border-radius:8px;font-size:12px;font-weight:700;line-height:1;letter-spacing:0;color:#0b0b0d;background:#fff}
+.hal-by{margin-top:5px;font-size:13px;color:#a6a6ae}
+.hal-desc{margin:18px 0 0;max-width:46ch;font-size:14.5px;line-height:1.6;color:#d0d0d6}
+.hal-cta{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.hal-go{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:13px;font-size:15px;font-weight:700;color:#0b0b0d;background:#fff}
+.hal-go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hal-meta{font-size:12.5px;color:#a6a6ae}
+/* the desktop runs off the right edge and fades into the card on the left */
+.hal-shot{position:relative;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(90deg,transparent,#000 26%)}
+.hal-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .hal-card{transition:transform .35s var(--ease),border-color .25s ease}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .hal-card:hover{transform:translateY(-3px)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .hal-go svg{transition:transform .25s var(--ease)}
+html:is([data-fxlevel="full"],[data-fxlevel="subtle"]) .hal-card:hover .hal-go svg{transform:translateX(4px)}
+@media(max-width:900px){
+  .hal-card{grid-template-columns:1fr}
+  .hal-main{padding:24px 20px 20px}
+  .hal-shot{order:-1;height:auto;aspect-ratio:16/9;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+}
+@media(max-width:560px){.hal-head img{width:54px;height:54px;border-radius:15px}.hal-go{width:100%;justify-content:center}}
+
+/* ======================= WHAT'S NEW =======================
+   Plain on purpose: it is the launcher's normal dialog with a bullet list, reused for every update. */
+.modal.wn{max-width:480px}
+.modal.wn .wn-date{margin-top:3px;font-size:12px;color:var(--tx3,var(--tx2))}
+.wn-list{margin:14px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:7px}
+.wn-list li{font-size:13px;line-height:1.55;color:var(--tx2)}
+.wn-list li::marker{color:var(--ac-tx,var(--tx2))}
+.wn-old{margin-top:14px;border-top:1px solid var(--line2);padding-top:10px}
+.wn-old summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--tx2)}
+.wn-prev{margin-top:10px}
+.wn-prev b{font-size:12.5px}.wn-prev span{margin-left:8px;font-size:12px;color:var(--tx3,var(--tx2))}
+.wn-prev .wn-list{margin-top:6px}

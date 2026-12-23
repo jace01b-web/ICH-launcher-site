@@ -93,7 +93,6 @@ function renderHome(){
   h.push(FOOT);
   h.push('</div>');
   $('#s-home').innerHTML=h.join('');
-  try{aiWatch()}catch(_){}
   fillHomeDynamic();
 }
 function fillHomeDynamic(){

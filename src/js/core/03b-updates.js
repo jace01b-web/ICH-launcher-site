@@ -7,6 +7,13 @@
    - open   optional: name of an app in the library, adds an "Open <name>" button
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.5',date:'December 2026',open:'Halcyon',notes:[
+    'Halcyon is here! It’s a whole desktop in your browser, made by Suki, and the official OS of Itsuki’s Chat Hub. Find it on Home and in Suki’s Games.',
+    'Chat Hub, music, games, files, notes, a terminal and even Windows programs, each in its own window, with moving wallpapers.',
+    'Use it as a guest, or make an account so your settings, notes and songs follow you.',
+    'It updates by itself: you get the newest version each time you open it, and if one comes out while it’s open you’ll see an “Update now” button.',
+    'Halcyon takes the place of Surge, which is no longer in the launcher. Halcyon has its own AI app.'
+  ]},
   {v:'3.4.2',date:'December 2026',notes:[
     'Itsuki’s Chat Hub now opens from the site’s own files instead of one big file. After the first time it starts faster, and updates only download what changed.'
   ]},
@@ -48,7 +55,7 @@ const UPDATES=[
     'Use your own website as the cloak, like your school’s homepage: type a title and the address in Settings › Privacy and it grabs the icon for you.',
     'Turn the cloak off any time with Normal mode in Settings, or keep it on only for apps with “Cloak this launcher tab too”.'
   ]},
-  {v:'3.2',date:'December 2026',open:'Surge',notes:[
+  {v:'3.2',date:'December 2026',notes:[
     'Added Surge, an AI chatbot made by Suki. It’s the featured card on Home. Ask it anything, get help with homework and writing, or drop in a file. It’s an AI, so double-check anything important.',
     'Surge loads even when GitHub is blocked: it falls back to jsDelivr mirrors, then to a file list built into the launcher.',
     '1v1.ARENA is now a regular card in Suki’s Games.',

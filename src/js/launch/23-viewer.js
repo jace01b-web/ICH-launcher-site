@@ -6,7 +6,7 @@ const V=$('#viewer');let vCur=null,vText=null,vTok=0,vFr=$('#vFrame');
 let vBlockT=0,vScroll=null;
 function vFresh(){
   const f=document.createElement('iframe');f.id='vFrame';f.title='Viewer';
-  f.setAttribute('allow','fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media; picture-in-picture');f.setAttribute('allowfullscreen','');
+  f.setAttribute('allow','fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media; picture-in-picture; display-capture; screen-wake-lock; gamepad');f.setAttribute('allowfullscreen','');
   vFr.replaceWith(f);vFr=f;return f;
 }
 /* ---- the loading screen ----

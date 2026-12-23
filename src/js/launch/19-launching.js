@@ -96,7 +96,7 @@ function openBlank(){
   if(!w){try{w=window.top.open('about:blank','_blank')}catch(_){}}
   return w;
 }
-const IFR_ALLOW='fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media; picture-in-picture';
+const IFR_ALLOW='fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media; picture-in-picture; display-capture; screen-wake-lock; gamepad';
 /* Put the app into the blank tab as a frame: srcdoc for an app we fetched as
    text, src for a plain site. The tab itself stays about:blank, so its title
    and icon stay the launch identity the whole time the app runs. */
@@ -159,7 +159,7 @@ async function openInTab(h,opt){
   try{
     const text=await content;
     if(win.closed)return win;
-    tabFrame(win,h,{srcdoc:text});
+    rlWatch(h,tabFrame(win,h,{srcdoc:text}));
   }catch(e){
     try{
       win.document.body.innerHTML='<p style="max-width:34ch;text-align:center;line-height:1.6">Couldn’t load '
@@ -242,6 +242,7 @@ function openTab(h){
   const pg=rlProgress(h.name);
   appText(h,pg.fn).then(text=>{
     pg.done();if(win.closed)return;
+    if(h.repo&&h.repo.live){rlWatch(h,tabFrame(win,h,{srcdoc:text}));return}      // stays in a frame, so an update can be swapped in
     const g=cloakGuard();
     win.document.open();win.document.write(g?rlInject(text,g):text);win.document.close();stampIdentity(win,h.name);
   }).catch(()=>{pg.done();try{win.close()}catch(_){}toast('Failed to load '+h.name,'err')});

@@ -54,7 +54,7 @@ function card(h,i){
    +'</div>';
 }
 function arena(h){
-  if(h.ai)return aiCard(h);                 /* 3.2: an AI app gets its own card (js_whatsnew.js) */
+  if(h.halcyon)return halCard(h);           /* 3.5: Halcyon gets its own card (js_whatsnew.js) */
   const tags=(h.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('');
   const parts=String(h.name).split('.'),cta=h.cta||'Play now';     /* "1v1.ARENA" -> 1v1 + small .ARENA; a name without a dot stays whole */
   return '<div class="a-card" role="button" tabindex="0" data-k="'+esc(h.key)+'" aria-label="'+esc(cta+': '+h.name)+'">'

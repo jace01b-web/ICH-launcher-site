@@ -511,6 +511,11 @@ PANES.about=()=>grp('Itsukis Chat Hub Launcher',' ',
  +row('What’s new','What changed in the latest update ('+LVER+').','<button class="btn sec sm" id="abNew" type="button">'+svgi('spark')+'Open</button>')
  +row('Replay the tutorial','The guided tour from your first visit.','<button class="btn sec sm" id="abTour" type="button">'+svgi('play')+'Replay</button>')
  +row('Download launcher','The auto-updating loader.','<button class="btn sec sm" id="abDl" type="button">'+svgi('dl')+'Download</button>'))
+ +grp('What changed in 3.5','',
+   '<ul class="chg">'
+   +'<li>Halcyon, a whole desktop in your browser made by Suki, is built in and featured on Home. It takes the place of Surge.</li>'
+   +'<li>Halcyon opens on its newest version every time, and offers an update if one comes out while it’s open.</li>'
+   +'</ul>')
  +grp('What changed in 3.2','',
    '<ul class="chg">'
    +'<li>Surge, an AI chatbot made by Suki, is built in and featured on Home. It runs from GitHub with jsDelivr and built-in backups.</li>'

@@ -174,7 +174,7 @@ async function viewerOpen(h){
       if(tok!==vTok)return;
       vText=h.repo?null:text;
       setT('vLoadTxt','Starting '+h.name+'…');
-      f.srcdoc=text;
+      f.srcdoc=text;rlWatch(h,f,()=>tok===vTok);
     }
     catch(e){if(tok!==vTok)return;vLoadError(h)}
   }else{

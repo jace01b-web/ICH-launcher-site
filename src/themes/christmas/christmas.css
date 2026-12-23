@@ -201,7 +201,7 @@ html.xm-side .xm-cap{display:block;position:absolute;z-index:3;left:14px;right:1
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='9' viewBox='0 0 120 9' preserveAspectRatio='none'%3E%3Cpath fill='%23f6faff' d='M0 0h120v1.6c-5 0-6 2.8-10 2.8s-4-1.6-8-1.6-5 4.6-9 4.6-4-3.3-8-3.3-6 1.9-10 1.9-5-2.6-9-2.6-5 3.9-10 3.9-5-3.4-9-3.4-5 2-9 2-6-1.7-10-1.7-5 3-9 3-5-2.3-9-2.3S1.6 1.6 0 1.6z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
   filter:drop-shadow(0 1px 1.5px rgba(150,190,240,.35));border-radius:0 0 6px 6px}
 html.xm-side .feat>.xm-cap{left:24px;right:24px;height:11px}
-html.xm-side .ai-card>.xm-cap{left:22px;right:22px;height:11px}
+html.xm-side .hal-card>.xm-cap{left:22px;right:22px;height:11px}
 
 
 /* confetti from a gift */
