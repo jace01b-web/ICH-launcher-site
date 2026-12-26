@@ -8358,30 +8358,34 @@ const ichBuildOf=t=>((/<meta name="ich-build" content="([^"]+)"/.exec(t||'')||[]
 const ichWhole=t=>!!t&&t.length>5000&&/<\/html>\s*$/i.test(t.trim())&&!!ichBuildOf(t);
 let ichShaMemo=null;
 async function ichLatestSha(){const R=MAIN_APP.repo;if(ichShaMemo&&Date.now()-ichShaMemo.at<180e3)return ichShaMemo.sha;let sha=null;
-  try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);const r=await fetch('https://api.github.com/repos/'+R.o+'/'+R.r+'/commits/'+R.b,{headers:{Accept:'application/vnd.github.sha'},cache:'no-store',signal:ctl.signal});clearTimeout(to);
-    if(r.ok){const t=(await r.text()).trim();if(/^[0-9a-f]{40}$/.test(t))sha=t}}catch(_){}
-  if(!sha)try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);const r=await fetch('https://data.jsdelivr.com/v1/packages/gh/'+R.o+'/'+R.r+'/resolved?specifier='+R.b,{cache:'no-store',signal:ctl.signal});clearTimeout(to);
-    if(r.ok){const j=await r.json();if(j&&/^[0-9a-f]{40}$/.test(j.version||''))sha=j.version}}catch(_){}
+  /* jsDelivr's resolver and GitHub's own, at the same time: whichever answers first (GitHub's may be blocked) */
+  const ask=async(u,o,f)=>{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(u,Object.assign({cache:'no-store',signal:ctl.signal},o));if(!r.ok)throw 0;const s=String(await f(r)).trim();if(!/^[0-9a-f]{40}$/.test(s))throw 0;return s}finally{clearTimeout(to)}};
+  sha=await Promise.any([ask('https://api.github.com/repos/'+R.o+'/'+R.r+'/commits/'+R.b,{headers:{Accept:'application/vnd.github.sha'}},r=>r.text()),
+    ask('https://data.jsdelivr.com/v1/packages/gh/'+R.o+'/'+R.r+'/resolved?specifier='+R.b,{},async r=>(await r.json()).version)]).catch(()=>null);
   if(sha)ichShaMemo={sha,at:Date.now()};return sha}
 let ichFromCache=false;
 async function fetchApp(){
   const R=MAIN_APP.repo,B=R.o+'/'+R.r,f=R.file,v=()=>'?v='+Date.now().toString(36);
   const tries=[
     ()=>'https://raw.githubusercontent.com/'+B+'/'+R.b+'/'+f+v(),
-    ()=>'https://raw.githubusercontent.com/'+B+'/refs/heads/'+R.b+'/'+f+v(),
     async()=>{const s=await ichLatestSha();if(!s)throw new Error('no commit id');return 'https://cdn.jsdelivr.net/gh/'+B+'@'+s+'/'+f},
+    ()=>'https://raw.githubusercontent.com/'+B+'/refs/heads/'+R.b+'/'+f+v(),
     async()=>{const s=await ichLatestSha();if(!s)throw new Error('no commit id');return 'https://raw.githubusercontent.com/'+B+'/'+s+'/'+f},
     ()=>'https://cdn.jsdelivr.net/gh/'+B+'@'+R.b+'/'+f,
     ()=>'https://fastly.jsdelivr.net/gh/'+B+'@'+R.b+'/'+f,
     ()=>'https://cdn.statically.io/gh/'+B+'/'+R.b+'/'+f+v()];
-  let last;ichFromCache=false;
-  for(const mk of tries){
-    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
-    try{const u=await mk();const r=await fetch(u,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);
-      const t=await r.text();clearTimeout(to);if(!ichWhole(t))throw new Error('Not the whole page');
-      ICH_DB.set('launch',{t,at:Date.now(),build:ichBuildOf(t)});return t}
-    catch(e){clearTimeout(to);last=e}
-  }
+  /* The places race: one that hasn't answered after 2.5 s keeps trying while the next one starts too. (They used to be tried one after
+     the other with 25 s each, so where GitHub is blocked and just never answers, the Chat Hub sat there for a minute: "loads forever".) */
+  ichFromCache=false;let last;
+  const got=await new Promise(res=>{let i=0,live=0,done=false,t=0;const ctls=[];
+    const next=()=>{clearTimeout(t);if(done)return;if(i>=tries.length){if(!live){done=true;res(null)}return}
+      const mk=tries[i++],ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);ctls.push(ctl);live++;const mine=t=setTimeout(next,2500);
+      (async()=>{const u=await mk();const r=await fetch(u,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);
+        const x=await r.text();if(!ichWhole(x))throw new Error('Not the whole page');return x})()
+        .then(x=>{clearTimeout(to);if(done)return;done=true;clearTimeout(t);ctls.forEach(c=>{if(c!==ctl)try{c.abort()}catch(_){}});res(x)},
+              e=>{clearTimeout(to);live--;last=e;if(!done&&(mine===t||!live))next()})};
+    next()});
+  if(got){ICH_DB.set('launch',{t:got,at:Date.now(),build:ichBuildOf(got)});return got}
   const c=await ICH_DB.get('launch');
   if(c&&ichWhole(c.t)){ichFromCache=true;try{toast('Couldn’t reach GitHub, opening your saved copy of '+MAIN_APP.name+'.','err')}catch(_){}return c.t}
   throw last||new Error('unreachable');
