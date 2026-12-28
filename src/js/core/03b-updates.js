@@ -7,6 +7,12 @@
    - open   optional: name of an app in the library, adds an "Open <name>" button
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.6',date:'December 2026',notes:[
+    'Apps open right away. The launch delay is now 0 seconds for everyone. You can still add one in Settings › Launcher Behavior.',
+    'New Year is completely redone: a city at midnight, a drone show that draws in the sky, fireworks over the water, a live countdown and a “Light the fireworks” button. Keep the launcher open for the last minute of the year. 🎆',
+    'Sakura is completely redone too, and it’s the new default theme: it has an animated Yae Sakura background. The old Default is still there, now called Midnight.',
+    'New setting: Background quality (1080p, 720p, 480p or Still) in Settings › Themes. Auto turns itself down on slower computers.'
+  ]},
   {v:'3.5',date:'December 2026',open:'Halcyon',notes:[
     'Halcyon is here! It’s a whole desktop in your browser, made by Suki, and the official OS of Itsuki’s Chat Hub. Find it on Home and in Suki’s Games.',
     'Chat Hub, music, games, files, notes, a terminal and even Windows programs, each in its own window, with moving wallpapers.',

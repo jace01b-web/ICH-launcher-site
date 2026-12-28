@@ -93,6 +93,15 @@ const isModern=()=>true;
   if(store.get('mig5',false)===true)return;
   store.set('autoHoliday',true);store.set('open','tab');store.set('mig5',true);
 })();
+/* 3.6: no launch delay for everyone, overwriting whatever was saved, and Sakura is the
+   default theme: anyone who was on the old default moves to it, any other theme that was
+   picked stays. Runs once; later changes stick. */
+(function migrate6(){
+  if(store.get('mig6',false)===true)return;
+  store.set('delay',0);
+  if(store.get('theme',null)==='default')store.set('theme','sakura');
+  store.set('mig6',true);
+})();
 /* matchMedia is cheap and this runs before `reduce` is defined further down */
 function reduceEarly(){
   try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(_){return false}

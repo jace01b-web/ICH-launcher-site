@@ -1,6 +1,6 @@
 /* ===================== LAUNCH DELAY EDITOR ===================== */
-/* Same storage key and the same 0–60 second range as 1.x, with the recommended
-   value still 6. It controls how long the new tab shows the launcher's own
+/* Same storage key and the same 0–60 second range as 1.x. The default is 0
+   since 3.6. It controls how long the new tab shows the launcher's own
    loading screen before the app itself loads. */
 function delayPanel(){
   const v=Math.round(loadDelay()/1000);
@@ -15,9 +15,7 @@ function delayPanel(){
      +'<input type="number" id="dlyIn" min="0" max="60" step="1" inputmode="numeric" value="'+v+'" aria-label="Launch delay in seconds">'
    +'</div>'
    +'<div class="dfoot">'
-     +'<button class="pill" id="dlyRec" type="button">Recommended: '+DELAY_REC+'s</button>'
-     +'<button class="pill" id="dlyZero" type="button">No delay</button>'
-     +'<button class="pill" id="dlyReset" type="button">'+svgi('refresh')+'Reset</button>'
+     +'<button class="pill" id="dlyRec" type="button">No delay</button>'
    +'</div></div>';
 }
 function wireDelay(){
@@ -31,7 +29,7 @@ function wireDelay(){
     val.textContent=n;
     rng.style.setProperty('--p',(n/60*100)+'%');
     rec.classList.toggle('on',n===DELAY_REC);
-    rec.innerHTML=n===DELAY_REC?svgi('check')+'Recommended':'Recommended: '+DELAY_REC+'s';
+    rec.innerHTML=(n===DELAY_REC?svgi('check'):'')+'No delay';
     minus.disabled=n<=0;plus.disabled=n>=60;
   };
   /* one writer, so no duplicated listeners and no invalid value ever stored */
@@ -43,8 +41,6 @@ function wireDelay(){
   num.onkeydown=e=>{if(e.key==='Enter')num.blur()};
   minus.onclick=()=>set(cur()-1);
   plus.onclick=()=>set(cur()+1);
-  rec.onclick=()=>{set(DELAY_REC);toast('Launch delay set to '+DELAY_REC+'s')};
-  $('#dlyZero').onclick=()=>{set(0);toast('Launch delay off')};
-  $('#dlyReset').onclick=()=>{set(DELAY_REC);toast('Launch delay reset to '+DELAY_REC+'s')};
+  rec.onclick=()=>{set(DELAY_REC);toast('Launch delay off')};
 }
 

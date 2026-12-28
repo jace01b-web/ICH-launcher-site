@@ -1,0 +1,2 @@
+/* Sakura: petal-pink light on the glass */
+html[data-theme="sakura"]{--lg-caustic:radial-gradient(120% 90% at 0% 0%,rgba(255,158,196,.15),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(179,136,255,.13),transparent 62%)}

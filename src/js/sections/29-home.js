@@ -74,7 +74,7 @@ function renderHome(){
   const h=[];
   h.push('<div class="wrap">');
   h.push('<header class="ph hero3">'
-    +'<div class="h3-top"><span class="h3-date" id="greetDate"></span><span class="h3-hol" id="greetHol" hidden></span><button class="xm-gift" id="xmGift" type="button" hidden><span aria-hidden="true">🎁</span>Open a gift</button></div>'
+    +'<div class="h3-top"><span class="h3-date" id="greetDate"></span><span class="h3-hol" id="greetHol" hidden></span><button class="xm-gift" id="xmGift" type="button" hidden><span aria-hidden="true">🎁</span>Open a gift</button><button class="xm-gift ny-boom" id="nyBoom" type="button" hidden><span aria-hidden="true">🎆</span>Light the fireworks</button></div>'
     +'<h2 id="greetLine">Home</h2><p id="greetSub"></p>'
     +'<div class="h3-stats" id="homeStats"></div></header>');
   h.push(featCard());
@@ -111,9 +111,10 @@ function fillHomeDynamic(){
   if(gh){
     const on=seasonal(curKey)&&!!t.m;
     gh.hidden=!on;
-    if(on){const r=curRes||resolveTheme();gh.textContent=(t.special==='xmas'?xmCountdown():t.m)+(r.auto&&t.special!=='xmas'?' · applied automatically':'')}
+    if(on){const r=curRes||resolveTheme();gh.textContent=curKey==='newyear'?nyCountdown():(t.special==='xmas'?xmCountdown():t.m)+(r.auto&&t.special!=='xmas'?' · applied automatically':'')}
   }
   const xg=$('#xmGift');if(xg)xg.hidden=!(seasonal(curKey)&&t.special==='xmas'&&themeFxOn());
+  const nb=$('#nyBoom');if(nb)nb.hidden=!(curKey==='newyear'&&themeFxOn());
   const hs=$('#homeStats');
   if(hs){
     const r=curRes||resolveTheme();

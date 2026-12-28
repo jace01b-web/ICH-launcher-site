@@ -33,6 +33,7 @@ function tick(){
   }
   /* the corner clock is on every section, not just the dashboard */
   if(typeof tcPaint==='function')tcPaint();
+  nyTick();
 }
 setInterval(tick,1000);
 

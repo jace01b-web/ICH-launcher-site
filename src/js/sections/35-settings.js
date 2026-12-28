@@ -169,8 +169,10 @@ function applyDesign(){
 PANES.themes=()=>grp('Holiday themes','',
    tgl('tah','Automatically apply holiday themes','When enabled, the launcher automatically changes its colors, background, decorations, and effects to match the current holiday. Your normal theme returns automatically afterward.',autoHol())
   +'<div id="holStatus"></div>')
- +grp('Your theme','Your normal theme. It stays saved while a holiday theme is showing, and comes back on its own afterwards. Holiday themes can be picked here any time too.',
+ +grp('Background quality','For Sakura and New Year, which have a full animated background.',
+   segRow('Quality','Lower is easier on a slow computer. The first time, a video background takes a few seconds to switch down. Auto picks one and turns itself down if things get choppy. Still is a plain picture with nothing moving.','bgqTabs',BGQ)) +grp('Your theme','Your normal theme. It stays saved while a holiday theme is showing, and comes back on its own afterwards. Holiday themes can be picked here any time too.',
    row('In use now','','<b id="setThemeNow" class="thnow"></b>')+'<div id="sg"></div>')
+
  +hmSetGrp()
  +note('Seasonal decorations and particles follow <b>Settings → Effects</b>. Preview any date with the clock in the corner.');
 WIRE.themes=()=>{
@@ -180,6 +182,7 @@ WIRE.themes=()=>{
     toast(on?(r.auto?TH[r.k].n+' theme applied automatically':'Holiday themes on — they’ll switch on by themselves'):'Holiday themes off — your theme stays on');
   });
   hmSetWire();
+  seg($('#bgqTabs'),k=>{store.set('bgq',k);if(k==='auto')store.set('bgq.auto',0);sceneRefresh();toast('Background quality: '+BGQ.find(q=>q[0]===k)[1])},bgQual());
   refreshThemeUI();
 };
 
@@ -187,10 +190,10 @@ WIRE.themes=()=>{
 PANES.effects=()=>grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
   segRow('Effects','Off removes decorative animation entirely. Subtle keeps short, restrained transitions and a smaller ripple. Full is everything: richer transitions, the water ripple, the pointer light and finger trails.','fxTabs',[['off','Off'],['subtle','Subtle'],['full','Full']])
  +(reduce?note('Your system is set to <b>reduce motion</b>, so the launcher defaults to Off. Choosing Subtle or Full here overrides that for this browser.'):'')
- +tgl('tfx','Seasonal decorations and particles','Hanging lights, lanterns, bats, snow, fireworks and the rest, on holiday themes. Particles run at Subtle and Full and stop at Off.',themeFxOn())
- +note('Animations pause while this tab is in the background. Everyday themes run no particle system at all, and the dot field is painted once — only the area a ripple touches is ever redrawn.'));
+ +tgl('tfx','Seasonal decorations and particles','Hanging lights, lanterns, bats, snow, fireworks and the rest, on holiday themes, plus the Sakura and New Year backgrounds. Particles run at Subtle and Full and stop at Off.',themeFxOn())
+ +note('Animations pause while this tab is in the background. The Sakura and New Year backgrounds have their own quality setting in <b>Settings → Themes</b>, and the dot field is painted once — only the area a ripple touches is ever redrawn.'));
 WIRE.effects=()=>{
-  seg($('#fxTabs'),k=>{store.set('effects',k);applyEffects();toast('Effects: '+k)},effects());
+  seg($('#fxTabs'),k=>{store.set('effects',k);applyEffects();sceneRefresh();toast('Effects: '+k)},effects());
   bindToggle('tfx','themeFx',on=>{decoPaint(true);applyEffects();toast(on?'Seasonal decorations on':'Seasonal decorations off')});
 };
 
@@ -202,7 +205,7 @@ PANES.behavior=()=>grp('How apps open','Where a game, app or hub goes when you t
  +row('Open the launcher in a separate tab','Opens a second tab running the newest launcher. This tab stays open.',
    '<button class="btn sec sm" id="setTab" type="button">'+svgi('tab')+'Open</button>')
  +tgl('ttr','Didn’t-load helper','After opening something in a new tab, offer to open it inside the launcher instead when you come back.',store.get('trouble',true)))
- +grp('Launch delay','Preserved from 1.x, including the 0–60 second range and the recommended 6 seconds.',delayPanel())
+ +grp('Launch delay','Off by default, so apps open right away. Add a few seconds if you want a pause first.',delayPanel())
  +grp('Downloads','',
    row('Download launcher','A small auto-updating loader. It always pulls the newest launcher, and falls back to a built-in copy offline.',
      '<button class="btn pri sm" id="setDl" type="button">'+svgi('dl')+'Download</button>'));
@@ -490,7 +493,7 @@ WIRE.advanced=()=>{
     /* the in-memory copy has to forget the old values too, or a blocked-storage
        session would keep reading them back */
     Object.keys(mem).forEach(k=>{if(k.indexOf('onboarding.')!==0)delete mem[k]});
-    store.set('fav',keepF);store.set('rec',keepR);store.set('opens',keepO);store.set('mig2',true);store.set('mig3fx',true);store.set('mig4theme',true);store.set('mig5',true);
+    store.set('fav',keepF);store.set('rec',keepR);store.set('opens',keepO);store.set('mig2',true);store.set('mig3fx',true);store.set('mig4theme',true);store.set('mig5',true);store.set('mig6',true);
     if(keepOb)obMark();
     if(keepM!==null)store.set('music.on',keepM);   /* the music answer is kept, like the tutorial */
     try{hmSetVol(hmVolPref(),true);hmSync()}catch(_){}
@@ -511,6 +514,13 @@ PANES.about=()=>grp('Itsukis Chat Hub Launcher',' ',
  +row('What’s new','What changed in the latest update ('+LVER+').','<button class="btn sec sm" id="abNew" type="button">'+svgi('spark')+'Open</button>')
  +row('Replay the tutorial','The guided tour from your first visit.','<button class="btn sec sm" id="abTour" type="button">'+svgi('play')+'Replay</button>')
  +row('Download launcher','The auto-updating loader.','<button class="btn sec sm" id="abDl" type="button">'+svgi('dl')+'Download</button>'))
+ +grp('What changed in 3.6','',
+   '<ul class="chg">'
+   +'<li>Apps open right away: the launch delay is now 0 seconds for everyone.</li>'
+   +'<li>Sakura is rebuilt with an animated background, and it’s the default theme. The old Default is now called Midnight.</li>'
+   +'<li>New Year is rebuilt: a city at midnight, real fireworks, a live countdown and a button to set them off.</li>'
+   +'<li>Background quality in Settings › Themes: 1080p, 720p, 480p or a still picture.</li>'
+   +'</ul>')
  +grp('What changed in 3.5','',
    '<ul class="chg">'
    +'<li>Halcyon, a whole desktop in your browser made by Suki, is built in and featured on Home. It takes the place of Surge.</li>'

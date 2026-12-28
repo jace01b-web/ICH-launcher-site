@@ -12,7 +12,7 @@ function accentPref(){const v=store.get('accent','theme');return ACCENTS.some(a=
    lasts, and the normal theme comes back by itself afterwards. ?theme=key in
    the address bar still forces any theme, for previews. */
 const autoHol=()=>store.get('autoHoliday',true)!==false;
-function baseTheme(){const p=store.get('theme','default');return(p&&p!=='auto'&&TH[p])?p:'default'}
+function baseTheme(){const p=store.get('theme',THEME_DEF);return(p&&p!=='auto'&&TH[p])?p:THEME_DEF}
 function resolveTheme(){
   const base=baseTheme();
   const forced=Q.get('theme');if(forced&&TH[forced])return{k:forced,auto:false,base,forced:true};
@@ -56,12 +56,12 @@ function applyTheme(opts){
 function decoPaint(instant){
   const d=$('#deco');if(!d)return;
   const k=curKey,t=TH[k]||TH.default;
-  const html=!themeFxOn()?'':seasonal(k)?buildDeco(t):(t.special==='aurora'||t.special==='neon')?buildDeco({special:t.special}):'';
+  const html=!themeFxOn()?'':SCENES[k]?sceneHtml(k):seasonal(k)?buildDeco(t):(t.special==='aurora'||t.special==='neon')?buildDeco({special:t.special}):'';
   ROOT.classList.toggle('xm-side',!!html&&t.special==='xmas');
   xmFront(!!html&&t.special==='xmas');           /* the falling snow, in front of the glass */
   d.classList.add('out');clearTimeout(decoTimer);
   decoTimer=setTimeout(()=>{
-    d.innerHTML=html;d.classList.remove('out');
+    sceneStop();d.innerHTML=html;d.classList.remove('out');sceneStart();
     const hw=$('#hwDeco');if(hw){void hw.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>hw.classList.add('in')))}
   },instant?0:260);
 }
@@ -129,8 +129,9 @@ function tile(k,i){
   if(act)badge='<span class="tt-b on">'+svgi('check')+'Your theme</span>';
   else if(live)badge='<span class="tt-b live">Showing</span>';
   else if(nowK)badge='<span class="tt-b now">Today</span>';
+  const th=sceneThumb(k);
   return '<button class="tt'+(act?' act':'')+(live?' live':'')+'" type="button" data-th="'+k+'" style="'+st+'" aria-pressed="'+act+'" aria-label="'+esc(t.n)+' theme">'
-   +'<div class="pv" aria-hidden="true"><i class="pv-o a"></i><i class="pv-o b"></i>'
+   +'<div class="pv'+(th?' sc-pv" style="background-image:url('+th+')':'')+'" aria-hidden="true"><i class="pv-o a"></i><i class="pv-o b"></i>'
      +'<span class="pv-ui"><s></s><s></s><s></s></span><span class="pv-e">'+t.e+'</span>'
      +'<span class="pv-sw"><i></i><i></i><i></i></span></div>'
    +badge

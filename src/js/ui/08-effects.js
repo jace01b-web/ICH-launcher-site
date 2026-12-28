@@ -13,7 +13,8 @@ function effects(){
   return reduce?'off':'full';
 }
 /* Theme decorations and particles (snow, bats, fireworks, lanterns…) belong to
-   the holiday themes. Everyday themes stay still and only tint the light. The
+   the holiday themes. Everyday themes stay still and only
+   tint the light, except Sakura, which has a painted scene (themes/scenes). The
    "Seasonal decorations and particles" switch in Effects turns them off without
    touching anything else. */
 const themeFxOn=()=>store.get('themeFx',true)!==false;

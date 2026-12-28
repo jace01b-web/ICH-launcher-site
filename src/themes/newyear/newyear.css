@@ -1,0 +1,4 @@
+/* New Year: champagne gold on midnight */
+html[data-theme="newyear"]{--lg-caustic:radial-gradient(120% 90% at 0% 0%,rgba(255,209,102,.13),transparent 60%),radial-gradient(90% 70% at 100% 100%,rgba(255,126,182,.12),transparent 62%)}
+html[data-theme="newyear"] #greetHol{font-variant-numeric:tabular-nums}
+.ny-boom{background:linear-gradient(135deg,#ff5d8f,#8b5cf6);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 18px -8px rgba(255,93,143,.9)}

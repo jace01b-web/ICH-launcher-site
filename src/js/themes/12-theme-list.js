@@ -1,15 +1,16 @@
 /* ===================== THEMES =====================
    a/b/c = accent colours, g1/g2 = background, x = extra background overlay, m = greeting,
    dc = corner decorations, hang = hanging decorations [emoji,x%,length,size], lights = string-light colours,
+   sakura and newyear have a full painted scene instead, in src/themes/,
    fx = particles: k fall|rise|float|drift|fire, e emojis (or col for fireworks colours), n count, sp speed, sz size range */
 const TH={
-default:{n:'Default',e:'🚀',a:'#8b7cff',b:'#5cc8ff',c:'#6a5cff',g1:'#08080f',g2:'#11121e',d:'Everyday',fx:{k:'float',e:['✨','⭐','💫'],n:26,sz:[12,22]}},
+default:{n:'Midnight',e:'🌠',a:'#8b7cff',b:'#5cc8ff',c:'#6a5cff',g1:'#08080f',g2:'#11121e',d:'Everyday',fx:{k:'float',e:['✨','⭐','💫'],n:26,sz:[12,22]}},
 ocean:{n:'Ocean',e:'🌊',a:'#00b4d8',b:'#7ae7c7',c:'#0077b6',g1:'#02111f',g2:'#052a44',d:'Everyday',x:'linear-gradient(180deg,transparent 60%,rgba(0,180,216,.14))',dc:[['🐋','right:5%;bottom:8%;font-size:70px']],fx:{k:'rise',e:['🫧','🫧','🫧','🐠','🐚'],n:28,sp:1.1,sz:[14,28]}},
 sunset:{n:'Sunset',e:'🌅',a:'#ff7e5f',b:'#feb47b',c:'#d946ef',g1:'#1a0b14',g2:'#2e1220',d:'Everyday',x:'radial-gradient(700px 300px at 50% 105%,rgba(255,150,80,.3),transparent 70%)',dc:[['☀️','left:6%;bottom:6%;font-size:70px']],fx:{k:'drift',e:['☁️','☁️','🕊️','✨'],n:10,sp:.5,sz:[26,50]}},
-sakura:{n:'Sakura',e:'🌸',a:'#ff8fb8',b:'#ffc2d9',c:'#c77dff',g1:'#170b14',g2:'#2b1424',d:'Everyday',dc:[['🌸','right:3%;top:16%;font-size:80px']],fx:{k:'fall',e:['🌸','🌸','🌺','🌷'],n:30,sp:.9,sz:[14,26]}},
+sakura:{n:'Sakura',e:'🌸',a:'#ff9ec4',b:'#ffd3e2',c:'#b388ff',g1:'#120a1e',g2:'#241232',d:'Everyday'},
 aurora:{n:'Aurora',e:'🌌',a:'#4ade80',b:'#38bdf8',c:'#a78bfa',g1:'#030d12',g2:'#0a1a2e',d:'Everyday',special:'aurora',fx:{k:'float',e:['✨','⭐','💫'],n:30,sz:[10,20]}},
 neon:{n:'Neon City',e:'🌃',a:'#ff2bd6',b:'#00f0ff',c:'#7a00ff',g1:'#0a0014',g2:'#160029',d:'Everyday',special:'neon',fx:{k:'float',e:['⚡','💜','✨'],n:20,sz:[12,22]}},
-newyear:{n:'New Year',e:'🎆',a:'#ffd166',b:'#4cc9f0',c:'#7b2ff7',g1:'#050818',g2:'#101a3a',x:'radial-gradient(700px 420px at 18% 12%,rgba(255,209,102,.2),transparent 68%),radial-gradient(700px 420px at 86% 8%,rgba(123,47,247,.28),transparent 68%),radial-gradient(900px 300px at 50% 112%,rgba(76,201,240,.14),transparent 70%)',m:'Happy New Year! 🥳',dc:[['🥂','left:3%;bottom:6%;font-size:60px']],fx:{k:'fire',col:['#ffd166','#4cc9f0','#ff6cb4','#ffffff','#b388ff'],e:['🎊','✨'],n:14}},
+newyear:{n:'New Year',e:'🎆',a:'#ffd166',b:'#ff9fb2',c:'#8b5cf6',g1:'#060820',g2:'#141342',m:'Happy New Year! 🥳'},
 lunar:{n:'Lunar New Year',e:'🧧',a:'#ff3b30',b:'#ffcc00',c:'#d90429',g1:'#1a0505',g2:'#2d0a0a',x:'radial-gradient(700px 320px at 50% 0,rgba(255,59,48,.22),transparent 70%)',m:'Happy Lunar New Year! 🧧',hang:[['🏮',10,50,40],['🏮',30,90,34],['🏮',70,70,36],['🏮',90,46,42]],dc:[['🐉','right:4%;bottom:7%;font-size:66px']],fx:{k:'fall',e:['🧧','✨','🏮','🪙'],n:22,sp:.8,sz:[16,26]}},
 valentine:{n:"Valentine's",e:'💖',a:'#ff4d8d',b:'#ff9ac1',c:'#c9184a',g1:'#1a0714',g2:'#2e0d27',x:'radial-gradient(600px 400px at 50% 110%,rgba(255,77,141,.28),transparent 70%)',m:"Happy Valentine's Day! 💘",dc:[['💝','right:4%;top:18%;font-size:70px']],fx:{k:'rise',e:['💖','💕','🌹','💘'],n:26,sp:.8,sz:[16,30]}},
 stpat:{n:"St. Patrick's",e:'🍀',a:'#2ecc71',b:'#f1c40f',c:'#16a34a',g1:'#05140a',g2:'#0c2615',x:'radial-gradient(600px 300px at 90% 0,rgba(241,196,15,.18),transparent 70%)',m:"Happy St. Patrick's Day! 🍀",dc:[['🌈','left:2%;top:14%;font-size:80px']],fx:{k:'fall',e:['🍀','☘️','🌈','🪙'],n:26,sz:[16,28]}},
@@ -29,7 +30,8 @@ xmas:{n:'Christmas',e:'🎄',a:'#ff4d5a',b:'#3ddc84',c:'#ffd166',g1:'#05110c',g2
 eid:{n:'Eid',e:'🌙',a:'#f4c542',b:'#34d399',c:'#0f766e',g1:'#04100f',g2:'#082421',x:'radial-gradient(700px 320px at 80% 0,rgba(244,197,66,.2),transparent 70%)',m:'Eid Mubarak! 🌙',hang:[['🏮',14,60,34],['⭐',50,90,26],['🏮',86,50,38]],dc:[['🕌','right:4%;bottom:6%;font-size:70px']],fx:{k:'float',e:['✨','🌙','⭐'],n:24,sz:[12,22]}}
 };
 const HOLIDAYS=Object.keys(HOL);
-const EVERYDAY=['default','ocean','sunset','sakura','aurora','neon'];
+const THEME_DEF='sakura';                       /* what a new visitor gets; the old Default is now called Midnight */
+const EVERYDAY=['sakura','default','ocean','sunset','aurora','neon'];
 /* order holidays by when they next happen, so the picker reads like a calendar */
 function holidayOrder(){return HOLIDAYS.slice().sort((a,b)=>{const x=nearest(a),y=nearest(b);return(x?+x.s:9e15)-(y?+y.s:9e15)})}
 const themeLabel=k=>EVERYDAY.includes(k)?'Everyday':rangeLabel(k);
