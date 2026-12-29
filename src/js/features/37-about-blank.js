@@ -1,14 +1,22 @@
 /* ======== js_abdoc.js ======== */
 const AB_RAW='https://raw.githubusercontent.com/jace01b-web/ICH-launcher-site/main/index.html';
-const AB_NAME='ich-blank';
-/* already running inside the about:blank copy? then never launch again (that was the infinite loop) */
+/* Is this the about:blank copy? Then never launch again (that was the infinite loop).
+   Only things that end with the page count: the mark blankGo leaves on the window, or an address that really is
+   about:blank. The tab's name used to count too, but a name stays with the tab, so opening the site in a tab that had been the
+   about:blank launcher made it think it was still there, and clicking did nothing. */
+const AB_OLDNAME='ich-blank';
+try{if(window.name===AB_OLDNAME)window.name=''}catch(_){}
 function inBlank(){
-  try{if(window.name===AB_NAME)return true}catch(_){}
   try{if(window.__ICH_BLANK)return true}catch(_){}
   try{if(location.href==='about:blank')return true}catch(_){}
-  try{if(window.top!==window&&window.top.location.href==='about:blank')return true}catch(_){}
-  try{if(window.top!==window&&window.top.name===AB_NAME)return true}catch(_){}
+  try{if(window.top!==window&&(window.top.__ICH_BLANK||window.top.location.href==='about:blank'))return true}catch(_){}
   return false;
+}
+/* Writes a page into a tab openBlank() made. The tab does it itself: a page written from out here takes over this page's
+   address, and then it isn't really at about:blank any more */
+function writeInto(w,html){
+  w.__ICH_BLANK=true;w.__ichdoc=html;
+  w.setTimeout('var h=window.__ichdoc;delete window.__ichdoc;document.open();document.write(h);document.close()',0);
 }
 /* base64 so the embedded copy can never confuse the HTML parser of the page it sits in */
 function b64(str){
@@ -24,10 +32,10 @@ function abDoc(){
    +'display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}'
    +'.r{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:#7c6cff;border-right-color:#ff6cb4;animation:s .8s linear infinite}'
    +'@keyframes s{to{transform:rotate(360deg)}}p{font:600 13px Inter,system-ui,sans-serif;color:#9a9dc4}<\/style></head><body>'
-   +'<div class="r"></div><p id="m">Loading the latest version\u2026</p>'
+   +'<div class="r"></div><p id="m">Opening the launcher\u2026</p>'
    +'<script type="text/plain" id="ichfb">'+b64(SRC)+'<\/script>'
-   +'<script>(function(){window.__ICH_BLANK=true;try{window.name='+JSON.stringify(AB_NAME)+'}catch(_){}'
-   +'var U='+JSON.stringify(AB_RAW)+',T=9000,done=false;'
+   +'<script>(function(){window.__ICH_BLANK=true;'
+   +'var U='+JSON.stringify(AB_RAW)+',T=3500,B='+(+BUILD||0)+',done=false;'
    /* The page is replaced only once this document has finished parsing: calling document.open()
       from a script the parser is still running leaves the rest of this page's own markup in the
       stream, which cuts the new page short and can wipe the tab — what happens offline, where the
@@ -41,36 +49,62 @@ function abDoc(){
    +'var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},T);'
    +'try{fetch(U+"?v="+Date.now(),{cache:"no-store",signal:c?c.signal:undefined})'
    +'.then(function(r){if(!r.ok)throw 0;return r.text()})'
-   +'.then(function(h){clearTimeout(t);if(h.indexOf("<html")===-1)throw 0;run(h)})'
+   +'.then(function(h){clearTimeout(t);if(h.indexOf("<html")===-1)throw 0;'
+   /* only when it really is newer than the copy that came along */
+   +'var m=/name="launcher-build" content="(\\d+)"/.exec(h);if(!m||+m[1]<=B){local();return}run(h)})'
    +'.catch(function(){clearTimeout(t);local()})}catch(_){local()}'
    +'setTimeout(function(){if(!done)local()},T+600);})()<\/script></body></html>';
 }
 
 /* ======== js_blankgo.js ======== */
+/* close this tab */
 function killTab(){
   const W=(()=>{try{return window.top}catch(_){return window}})();
-  try{W.close()}catch(_){}
-  try{window.close()}catch(_){}
-  setTimeout(()=>{
-    try{const s=W.open('','_self');if(s){s.close()}}catch(_){}
-    try{window.open('','_self').close()}catch(_){}
-    setTimeout(()=>{                                     // a tab the script didn't open can't be closed: say so, don't navigate anywhere
-      try{toast('This tab can only be closed by you \u2014 use the tab\u2019s X.','err')}catch(_){}
-    },350);
-  },220);
+  const shut=()=>{try{W.close()}catch(_){}try{window.close()}catch(_){}};
+  shut();setTimeout(()=>{shut();try{const s=W.open('','_self');if(s)s.close()}catch(_){}},250);
+}
+/* The launcher is running in another tab now: close this one. Browsers don't let a page close a tab that has been on
+   other pages. Then the tab says to close it, in the page and in its own name up top, and once it has been
+   looked at for a few seconds it goes to Google, so an old launcher is never left lying around. */
+function leaveTab(title){
+  try{hmPauseAll()}catch(_){}
+  $$('audio,video').forEach(e=>{try{e.pause()}catch(_){}});
+  killTab();
+  if($('#updgone'))return;
+  const g=document.createElement('div');g.id='updgone';g.setAttribute('role','alert');
+  g.innerHTML='<div>'+ichMark({label:''})+'<h2>Close this tab</h2><p>'+esc(title)+'</p>'
+   +'<p class="ug-n">This tab goes to Google in <b>8</b></p><button type="button" class="btn sec">Go to Google now</button></div>';
+  document.body.appendChild(g);ROOT.classList.add('covered');
+  const go=()=>{clearInterval(iv);location.replace('https://www.google.com/')};
+  let n=8;
+  const iv=setInterval(()=>{
+    try{if(document.title!=='Close this tab')document.title='Close this tab'}catch(_){}
+    if(document.hidden)return;                 /* the count waits until somebody is looking */
+    if(--n<=0){go();return}
+    $('.ug-n b',g).textContent=n;
+  },1000);
+  $('button',g).onclick=go;
 }
 let abBusy=false;
-/* opens the about:blank copy. close=true also kills this tab. returns false when the popup was blocked. */
+/* opens the about:blank copy. close=true also closes this tab, once the new one has its page. returns false when the
+   popup was blocked. */
 function blankGo(close){
   if(abBusy)return true;
   const w=openBlank();
   if(!w)return false;
   abBusy=true;
-  try{w.name=AB_NAME}catch(_){}
-  try{w.document.open();w.document.write(abDoc());w.document.close()}
+  try{writeInto(w,abDoc())}
   catch(_){try{w.close()}catch(e){}abBusy=false;toast('Could not write to about:blank','err');return false}
   try{w.focus()}catch(_){}
-  if(close!==false)setTimeout(killTab,260);else abBusy=false;
+  const t0=Date.now(),iv=setInterval(()=>{
+    let up=false,gone=false;
+    try{gone=w.closed;up=!!(w.document.getElementById('ichfb')||w.document.querySelector('#mtabs,#boot'))}catch(_){}
+    if(!up&&!gone&&Date.now()-t0<6000)return;
+    clearInterval(iv);
+    if(!up){abBusy=false;if(!gone)try{w.close()}catch(_){}return}       /* it never started, so this one stays */
+    if(close===false){abBusy=false;return}
+    leaveTab('The launcher is open in your other tab.');
+  },60);
   return true;
 }
 
@@ -81,20 +115,20 @@ function blankGo(close){
    It has to wait for a click because browsers only allow a new tab from one.
    That click is used up by the move; in the new tab everything works as
    normal, and nothing happens at all when already running in about:blank.
-   If the browser blocks the new tab, the click goes through as usual and a
-   note says how to allow it, once, rather than on every click after. */
+   If the browser blocks the new tab, the click goes through as usual, a note
+   says how to allow it (once), and the next click tries again. */
 const blankClickOn=()=>store.get('blankOnClick',true)!==false;
 (function(){
   if(inBlank())return;
-  let done=false;
+  let done=false,told=false;
   const h=e=>{
     if(done||!blankClickOn()||inBlank())return;
     if(e.button!==0||!e.isTrusted)return;
     /* the switch for this very setting, so it can always be turned off */
-    if(e.target&&e.target.closest&&e.target.closest('#tbc'))return;
+    if(e.target&&e.target.closest&&e.target.closest('#tbc,#updbar,#updgone'))return;
     done=true;
     if(blankGo(true)){e.preventDefault();e.stopImmediatePropagation();removeEventListener('click',h,true)}
-    else{try{toast('Your browser blocked the about:blank tab. Allow popups for this page to use it.','err')}catch(_){}}
+    else{done=false;if(told)return;told=true;try{toast('Your browser blocked the about:blank tab. Allow popups for this page to use it.','err')}catch(_){}}
   };
   addEventListener('click',h,true);
 })();

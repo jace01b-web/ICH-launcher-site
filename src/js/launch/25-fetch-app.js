@@ -1,5 +1,5 @@
 /* ======== js_fetchapp.js ======== */
-/* Itsuki's Chat Hub is a multi-file site. Its index.html (v1.24.0+, launch.html is gone) is a small page that works in a frame
+/* Sukis Chat Hub is a multi-file site. Its index.html (v1.24.0+, launch.html is gone) is a small page that works in a frame
    too: it downloads the site's files itself, checks every one, and keeps them on this device. The newest index.html is
    used every launch:
      1. raw.githubusercontent.com by branch (fresh within ~5 minutes; not counted against the GitHub API)

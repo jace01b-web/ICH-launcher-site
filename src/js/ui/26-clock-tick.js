@@ -10,7 +10,7 @@ function styleIf(id,prop,v){const e=$('#'+id);if(!e)return;const k='_'+prop;if(e
 function tick(){
   if(document.hidden)return;
   const n=now(),h24=store.get('h24',true),sec=store.get('secs',true),y=n.getFullYear(),hr=n.getHours();
-  const hc=$('#hc');if(hc){
+  if($('#dp')){
     setT('hc',n.toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:sec?'2-digit':undefined,hour12:!h24}));
     const g=GREET(hr),nick=store.get('nick','Guest');
     setT('hd',g[0]+(nick?', '+nick:'')+' '+g[1]+' · '+n.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'}));
@@ -29,7 +29,7 @@ function tick(){
     const nd=Math.round(((1-ph)%1)*29.53);setT('mnn',nd<1?'Today':nd===1?'Tomorrow':nd+' days');
     setT('pd',hr<5?'Late night 🌌':hr<12?'Morning 🌅':hr<17?'Afternoon ☀️':hr<21?'Evening 🌇':'Night 🌙');setT('tz',Intl.DateTimeFormat().resolvedOptions().timeZone);
     const o=-n.getTimezoneOffset();setT('off','UTC'+(o<0?'−':'+')+pad(Math.abs(o)/60|0)+':'+pad(Math.abs(o)%60));setT('iso',y+'-'+pad(m+1)+'-'+pad(dd));setT('ux',Math.floor(n/1e3));
-    setT('st1',store.get('opens',0));setT('st2',fav().length);setT('st3',ALL.length+' hubs & games · '+(TH[curKey]||TH.default).e+' '+(TH[curKey]||TH.default).n+' theme');
+    setT('st1',store.get('opens',0));setT('st2',fav().length);setT('st3',ALL.length+' hubs & games · '+(TH[curKey]||TH[THEME_DEF]).e+' '+(TH[curKey]||TH[THEME_DEF]).n+' theme');
   }
   /* the corner clock is on every section, not just the dashboard */
   if(typeof tcPaint==='function')tcPaint();

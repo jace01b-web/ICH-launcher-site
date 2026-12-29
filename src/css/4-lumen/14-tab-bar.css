@@ -2,7 +2,7 @@
    14 · TAB BAR (phones and tablets)
    ====================================================================== */
 .mtabs{display:none}
-@media(max-width:1000px){
+@media all{
   :root{--mbar:calc(70px + var(--safeB))}
   .mtabs{
     position:fixed;z-index:100;left:calc(10px + var(--safeL));right:calc(10px + var(--safeR));bottom:calc(10px + var(--safeB));
@@ -27,8 +27,8 @@
     transition:transform .38s var(--spring),width .38s var(--spring),opacity .2s}
   .mtabs.ready .mind{opacity:1}
   html[data-fxlevel="off"] .mtabs .mind{transition:none}
-  html.os-mode .mtabs,html.app-open .mtabs{display:none}
-  html.os-mode,html.app-open{--mbar:0px}
+  html.app-open .mtabs{display:none}
+  html.app-open{--mbar:0px}
   /* everything that floats at the bottom moves up above the bar */
   .stage{padding-bottom:calc(90px + var(--mbar))}
   #timeWrap{bottom:calc(12px + var(--mbar))}

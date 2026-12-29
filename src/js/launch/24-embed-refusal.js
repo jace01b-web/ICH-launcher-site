@@ -280,10 +280,7 @@ function vMoreSync(){
      rather than the label of whichever row was last used */
   const t=$('.dd-t',host);
   if(t){
-    t.innerHTML='<svg class="dd-cv" viewBox="0 0 24 24" aria-hidden="true" style="transform:none">'
-      +'<circle cx="12" cy="5.5" r="1.65" fill="currentColor" stroke="none"/>'
-      +'<circle cx="12" cy="12" r="1.65" fill="currentColor" stroke="none"/>'
-      +'<circle cx="12" cy="18.5" r="1.65" fill="currentColor" stroke="none"/></svg>';
+    t.innerHTML=svgi('menu');
     t.title='More actions';
   }
 }

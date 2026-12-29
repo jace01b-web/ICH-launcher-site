@@ -1,0 +1,80 @@
+/* ---------- icons ----------
+   Phosphor shapes are filled outlines, so none of the older "draw a line around it" rules may touch them. */
+svg.gi,svg.gi *{stroke:none!important;stroke-width:0!important}
+svg.gi{fill:currentColor!important;width:1em;height:1em;flex:none;overflow:visible}
+button svg.gi,a svg.gi{width:18px;height:18px}
+.abtn svg.gi{width:20px;height:20px}
+.sbar svg.si{width:17px;height:17px}.sclear svg.gi,.dd-ck.gi,.dd-cv.gi{width:13px;height:13px}
+.btn svg.gi{width:17px;height:17px}
+.mtabs .mi2{position:relative;display:grid;place-items:center;width:26px;height:26px}
+.mtabs .mi2 svg.gi{grid-area:1/1;width:25px;height:25px}
+.mtabs .mi2 .on{opacity:0}.mtabs button.on .mi2 .on{opacity:1}.mtabs button.on .mi2 svg:not(.on){opacity:0}
+.setnav button svg.gi{width:20px;height:20px}
+.heart svg.gi{width:18px;height:18px}.heart.on{color:#ff5470!important}.heart svg{grid-area:1/1}.heart{display:grid;place-items:center}.heart svg.on,.heart.on svg:not(.on){opacity:0}.heart.on svg.on{opacity:1}
+.ext svg.gi{width:14px;height:14px}
+.favr>svg.gi,.sec-h a svg.gi,.qh a svg.gi{width:13px;height:13px}
+.modal .m-x svg.gi{width:15px;height:15px}
+.totop svg.gi{width:18px;height:18px}
+
+/* ---------- search results ---------- */
+.sres{padding:8px;border-radius:24px;border:1px solid var(--rim);max-height:min(68vh,560px);overscroll-behavior:contain}
+.sres-h{padding:10px 12px 6px;font-size:13px;font-weight:600;color:var(--tx3)}
+.sres .row,html[data-fxlevel] .sres .row{gap:13px;padding:8px 12px 8px 8px;border-radius:16px;border:0}
+.sres .row:hover{background:none}.sres .row.sel{background:rgba(255,255,255,.1)}
+.sres .row .po{width:56px;height:38px;border-radius:9px}
+.sr-i{display:grid;place-items:center;flex:none;width:56px;height:38px;border-radius:9px;background:rgba(255,255,255,.07);font-size:20px}
+.sres .row b{font-size:14.6px;font-weight:610}.sres .row small{font-size:12.8px}
+.sres .row b mark{color:#fff;background:rgba(255,255,255,.2);border-radius:4px;text-decoration:none;padding:0}
+.sr-go{display:none;color:var(--tx2)}.sres .row.sel .sr-go{display:block}.sres .row.sel .ty{display:none}
+.sr-all{display:block;width:100%;padding:11px;border-radius:14px;font-size:13.5px;font-weight:600;color:var(--tx2);text-align:center}.sr-all:hover{background:rgba(255,255,255,.07);color:#fff}
+.sres .none{padding:30px 16px}.sres .none b{font-size:15px}
+
+/* ---------- the "new tab" dialog and its family ---------- */
+.modal{padding:30px}
+.modal .mi{display:grid;place-items:center;width:auto;height:auto;margin:0 0 16px;justify-content:start;background:none;border:0;box-shadow:none;color:#fff}
+.modal .mi svg.gi{width:40px;height:40px}
+.modal h2{font-size:25px;font-weight:690;letter-spacing:-.035em;text-align:left}
+.modal>p{font-size:15px;line-height:1.5;color:var(--tx2);text-align:left}
+.modal .mact{display:flex;gap:10px;margin-top:24px}.modal .mact .btn{height:48px;flex:1;border-radius:24px;font-size:15px;font-weight:620}
+
+/* ---------- a setting that search has just taken you to ---------- */
+.setrow.flash{animation:setFlash 1.5s ease}
+@keyframes setFlash{0%,60%{background:rgba(255,255,255,.12);box-shadow:0 0 0 10px rgba(255,255,255,.12);border-radius:8px}}
+
+/* ======================================================================
+   MOTION
+   Only position and opacity ever move, because the graphics chip can do those by itself. One curve everywhere:
+   quick to start, long soft landing. Off turns all of it off.
+   ====================================================================== */
+:root{--soft:var(--glide);--spring:var(--glide)}
+.stage{overflow-x:clip}
+/* markers slide with a little give */
+html:not([data-fxlevel="off"]) :is(.mtabs .mind,.setnav .sni,.segc .segi){transition:transform .62s var(--glide),width .62s var(--glide),height .5s var(--glide)}
+html:not([data-fxlevel="off"]) .mtabs .mi2 svg.gi{transition:opacity .22s,transform .6s var(--glide)}
+html:not([data-fxlevel="off"]) .mtabs button.on .mi2 svg.gi{transform:translateY(-1px) scale(1.08)}
+html:not([data-fxlevel="off"]) .mtabs button:active .mi2 svg.gi{transform:scale(.88)}
+.mtabs button,.setnav button{transition:color .18s}
+/* things you press give way */
+html:not([data-fxlevel="off"]) :is(.btn,.abtn,.jump,.favr,.heart,.card.cover){transition:transform .4s var(--glide),background-color .16s,border-color .16s,opacity .16s}
+html:not([data-fxlevel="off"]) :is(.btn,.abtn,.favr,.heart):active{transform:scale(.95)}
+html:not([data-fxlevel="off"]) :is(.jump,.card.cover):active{transform:scale(.975)}
+html:not([data-fxlevel="off"]) .heart.on svg{animation:hbeat .36s var(--spring)}
+@keyframes hbeat{from{transform:scale(.6)}}
+/* dialogs, menus, search */
+html:not([data-fxlevel="off"]) .modal-bg.show .modal{animation:dlgIn .52s var(--soft) both}
+@keyframes dlgIn{from{opacity:0;transform:translate3d(0,22px,0) scale(.965)}50%{opacity:1}}
+html:not([data-fxlevel="off"]) .sres.in{animation:sresIn2 .4s var(--soft) both!important}
+@keyframes sresIn2{from{opacity:0;transform:translate3d(0,-8px,0)}}
+
+/* ---------- one view taking the place of another: slide() in ui/17-motion.js ---------- */
+.sv.on,.setpane.on{animation:none!important}
+html .sv.leaving{display:block!important;position:absolute;animation:none!important;pointer-events:none}
+.stage.sliding{overflow:clip}
+#setPanes{position:relative}#setPanes.sliding{clip-path:inset(0 -24px -200vh -24px)}
+.setpane.out{display:block!important;position:absolute;top:0;left:0;right:0;pointer-events:none;animation:none!important}
+.lib-view{position:relative}.lgrid.off{display:none}.lgrid.out{display:grid;position:absolute;top:0;left:0;right:0;pointer-events:none}
+/* no card or panel animates by itself when it is shown: older styles did, on every card at once, which is what made
+   changing tab in Games stutter. slide(), libRedo() and riseWatch() do it instead, only for what is on screen */
+.card,.sv.on .card,.setpane.on .grpset,.sv.on>.wrap>*{animation:none!important}
+.sv.on .card.going{animation:cardGo .2s ease forwards!important}
+.segi,.mind,.sni{contain:layout style}

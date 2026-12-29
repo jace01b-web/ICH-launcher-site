@@ -1,6 +1,6 @@
 /* ======== js_timechip.js ======== */
-/* ===================== THE CLOCK IN THE CORNER =====================
-   A small readout at the bottom-left, and behind it the date changer the
+/* ===================== THE CLOCK =====================
+   The big clock on Home, and behind it the date changer the
    launcher has always had as ?date=YYYY-MM-DD. Setting a date here writes
    the same `dateOv` that now() reads, so the seasonal themes, the dashboard
    tiles, Quick Pause and the desktop taskbar all move together — there is no
@@ -16,6 +16,7 @@ function tcFmt(n,withSec){
     second:withSec?'2-digit':undefined,hour12:!store.get('h24',true)});
 }
 function tcPaint(){
+  heroPaint();
   if(!TCW||TCW.hidden)return;
   const n=now(),sec=store.get('secs',true);
   setT('timeNow',tcFmt(n,sec));
@@ -25,11 +26,6 @@ function tcPaint(){
   if(TCB)TCB.title=dateOvOn()
     ?'Showing '+n.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'})+' — click to change'
     :'Clock and date';
-  if(!TCP.hidden){
-    setT('tpTime',tcFmt(n,sec));
-    setT('tpDate',n.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric',year:'numeric'})
-      +(dateOvOn()?' · showing another day':''));
-  }
 }
 /* Modern only: Classic has its own header and its own clock tile. */
 function tcSync(){
@@ -48,67 +44,86 @@ function tcApply(v){
   {const sg=$('#sg');if(sg)sg.innerHTML=''}   /* another date reorders the calendar: rebuild it */
   refreshThemeUI&&refreshThemeUI();
   tick();qpClock();
-  if(typeof osClock==='function')osClock();
   if(at==='home')fillHomeDynamic();
-  tcPaint();tcChips();
-  const inp=$('#tpDay');if(inp)inp.value=dateOvOn()?dateOv:iso(new Date());
+  tcPaint();if(!TCP.hidden){tcMonth(0);tcChips()}
 }
-/* The next few holidays, so the themes can be looked at without waiting for
-   the calendar to come round to them. */
+/* ---- the menu: a month, the next holidays, two switches ---- */
+const TCM={y:0,m:0,el:null};
+const tcDay=()=>dateOvOn()?dateOv:iso(new Date());
+/* dir: 1 or -1 slides to another month, 0 stays */
+function tcMonth(dir){
+  const box=$('#tpCal'),y=TCM.y,m=TCM.m;if(!box)return;
+  const hol={};[y-1,y,y+1].forEach(q=>instances(q).forEach(h=>{hol[iso(new Date(+h.p))]=TH[h.k].n}));
+  const first=D(y,m,1).getDay(),today=iso(new Date()),sel=tcDay();let h='',at0=-1;
+  for(let i=0;i<42;i++){const d=D(y,m,i-first+1),k=iso(d);if(k===sel)at0=i;
+    h+='<button type="button" data-d="'+k+'" class="'+(d.getMonth()===m?'':'o')+(k===today?' t':'')+(hol[k]?' h':'')+(k===sel?' s':'')+'"'+(hol[k]?' title="'+esc(hol[k])+'"':'')+'>'+d.getDate()+'</button>'}
+  const lab=D(y,m,1).toLocaleDateString([],{month:'long',year:'numeric'}),old=TCM.el;
+  setT('tpMonth',lab);
+  const place=e=>{const i=$('.tp-sel',e);if(!i)return;const w=(box.clientWidth-32)/7;i.style.width=w-6+'px';i.style.height='38px';i.style.display=at0<0?'none':'';i.style.transform='translate3d('+(at0%7*w+3)+'px,'+((at0/7|0)*42+2)+'px,0)'};
+  if(!dir&&old&&old.dataset.k===y+'-'+m){          /* same month: only the marker moves */
+    old.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('s',i===at0));place(old);return;
+  }
+  slideEnd('month');
+  const e=document.createElement('div');e.className='tp-m';e.dataset.k=y+'-'+m;e.innerHTML='<i class="tp-sel" style="transition:none"></i>'+h;
+  box.appendChild(e);place(e);TCM.el=e;requestAnimationFrame(()=>{const i=$('.tp-sel',e);if(i)i.style.transition=''});
+  if(old&&dir&&effects()!=='off')slide('month',old,e,'x',dir,box.clientWidth,()=>old.remove());else if(old)old.remove();
+}
+function tcTurn(d){const x=D(TCM.y,TCM.m+d,1);TCM.y=x.getFullYear();TCM.m=x.getMonth();tcMonth(d)}
+/* pick a day; the month turns to it if it is in another one */
+function tcPick(k){
+  const today=iso(new Date()),d=new Date((k||today)+'T12:00:00'),y=d.getFullYear(),m=d.getMonth(),dir=Math.sign((y-TCM.y)*12+m-TCM.m);
+  TCM.y=y;TCM.m=m;dateOv=k&&k!==today?k:'';if(dir)tcMonth(dir);
+  tcApply(k&&k!==today?k:'');
+}
 function tcChips(){
   const box=$('#tpChips');if(!box)return;
-  const today=iso(new Date());
-  const items=holidayOrder().slice(0,5).map(k=>{
-    const nx=nearest(k,new Date());if(!nx)return null;
-    const d=iso(new Date(+nx.p)),t=TH[k];
-    return '<button type="button" data-d="'+d+'" class="'+(dateOv===d?'on':'')+'">'
-      +(t&&t.e?'<span aria-hidden="true">'+t.e+'</span>':'')+esc((t&&t.n)||k)+'</button>';
-  }).filter(Boolean);
-  box.innerHTML='<button type="button" data-d="" class="'+(dateOvOn()?'':'on')
-    +'"><span aria-hidden="true">📅</span>Today</button>'+items.join('');
-  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    const d=b.dataset.d;
-    tcApply(d&&d!==today?d:'');
-    toast(d&&d!==today?'Showing '+new Date(d+'T12:00:00').toLocaleDateString([],{month:'long',day:'numeric'}):'Back to today');
-  });
+  const n=new Date(),d0=D(n.getFullYear(),n.getMonth(),n.getDate());
+  box.innerHTML=(dateOvOn()?'<button type="button" class="back" data-d="">Back to today</button>':'')+holidayOrder().map(k=>{const x=nearest(k,n);return x&&+x.p>=+d0?[k,x]:null}).filter(Boolean).slice(0,dateOvOn()?2:3).map(([k,x])=>{
+    const days=Math.round((D(x.p.getFullYear(),x.p.getMonth(),x.p.getDate())-d0)/864e5);
+    return '<button type="button" data-d="'+iso(new Date(+x.p))+'"><span aria-hidden="true">'+TH[k].e+'</span>'+esc(TH[k].n)+'<small>'+(days===0?'Today':days===1?'Tomorrow':days<60?'in '+days+' days':x.p.toLocaleDateString([],{month:'short',day:'numeric'}))+'</small></button>';
+  }).join('');
 }
 function tcOpts(){
-  const a=$('#tp24'),b=$('#tpSec');
-  if(a)a.setAttribute('aria-checked',store.get('h24',true)?'true':'false');
-  if(b)b.setAttribute('aria-checked',store.get('secs',true)?'true':'false');
+  [['#tp24',store.get('h24',true)],['#tpHol',autoHol()]].forEach(([q,on])=>{const b=$(q);if(b)b.setAttribute('aria-checked',on?'true':'false')});
 }
+/* beside the clock, or under it when there is no room */
+function tcPlace(){
+  const c=$('#heroClock');if(!c)return;const r=c.getBoundingClientRect(),z=uiScale(),side=r.right+24+340*z<innerWidth;
+  TCP.style.left=(side?r.right/z+26:14)+'px';TCP.style.top=Math.max(84,side?r.top/z-34:r.bottom/z+12)+'px';
+}
+let tcAn=null;
 function tcOpen(){
   if(!TCP||!TCW||TCW.hidden)return;
-  TCP.hidden=false;TCW.classList.add('open');
-  if(TCB)TCB.setAttribute('aria-expanded','true');
-  const inp=$('#tpDay');if(inp)inp.value=dateOvOn()?dateOv:iso(new Date());
-  tcOpts();tcChips();tcPaint();
+  if(tcAn){tcAn.onfinish=null;tcAn.cancel();tcAn=null}
+  TCP.hidden=false;TCW.classList.add('open');tcPlace();
+  const d=new Date(tcDay()+'T12:00:00');TCM.y=d.getFullYear();TCM.m=d.getMonth();
+  if(TCM.el){TCM.el.remove();TCM.el=null}
+  tcOpts();tcChips();tcMonth(0);tcPaint();
+  if(effects()==='off')return;
+  TCP.animate([{opacity:0,transform:'translate3d(-18px,0,0) scale(.86)'},{opacity:1,offset:.35},{opacity:1,transform:'none'}],{duration:560,easing:GLIDE});
+  [...TCP.children].forEach((e,i)=>e.animate([{opacity:0,transform:'translate3d(0,22px,0)'},{opacity:1,transform:'none'}],{duration:560,delay:50+i*38,easing:GLIDE,fill:'backwards'}));
 }
 function tcClose(){
-  if(!TCP)return;
-  TCP.hidden=true;
+  if(!TCP||TCP.hidden||tcAn)return;
   if(TCW)TCW.classList.remove('open');
-  if(TCB)TCB.setAttribute('aria-expanded','false');
+  if(effects()==='off'){TCP.hidden=true;return}
+  tcAn=TCP.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translate3d(-10px,0,0) scale(.93)'}],{duration:170,easing:'ease-in',fill:'forwards'});
+  tcAn.onfinish=()=>{TCP.hidden=true;tcAn.cancel();tcAn=null};
 }
-function tcToggle(){TCP&&TCP.hidden?tcOpen():tcClose()}
+function tcToggle(){TCP&&(TCP.hidden||tcAn)?tcOpen():tcClose()}
 
-if(TCB)TCB.onclick=e=>{e.stopPropagation();tcToggle()};
+/* the big clock on Home opens it */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#heroClock')){e.stopPropagation();tcToggle()}},true);
 if(TCP){
-  TCP.addEventListener('click',e=>e.stopPropagation());
-  const day=$('#tpDay');
-  if(day)day.onchange=()=>{
-    const v=day.value;
-    tcApply(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v!==iso(new Date())?v:'');
-  };
-  const td=$('#tpToday');if(td)td.onclick=()=>tcApply('');
-  const a=$('#tp24');if(a)a.onclick=()=>{
-    store.set('h24',!store.get('h24',true));tcOpts();tick();qpClock();
-    if(typeof osClock==='function')osClock();
-    tcPaint();syncClockPane();
-  };
-  const b=$('#tpSec');if(b)b.onclick=()=>{
-    store.set('secs',!store.get('secs',true));tcOpts();tick();tcPaint();syncClockPane();
-  };
+  TCP.addEventListener('click',e=>{
+    e.stopPropagation();
+    const d=e.target.closest('[data-d]');if(d){tcPick(d.dataset.d);return}
+    const b=e.target.closest('button');if(!b)return;
+    if(b.id==='tpPrev')tcTurn(-1);else if(b.id==='tpNext')tcTurn(1);
+    else if(b.id==='tp24'){store.set('h24',!store.get('h24',true));tcOpts();tick();qpClock();tcPaint();syncClockPane()}
+    else if(b.id==='tpHol'){store.set('autoHoliday',!autoHol());tcOpts();applyTheme({burst:true});if(at==='home')fillHomeDynamic()}
+  });
+  addEventListener('scroll',()=>{if(!TCP.hidden)tcClose()},{passive:true});
 }
 /* If the Clock settings page happens to be open, move its switches too. */
 function syncClockPane(){
@@ -120,7 +135,7 @@ function syncClockPane(){
 }
 document.addEventListener('click',()=>{if(TCP&&!TCP.hidden)tcClose()});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&TCP&&!TCP.hidden){tcClose();if(TCB)TCB.focus()}
+  if(e.key==='Escape'&&TCP&&!TCP.hidden)tcClose()
 },true);
 
 

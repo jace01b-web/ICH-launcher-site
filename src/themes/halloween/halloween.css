@@ -46,9 +46,6 @@
 #deco .rbar{left:var(--sb);height:3px;opacity:.85}
 #deco .hw-web.l{left:var(--sb)}
 #deco .hw-pk.l{left:calc(var(--sb) + 10px)}
-#deco .aur{opacity:.32}
-#deco .aur.b{opacity:.2}
-#deco .grid3d{opacity:.28}
 @media(max-width:1000px){#deco .lights,#deco .rbar,#deco .hw-web.l{left:0}#deco .hw-pk.l{left:8px}#deco .dc{display:none}}
 html[data-fxlevel="off"] #deco .hw-bat,html[data-fxlevel="off"] #deco .hw-gh,html[data-fxlevel="off"] #deco .hw-em{display:none}
 

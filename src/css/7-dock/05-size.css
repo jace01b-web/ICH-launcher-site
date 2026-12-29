@@ -1,0 +1,6 @@
+/* ---------- interface size (see uiFit in 35-settings.js) ---------- */
+:root{--ui:1;--side:max(clamp(16px,2.4vw,30px),calc((100vw/var(--ui) - 1200px)/2))}
+.shell,.modal,.dd-pop,.toasts,.trouble,#timeWrap{zoom:var(--ui)}
+.shell,.main{min-height:calc(100vh/var(--ui));min-height:calc(100dvh/var(--ui))}
+#setPanes{min-height:calc(100vh/var(--ui) - var(--barh) - 44px)}
+@media(min-width:901px){.topbar,html[data-blur] .topbar{padding-left:var(--side);padding-right:var(--side)}#timeWrap{left:var(--side)}}

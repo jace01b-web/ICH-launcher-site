@@ -5,7 +5,7 @@
 /* the dot field: a page-tall clip around a canvas that only ever grows */
 #dotclip{position:absolute;top:0;left:0;z-index:0;width:100%;height:var(--docH,100%);overflow:hidden;pointer-events:none;contain:strict}
 #dots{height:var(--docH,100%)}
-html.nodots #dotclip,html.app-open #dotclip,html.os-mode #dotclip{display:none}
+html.nodots #dotclip,html.app-open #dotclip{display:none}
 /* quieter scenery: decoration, not competition */
 #dots{opacity:.5}
 .bgx{opacity:.5}

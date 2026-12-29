@@ -1,7 +1,26 @@
 /* ===================== LOOK SETTINGS ===================== */
 const LOOKS={ui:'glass',rad:'normal',blur:'high',den:'comfy',font:'default',bg:'normal',layout:'cards'};
+/* ===================== INTERFACE SIZE =====================
+   A Chromebook has far fewer pixels than a monitor, so the same page looks zoomed in on it. Auto shrinks
+   everything to the proportions it has on a big screen, by the size of the window. Phones stay as they are. */
+const UISIZES=[['auto','Auto'],['small','Small'],['normal','Normal'],['large','Large']];
+let UIZ=1;
+const uiScale=()=>UIZ;
+function uiFit(){
+  const p=store.get('uiSize','auto'),w=innerWidth,h=innerHeight;
+  let z=1;
+  if(p==='small')z=.8;else if(p==='large')z=1.12;
+  else if(p==='auto'&&w>=1000)z=Math.min(1,Math.max(.78,Math.min(w/1600,h/830)));
+  z=Math.round(z*100)/100;
+  if(z===UIZ&&ROOT.style.getPropertyValue('--ui'))return;
+  UIZ=z;ROOT.style.setProperty('--ui',z);
+  try{segs.forEach(s=>s.place());ind.done=ind.mdone=false;ind();setInd.done=false;setInd();ddPlace()}catch(_){}
+}
+addEventListener('resize',uiFit,{passive:true});
 function applyLook(){
+  uiFit();
   Object.keys(LOOKS).forEach(k=>{ROOT.dataset[k]=store.get('look.'+k,LOOKS[k])});
+  ROOT.dataset.blur='off';            /* nothing in the launcher is blurred: it is the slowest thing a browser can draw */
   ROOT.classList.toggle('no-signs',store.get('signs',true)===false);
 }
 const lookGet=k=>store.get('look.'+k,LOOKS[k]);
@@ -15,7 +34,6 @@ const SETCATS=[
   ['behavior','rocket','Launcher Behavior'],
   ['privacy','shield','Privacy & Quick Pause'],
   ['clock','clock','Clock & Time'],
-  ['desktop','monitor','Desktop Mode'],
   ['personal','user','Personalization'],
   ['advanced','wrench','Advanced'],
   ['about','info','About']
@@ -38,35 +56,8 @@ function renderSet(){
   setInd.done=false;setCatShown='';
   showCat(SETCATS.some(c=>c[0]===setCat)?setCat:'appearance',{keep:true});
 }
-/* ---------- switching settings categories ----------
-   THE 3.0 BUG. Scrolled down in a long category (Themes), picking a short one
-   (Effects) threw you back to the top. Nothing called scrollTo: the page
-   simply got shorter than the place you were scrolled to, and the browser
-   clamped the scroll position to the new, smaller maximum. Going back to the
-   long category then left you near the top of it.
-
-   3.1 fixes the cause rather than the symptom:
-   · #setPanes has a minimum height of one screen under the bar, so the
-     settings column can always be scrolled to the point where it starts —
-     the document can no longer collapse out from under you mid-switch;
-   · the switch is anchored: if you were scrolled past the top of the
-     settings column, the new category opens at its own top, lined up under
-     the bar exactly where the sticky category list already sits. The list
-     does not move, only the content beside it changes. If you were above
-     that point, the scroll position is left exactly where it was;
-   · the pane that is going away is emptied, so no stale controls (and no
-     stale ids) are left behind in hidden panes.                            */
+/* ---------- switching settings categories: see tabSwap() in ui/17-motion.js ---------- */
 let setCatShown='';
-function setAnchorOff(){
-  const o=osScroller();
-  if(o)return o.getBoundingClientRect().top+(matchMedia('(max-width:900px)').matches?(($('#setNav')||{}).offsetHeight||52)+20:8);
-  const tb=$('#topbar'),bar=tb?tb.getBoundingClientRect().height:64;
-  if(matchMedia('(max-width:900px)').matches){
-    const nav=$('#setNav');
-    return bar+8+(nav?nav.offsetHeight:52)+12;
-  }
-  return bar+14;
-}
 function showCat(c,opts){
   opts=opts||{};
   if(!PANES[c])c='appearance';
@@ -75,25 +66,27 @@ function showCat(c,opts){
   $$('#setNav button').forEach(b=>{const on=b.dataset.c===c;b.classList.toggle('on',on);b.setAttribute('aria-current',on?'true':'false')});
   const pane=$('#sp-'+c);if(!pane)return;
   const panes=$('#setPanes');
-  const y0=scY();
+  setInd();
+  slideEnd('set');
+  const old=$$('.setpane.on').find(p=>p!==pane);
+  /* the page you were on moves up or down out of the way, the way the list goes, and is only emptied once it is gone */
+  if(old&&at==='set'&&!opts.keep){
+    ddClose(true);
+    const nav=$('#setNav'),z=uiScale(),t=parseFloat(getComputedStyle(nav).top)||0,phone=innerWidth<=900,oldH=old.offsetHeight;
+    tabSwap({box:panes,group:'set',old,neu:pane,from:SETCATS[i0]&&SETCATS[i0][0],to:c,line:(t+(phone?nav.offsetHeight+12:0))*z,axis:'y',dir:i1<i0?-1:1,oldH,
+      swap:()=>{old.classList.remove('on');old.classList.add('out');paneFill(c,pane)},
+      done:()=>{old.classList.remove('out');old.innerHTML='';segs.forEach(s=>s.place())}});
+    return;
+  }
   ddClose(true);
-  $$('.setpane').forEach(p=>{if(p!==pane&&(p.classList.contains('on')||p.firstChild)){p.classList.remove('on');p.innerHTML=''}});
-  if(panes)panes.style.setProperty('--sd',(i0>=0&&i1<i0)?-1:1);
-  pane.innerHTML=(PANES[c]||(()=>''))();
+  $$('.setpane').forEach(p=>{if(p!==pane){p.classList.remove('on','out');p.innerHTML=''}});
+  paneFill(c,pane);
+}
+function paneFill(c,pane){
+  pane.innerHTML='<div class="pane-h"><h3>'+SETCATS.find(x=>x[0]===c)[2]+'</h3></div>'+(PANES[c]||(()=>''))();
   pane.classList.add('on');
-  /* restart the entrance on a reused node, so rapid switching always ends on
-     a finished pane rather than one frozen part-way through */
-  if(effects()!=='off'){pane.style.animation='none';void pane.offsetWidth;pane.style.animation=''}
   (WIRE[c]||function(){})();
   segs.forEach(s=>s.place());
-  setInd();
-  if(panes){const o=osScroller();panes.style.minHeight=o?Math.max(0,o.clientHeight-(matchMedia('(max-width:900px)').matches?90:16))+'px':''}
-  if(!opts.keep&&panes&&at==='set'){
-    const r=panes.getBoundingClientRect();
-    const anchor=Math.max(0,Math.round(scY()+r.top-setAnchorOff()));
-    if(y0>anchor)scTo(anchor);
-    else if(scY()!==y0)scTo(y0);
-  }
 }
 /* the settings list's own sliding highlight, positioned like the sidebar's */
 function setInd(){
@@ -126,13 +119,13 @@ const PANES={},WIRE={};
 
 /* ---- 1. Appearance ---- */
 PANES.appearance=()=>
-  grp('Look','The launcher has one design: Modern 3.1. These small adjustments sit on top of it, and every one is saved in this browser.',
+  grp('Look','Every choice is saved in this browser.',
     row('Accent','The colour of buttons, highlights, the active tab and the ambient light. Match theme follows your theme, including holidays.',
       '<span id="setAccentHost"></span>')
+   +segRow('Interface size','Auto fits the launcher to your screen, so it isn’t zoomed in on a Chromebook.','uiTabs',UISIZES)
    +segRow('Density','How much fits on screen.','denTabs',[['compact','Compact'],['comfy','Comfy'],['roomy','Roomy']])
    +segRow('Card layout','Cards is the default. List is one per row, Tiles packs more in.','layTabs',[['cards','Cards'],['list','List'],['tiles','Tiles']])
-   +segRow('Font','The typeface used across the launcher.','fontTabs',[['default','Default'],['rounded','Rounded'],['mono','Mono'],['serif','Serif'],['hand','Hand']])
-   +segRow('Glass and blur','Frosted glass on the sidebar, top bar, menus and dialogs. Light or Off is easier on a slow laptop.','blurTabs',[['high','Glass'],['low','Light'],['off','Off']]));
+   +segRow('Font','The typeface used across the launcher.','fontTabs',[['default','Default'],['rounded','Rounded'],['mono','Mono'],['serif','Serif'],['hand','Hand']]));
 /* The colour each accent actually paints with, so the dropdown can show it
    rather than only name it. "theme" follows the seasonal palette, so its
    swatch is read live from the variable the theme engine writes. */
@@ -152,7 +145,8 @@ WIRE.appearance=()=>{
     items:ACCENTS.map(([k,l])=>({value:k,label:l,swatch:accentSwatch(k)})),
     onChange:v=>{themeSwap(()=>{store.set('accent',v);applyTheme({instant:true})});toast('Accent updated')}
   });
-  [['layTabs','layout'],['blurTabs','blur'],['denTabs','den'],['fontTabs','font']]
+  seg($('#uiTabs'),k=>{store.set('uiSize',k);uiFit();toast('Interface size: '+UISIZES.find(u=>u[0]===k)[1])},store.get('uiSize','auto'));
+  [['layTabs','layout'],['denTabs','den'],['fontTabs','font']]
     .forEach(([id,key])=>{if($('#'+id))seg($('#'+id),v=>lookSet(key,v),lookGet(key))});
 };
 /* Called at boot and after a reset: puts every visual setting in place. */
@@ -161,20 +155,19 @@ function applyDesign(){
   curKey=null;                       /* force the decorations and particles to rebuild */
   applyTheme({instant:true});
   applyLook();
-  dotSync(true);
   tcSync();
 }
 
 /* ---- 2. Themes ---- */
 PANES.themes=()=>grp('Holiday themes','',
-   tgl('tah','Automatically apply holiday themes','When enabled, the launcher automatically changes its colors, background, decorations, and effects to match the current holiday. Your normal theme returns automatically afterward.',autoHol())
+   tgl('tah','Automatically apply holiday themes','Off by default. When on, the launcher changes its colors, background, decorations, and effects to match the current holiday. Your normal theme returns automatically afterward.',autoHol())
   +'<div id="holStatus"></div>')
- +grp('Background quality','For Sakura and New Year, which have a full animated background.',
-   segRow('Quality','Lower is easier on a slow computer. The first time, a video background takes a few seconds to switch down. Auto picks one and turns itself down if things get choppy. Still is a plain picture with nothing moving.','bgqTabs',BGQ)) +grp('Your theme','Your normal theme. It stays saved while a holiday theme is showing, and comes back on its own afterwards. Holiday themes can be picked here any time too.',
+ +grp('Background quality','For Sakura, Rain, Ocean, Valentine’s and New Year, which have a full animated background.',
+   segRow('Quality','Lower is easier on a slow computer. 720p and 480p take a few seconds to make the first time. Auto turns itself down if things get choppy. Still is a plain picture with nothing moving.','bgqTabs',BGQ)) +grp('Your theme','Your normal theme. It stays saved while a holiday theme is showing, and comes back on its own afterwards. Holiday themes can be picked here any time too.',
    row('In use now','','<b id="setThemeNow" class="thnow"></b>')+'<div id="sg"></div>')
 
  +hmSetGrp()
- +note('Seasonal decorations and particles follow <b>Settings → Effects</b>. Preview any date with the clock in the corner.');
+ +note('Seasonal decorations and particles follow <b>Settings → Effects</b>. To preview any date, click the big clock on Home.');
 WIRE.themes=()=>{
   const sg=$('#sg');if(sg)sg.onclick=themeClick;
   bindToggle('tah','autoHoliday',on=>{
@@ -182,39 +175,42 @@ WIRE.themes=()=>{
     toast(on?(r.auto?TH[r.k].n+' theme applied automatically':'Holiday themes on — they’ll switch on by themselves'):'Holiday themes off — your theme stays on');
   });
   hmSetWire();
-  seg($('#bgqTabs'),k=>{store.set('bgq',k);if(k==='auto')store.set('bgq.auto',0);sceneRefresh();toast('Background quality: '+BGQ.find(q=>q[0]===k)[1])},bgQual());
+  seg($('#bgqTabs'),k=>{store.set('bgq',k);if(k==='auto'){store.set('bgq.auto',0);store.set('bgq.video',0)}sceneRefresh();toast('Background quality: '+BGQ.find(q=>q[0]===k)[1])},bgQual());
   refreshThemeUI();
 };
 
 /* ---- 3. Effects ---- */
 PANES.effects=()=>grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
-  segRow('Effects','Off removes decorative animation entirely. Subtle keeps short, restrained transitions and a smaller ripple. Full is everything: richer transitions, the water ripple, the pointer light and finger trails.','fxTabs',[['off','Off'],['subtle','Subtle'],['full','Full']])
+  segRow('Effects','Off removes decorative animation entirely. Subtle keeps short transitions. Full adds the moving backgrounds’ extras and livelier transitions.','fxTabs',[['off','Off'],['subtle','Subtle'],['full','Full']])
  +(reduce?note('Your system is set to <b>reduce motion</b>, so the launcher defaults to Off. Choosing Subtle or Full here overrides that for this browser.'):'')
- +tgl('tfx','Seasonal decorations and particles','Hanging lights, lanterns, bats, snow, fireworks and the rest, on holiday themes, plus the Sakura and New Year backgrounds. Particles run at Subtle and Full and stop at Off.',themeFxOn())
- +note('Animations pause while this tab is in the background. The Sakura and New Year backgrounds have their own quality setting in <b>Settings → Themes</b>, and the dot field is painted once — only the area a ripple touches is ever redrawn.'));
+ +segRow('Frame rate','For the backgrounds and effects the launcher draws. Unlimited follows your screen, so a 144 Hz monitor gets 144. The video backgrounds keep the speed they were filmed at.','fpsTabs',FPSOPT)
+ +tgl('tck','Click effect','A small ring and a few sparks wherever you click or tap.',store.get('clickFx',true)!==false)
+ +tgl('tss','Smooth scrolling','The page glides when you use a mouse wheel. Touchpads are already smooth and stay as they are.',store.get('smooth',true)!==false)
+ +segRow('Background while scrolling','Slow down runs it slower and slower as you scroll away from the top, until it stops.','bgsTabs',[['slow','Slow down'],['keep','Keep playing']])
+ +tgl('tfx','Seasonal decorations and particles','Hanging lights, lanterns, bats, snow, fireworks and the rest, on holiday themes, plus the animated backgrounds. Particles run at Subtle and Full and stop at Off.',themeFxOn())
+ +note('Animations pause while this tab is in the background. Animated backgrounds have their own quality setting in <b>Settings → Themes</b>.'));
 WIRE.effects=()=>{
   seg($('#fxTabs'),k=>{store.set('effects',k);applyEffects();sceneRefresh();toast('Effects: '+k)},effects());
+  seg($('#fpsTabs'),k=>{store.set('fps',+k);store.set('fps.low',false);toast('Frame rate: '+FPSOPT.find(x=>x[0]===k)[1])},String(fpsCap()));
+  bindToggle('tck','clickFx',on=>toast(on?'Click effect on':'Click effect off'));
+  bindToggle('tss','smooth',on=>{ssStop();toast(on?'Smooth scrolling on':'Smooth scrolling off')});
+  seg($('#bgsTabs'),k=>{store.set('bgScroll',k);scRoll()},store.get('bgScroll','slow')==='keep'?'keep':'slow');
   bindToggle('tfx','themeFx',on=>{decoPaint(true);applyEffects();toast(on?'Seasonal decorations on':'Seasonal decorations off')});
 };
 
 /* ---- 4. Launcher Behavior ---- */
 PANES.behavior=()=>grp('How apps open','Where a game, app or hub goes when you tap it.',
   tgl('tbc','Move to about:blank on first click','On: the first click anywhere in the launcher, even on an app, reopens it in an about:blank tab and closes this one. Nothing happens when the launcher is already running in about:blank.',blankClickOn())
- +  segRow('Open apps in','Auto keeps each app inside an about:blank tab, so the tab keeps your cloak or your own name and icon while it runs. Separate tab sends the tab to the app itself. In the launcher uses a frame with a toolbar, which always works even when popups are blocked.','openTabs',OPENMODES)
- +tgl('tab0','Open Auto in about:blank','On: Auto opens each app inside an about:blank page, and if this launcher is already running in about:blank it opens the app right here instead of making another blank tab. Apps only start loading once the launcher has finished starting up. Off: Auto behaves like Separate tab.',autoBlankOn())
+ +row('Apps open in about:blank','Every app gets its own about:blank tab, so the tab keeps your cloak or your own name and icon. A few big sites don’t allow that and open as themselves.','<b>Always</b>')
  +row('Open the launcher in a separate tab','Opens a second tab running the newest launcher. This tab stays open.',
    '<button class="btn sec sm" id="setTab" type="button">'+svgi('tab')+'Open</button>')
- +tgl('ttr','Didn’t-load helper','After opening something in a new tab, offer to open it inside the launcher instead when you come back.',store.get('trouble',true)))
+ +tgl('ttr','Didn’t-load helper','When you come back after opening something, offer to try it again.',store.get('trouble',true)))
  +grp('Launch delay','Off by default, so apps open right away. Add a few seconds if you want a pause first.',delayPanel())
  +grp('Downloads','',
    row('Download launcher','A small auto-updating loader. It always pulls the newest launcher, and falls back to a built-in copy offline.',
      '<button class="btn pri sm" id="setDl" type="button">'+svgi('dl')+'Download</button>'));
 WIRE.behavior=()=>{
-  const abRow=()=>{const r=$('#tab0');if(r){const sr=r.closest('.setrow');if(sr)sr.classList.toggle('dim',openMode()!=='auto')}};
-  seg($('#openTabs'),k=>{store.set('open',k);abRow();if(at==='home')fillHomeDynamic();toast(k==='auto'?'Apps open automatically'+(autoBlankOn()?' in about:blank':''):k==='tab'?'Apps open in a separate tab':'Apps open inside the launcher')},openMode());
   bindToggle('tbc','blankOnClick',on=>toast(on?'The first click will move the launcher to about:blank':'The launcher stays in this tab'));
-  bindToggle('tab0','autoBlank',on=>{if(at==='home')fillHomeDynamic();toast(on?'Auto opens apps in about:blank':'Auto opens apps in a normal tab')});
-  abRow();
   $('#setTab').onclick=()=>openTabDialog();
   bindToggle('ttr','trouble');
   $('#setDl').onclick=dlLauncher;
@@ -247,7 +243,7 @@ function ckCredits(){
     return '<div class="ck-cr-g"><b>'+esc(g)+'</b><ul>'+it.map(c=>'<li><a href="'+esc(c.u)+'" target="_blank" rel="noopener noreferrer">'+esc(c.n)+'</a><small>'+esc(c.d)+'</small></li>').join('')+'</ul></div>';
   }).join('');
   return '<div class="setrow col ck-cr"><details><summary><b>Credits</b><small>The '+CLOAKS.length+' websites the cloaks use, and who they belong to</small></summary>'
-    +'<p>Every website name, logo and icon below belongs to its owner. Itsukis Chat Hub isn’t affiliated with, sponsored by or endorsed by any of them; they’re listed here only so you can pick what your tab looks like. '
+    +'<p>Every website name, logo and icon below belongs to its owner. Sukis Chat Hub isn’t affiliated with, sponsored by or endorsed by any of them; they’re listed here only so you can pick what your tab looks like. '
     +'Icons are loaded from each website, Google’s favicon service (google.com/s2/favicons) and DuckDuckGo’s icon service (icons.duckduckgo.com). A site you add yourself under “Your own website” belongs to its owner too.</p>'
     +'<div class="ck-cr-list">'+body+'</div></details></div>';
 }
@@ -263,7 +259,7 @@ function ckPreview(){
 PANES.privacy=()=>{const own=store.get('ckCustom',null)||{};return grp('Website cloak','Choose what your browser tabs are called and which icon they show. In Cloak mode the website you pick here names this launcher tab and every tab the launcher opens for an app — the loading screen, the about:blank page and the app itself — and the '+esc(keyLabel(pauseKey()))+' key opens that website full-screen inside the launcher.',
    segRow('Mode','Cloak is on by default. Normal turns the cloak off everywhere: tabs use the launcher’s own name and icon (or yours, below), and the shortcut is Quick Pause again.','ckMode',[['normal','Normal'],['cloak','Cloak']])
   +tgl('ckSelf','Cloak this launcher tab too','On by default. Off keeps the launcher’s own name and icon while you browse it, and cloaks only the apps you launch.',store.get('cloakSelf',true)!==false)
-  +tgl('ckAfter','Show the cloak site after launching','On by default. When an app opens in a new tab, this tab switches to the website you picked, full-screen. Esc or the shortcut key brings the launcher back.',store.get('ckAfter',true)!==false)
+  +tgl('ckAfter','Show the cloak site after launching','On by default. When an app opens in a new tab, this tab shows the website you picked, full-screen, until you come back to it.',store.get('ckAfter',true)!==false)
   +row('Your tabs look like','A live preview.','<span id="ckPrev">'+ckPreview()+'</span>')
   +'<div class="setrow col ck-own'+(cloakOn()?'':' dim')+'" id="ckOwn"><span class="lbl"><b>Your own website</b><small>Use any site as the cloak, like your school’s homepage. Type the title the tab should show and the site’s address; its icon is fetched automatically.</small></span>'
     +'<div class="ck-ownf"><input class="field" id="ckOwnT" maxlength="80" placeholder="Tab title, e.g. Lincoln High School" value="'+esc(own.t||'')+'" aria-label="Tab title">'
@@ -271,7 +267,7 @@ PANES.privacy=()=>{const own=store.get('ckCustom',null)||{};return grp('Website 
     +'<button class="btn pri sm" id="ckOwnGo" type="button">Use it</button>'
     +(own.u?'<button class="btn ghost sm" id="ckOwnX" type="button">Remove</button>':'')+'</div></div>'
   +'<div class="setrow col ck-pick'+(cloakOn()?'':' dim')+'" id="ckPick"><span class="lbl"><b>Website</b><small>Search or pick. <i class="ck-key ok">'+svgi('check')+'</i> always shows over the launcher (the Wikipedia articles are the safest pick). <i class="ck-key no">'+svgi('ext')+'</i> the site blocks being shown inside other pages, so Quick hide shows the browser’s own “refused to connect” page instead; those are fine for the tab name and icon. The rest usually work.</small></span>'
-    +'<div class="sbar ck-sb"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS.search+'"/></svg><input class="search" id="ckQ" placeholder="Search '+CLOAKS.length+' websites…" autocomplete="off" spellcheck="false" aria-label="Search websites"></div>'
+    +'<div class="sbar ck-sb">'+svgi('search','si')+'<input class="search" id="ckQ" placeholder="Search '+CLOAKS.length+' websites…" autocomplete="off" spellcheck="false" aria-label="Search websites"></div>'
     +'<div class="ck-list" id="ckList">'+ckGrid('')+'</div></div>'
   +row('Try it','Shows the selected website over the launcher, the same as Quick hide and the shortcut — just the website, nothing else on screen. Press Esc or the shortcut key again to come back exactly where you were. While it’s up you can scroll the site and click its links, but not type into it, so Esc always works.',
     '<button class="btn sec sm" id="ckTry" type="button"><img class="ck-bi" id="ckTryIc" alt="" width="16" height="16" src="'+esc(cloakIconSrc(cloakSite()))+'"><span id="ckTryTx">Open '+esc(cloakSite().n)+'</span></button>')
@@ -288,7 +284,7 @@ PANES.privacy=()=>{const own=store.get('ckCustom',null)||{};return grp('Website 
    row('Tab title','Your own label for the tab, for example "Launcher". Up to 60 characters.',
      '<input class="field w" id="tabNm" maxlength="60" placeholder="'+esc(APP_TITLE)+'" value="'+esc(tabName())+'">')
   +segRow('Tab icon','The launcher’s own mark, an emoji, or your initials on the same dark disc.','tabIc',
-      [['mark','ICH mark'],['emoji','Emoji'],['mono','Letters']])
+      [['mark','Chat Hub mark'],['emoji','Emoji'],['mono','Letters']])
   +row('Your icon','One emoji, or one or two letters. Drawn here rather than fetched, so it can never fail to load.',
      '<span class="icrow"><input class="field" id="tabIcV" maxlength="8" placeholder="✨" value="'+esc(iconChar())+'" aria-label="Icon character">'
     +'<img class="icprev" id="tabIcP" alt="" width="22" height="22"></span>'))};
@@ -397,31 +393,20 @@ WIRE.privacy=()=>{
 };
 
 /* ---- 6. Clock & Time ---- */
-PANES.clock=()=>grp('Clock','Used by the dashboard, the desktop taskbar and Quick Pause.',
+PANES.clock=()=>grp('Clock','Used by the dashboard and Quick Pause.',
   tgl('t24','24-hour clock','Show 13:00 instead of 1:00 PM.',store.get('h24',true))
  +tgl('tsec','Show seconds','Tick the clock every second.',store.get('secs',true))
  +row('Your time zone','Read from this browser.','<b>'+esc(Intl.DateTimeFormat().resolvedOptions().timeZone||'Unknown')+'</b>'));
 WIRE.clock=()=>{
   /* the chip in the corner reads the same two keys, so it is refreshed here
      as well — change it in either place and both agree */
-  bindToggle('t24','h24',()=>{tick();qpClock();if(typeof osClock==='function')osClock();tcPaint()});
+  bindToggle('t24','h24',()=>{tick();qpClock();tcPaint()});
   bindToggle('tsec','secs',()=>{tick();tcPaint()});
-};
-
-/* ---- 7. Desktop Mode ---- */
-PANES.desktop=()=>grp('Desktop mode','Puts the whole launcher inside a simulated desktop: a wallpaper, icons, a draggable window and a taskbar with a start menu. Everything works the same, it just lives in a window.',
-  tgl('tos','Desktop mode',"Off by default.",osOn())
- +segRow('Style','Which desktop it looks like.','osSkinTabs',OS_SKINS)
- +segRow('Wallpaper','Bloom is the Windows 11 look. Theme follows your current theme colours.','osWallTabs',OS_WALLS));
-WIRE.desktop=()=>{
-  bindToggle('tos','os',on=>{applyOS();toast(on?'Desktop mode on':'Desktop mode off')});
-  seg($('#osSkinTabs'),k=>{store.set('osSkin',k);if(typeof osEl!=='undefined'&&osEl)osEl.dataset.skin=k;if(osOn())toast((OS_SKINS.find(s=>s[0]===k)||[,k])[1])},store.get('osSkin','win11'));
-  seg($('#osWallTabs'),k=>{store.set('osWall',k);if(typeof osEl!=='undefined'&&osEl)osEl.dataset.wall=k},store.get('osWall','bloom'));
 };
 
 /* ---- 8. Personalization ---- */
 PANES.personal=()=>grp('You','Small touches.',
-  row('Nickname','Used in your greeting on Home and on the desktop start menu.',
+  row('Nickname','Used in your greeting on Home.',
     '<input class="field w" id="nick" maxlength="24" placeholder="What should we call you?" value="'+esc(store.get('nick','Guest'))+'">')
  +row('Start on','Which section the launcher opens on.','<span id="startTabHost"></span>'))
  +grp('Getting started','',
@@ -461,11 +446,10 @@ PANES.advanced=()=>{
      '<button class="btn sec sm danger" id="resetAll" type="button">'+svgi('alert')+'Reset settings</button>'))
    +grp('Diagnostics','Useful if something is not behaving.',
      '<div class="kvs">'
-      +'<div class="kv"><small>Interface</small><b>Modern 3.1</b></div>'
+      +'<div class="kv"><small>Interface</small><b>Dock '+LVER+'</b></div>'
       +'<div class="kv"><small>Cloak</small><b>'+(cloakOn()?esc(cloakSite().n):'Normal')+'</b></div>'
-      +'<div class="kv"><small>Open apps in</small><b>'+((OPENMODES.find(x=>x[0]===openMode())||[,''])[1])+(openMode()==='auto'&&autoBlankOn()?' · about:blank':'')+'</b></div>'
       +'<div class="kv"><small>Running in about:blank</small><b>'+(inBlank()?'Yes':'No')+'</b></div>'
-      +'<div class="kv"><small>Theme</small><b>'+esc((TH[curKey]||TH.default).n)+((curRes&&curRes.auto)?' (auto)':'')+'</b></div>'
+      +'<div class="kv"><small>Theme</small><b>'+esc((TH[curKey]||TH[THEME_DEF]).n)+((curRes&&curRes.auto)?' (auto)':'')+'</b></div>'
       +'<div class="kv"><small>Holiday themes</small><b>'+(autoHol()?'Automatic':'Off')+'</b></div>'
       +'<div class="kv"><small>Effects</small><b>'+effects()+'</b></div>'
       +'<div class="kv"><small>Reduced motion</small><b>'+(reduce?'Yes':'No')+'</b></div>'
@@ -493,27 +477,36 @@ WIRE.advanced=()=>{
     /* the in-memory copy has to forget the old values too, or a blocked-storage
        session would keep reading them back */
     Object.keys(mem).forEach(k=>{if(k.indexOf('onboarding.')!==0)delete mem[k]});
-    store.set('fav',keepF);store.set('rec',keepR);store.set('opens',keepO);store.set('mig2',true);store.set('mig3fx',true);store.set('mig4theme',true);store.set('mig5',true);store.set('mig6',true);
+    store.set('fav',keepF);store.set('rec',keepR);store.set('opens',keepO);store.set('mig2',true);store.set('mig3fx',true);store.set('mig4theme',true);store.set('mig5',true);store.set('mig6',true);store.set('mig7',true);store.set('mig8',true);
     if(keepOb)obMark();
     if(keepM!==null)store.set('music.on',keepM);   /* the music answer is kept, like the tutorial */
     try{hmSetVol(hmVolPref(),true);hmSync()}catch(_){}
-    applyDesign();applyEffects();applyLook();applyOS();
+    applyDesign();applyEffects();applyLook();
     renderNav();renderTopbar();at='';go('set');
     toast('Settings reset to defaults');
   };
 };
 
 /* ---- 10. About ---- */
-PANES.about=()=>grp('Itsukis Chat Hub Launcher',' ',
+PANES.about=()=>grp('Sukis Chat Hub Launcher',' ',
   '<div class="kvs">'
    +'<div class="kv"><small>Version</small><b>'+LVER+'</b></div>'
-   +'<div class="kv"><small>Design</small><b>Modern 3.1</b></div>'
+   +'<div class="kv"><small>Design</small><b>Dock '+LVER+'</b></div>'
    +'<div class="kv"><small>Catalogue</small><b>'+ALL.length+' games, apps, hubs and proxies</b></div>'
    +'<div class="kv"><small>Made by</small><b>Jace</b></div>'
   +'</div>'
  +row('What’s new','What changed in the latest update ('+LVER+').','<button class="btn sec sm" id="abNew" type="button">'+svgi('spark')+'Open</button>')
  +row('Replay the tutorial','The guided tour from your first visit.','<button class="btn sec sm" id="abTour" type="button">'+svgi('play')+'Replay</button>')
  +row('Download launcher','The auto-updating loader.','<button class="btn sec sm" id="abDl" type="button">'+svgi('dl')+'Download</button>'))
+ +grp('What changed in 3.7','',
+   '<ul class="chg">'
+   +'<li>New name: Sukis Chat Hub.</li>'
+   +'<li>A new look inspired by Halcyon, with a dock, a big clock and clean black panels, and much less lag.</li>'
+   +'<li>Rain (it replaces Midnight), Ocean and Valentine’s have animated video backgrounds.</li>'
+   +'<li>Holiday dates never overlap any more. Lunar New Year, Eid, Cinco de Mayo, Sunset, Neon City and Aurora are gone.</li>'
+   +'<li>Desktop mode is gone, and Halcyon sits right under the Chat Hub on Home.</li>'
+   +'<li>Fixed the cloak site sometimes not covering the launcher when you switch away.</li>'
+   +'</ul>')
  +grp('What changed in 3.6','',
    '<ul class="chg">'
    +'<li>Apps open right away: the launch delay is now 0 seconds for everyone.</li>'

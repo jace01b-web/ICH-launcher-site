@@ -44,19 +44,19 @@ function ddPlace(){
   const GAP=6,EDGE=8;
   /* Measure at natural height first, then decide which way to go. */
   pop.style.maxHeight='';
-  const want=pop.offsetHeight||0,wide=pop.offsetWidth||0;
+  const z=uiScale(),want=(pop.offsetHeight||0)*z,wide=(pop.offsetWidth||0)*z;
   const below=vh-r.bottom-GAP-EDGE,above=r.top-GAP-EDGE;
   const up=want>below&&above>below;
   const room=Math.max(96,up?above:below);
-  if(want>room)pop.style.maxHeight=room+'px';
+  if(want>room)pop.style.maxHeight=room/z+'px';
   pop.classList.toggle('up',up);
   const h=Math.min(want,room);
   let left=r.left+sx;
   /* keep it on screen horizontally */
   if(left+wide>sx+vw-EDGE)left=sx+vw-EDGE-wide;
   if(left<sx+EDGE)left=sx+EDGE;
-  pop.style.left=Math.round(left)+'px';
-  pop.style.top=Math.round(up?(r.top+sy-GAP-h):(r.bottom+sy+GAP))+'px';
+  pop.style.left=Math.round(left/z)+'px';
+  pop.style.top=Math.round((up?(r.top+sy-GAP-h):(r.bottom+sy+GAP))/z)+'px';
 }
 function ddRender(){
   const d=DD.cur;if(!d)return;
@@ -70,7 +70,7 @@ function ddRender(){
       +'id="'+d.id+'-o'+i+'" data-i="'+i+'" aria-selected="'+on+'">'
       +(it.swatch?'<span class="dd-sw" style="background:'+esc(it.swatch)+'"></span>':'')
       +'<span class="dd-ot">'+esc(it.label)+'</span>'
-      +'<svg class="dd-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS.check+'"/></svg>'
+      +svgi('check','dd-ck')
       +'</button>';
   }).join('');
   pop.style.minWidth=Math.max(168,d.el.offsetWidth)+'px';
@@ -177,7 +177,7 @@ function dd(host,opts){
   el.innerHTML='<button class="dd-t" type="button" id="'+id+'b" aria-haspopup="listbox" aria-expanded="false">'
     +'<span class="dd-sw" hidden></span>'
     +'<span class="dd-lb"></span>'
-    +'<svg class="dd-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS.chevd+'"/></svg>'
+    +svgi('chevd','dd-cv')
     +'</button>';
   const btn=$('.dd-t',el);
   if(opts.label)btn.setAttribute('aria-label',opts.label);

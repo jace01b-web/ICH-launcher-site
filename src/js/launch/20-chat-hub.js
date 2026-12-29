@@ -46,7 +46,7 @@ async function openMainInTab(waitReady){
   launching=true;
   const win=openBlank();
   if(!win){launching=false;popupBlocked(MAIN_ITEM);return}
-  try{win.document.open();win.document.write(SPLASH(MAIN_APP.name));win.document.close()}catch(_){}
+  try{splashInto(win,MAIN_APP.name)}catch(_){}
   stampIdentity(win);
   cloakAfterLaunch();
   toast('Opened in a new tab. Loading '+MAIN_APP.name+'…','load');
@@ -71,12 +71,7 @@ async function openMainInTab(waitReady){
 }
 function mainFlow(){
   pushRecent(MAIN_ITEM);
-  const m=openMode();
-  /* Auto in a launcher that is already running in about:blank: this page is
-     the destination, so the hub opens full-screen here rather than in another
-     blank tab. Every other case already lands in an about:blank wrapper. */
-  if(m==='viewer'||(m==='auto'&&autoBlankOn()&&inBlank()))launchMainFrame();
-  else openMainInTab(m==='auto');
+  openMainInTab(true);
 }
 /* ICH invite links: https://<launcher>/#invite=CODE. The launcher opens the Chat Hub straight away
    and, once the hub says it is ready ({type:'ich:ready'}), hands it the code ({type:'ich:open'}).

@@ -1,6 +1,6 @@
 /* ======== js_config.js ======== */
 const MAIN_APP={
-  name:"Itsuki's Chat Hub",
+  name:"Sukis Chat Hub",
   url:'https://raw.githubusercontent.com/jace01b-web/itsukis-chat-hub-obfuscated/refs/heads/main/index.html',
   repo:{o:'jace01b-web',r:'itsukis-chat-hub-obfuscated',b:'main',file:'index.html'}
 };

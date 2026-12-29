@@ -11,12 +11,12 @@ function accentPref(){const v=store.get('accent','theme');return ACCENTS.some(a=
    (movable ones included) is shown over it for as long as the holiday window
    lasts, and the normal theme comes back by itself afterwards. ?theme=key in
    the address bar still forces any theme, for previews. */
-const autoHol=()=>store.get('autoHoliday',true)!==false;
+const autoHol=()=>store.get('autoHoliday',false)===true;
 function baseTheme(){const p=store.get('theme',THEME_DEF);return(p&&p!=='auto'&&TH[p])?p:THEME_DEF}
 function resolveTheme(){
   const base=baseTheme();
   const forced=Q.get('theme');if(forced&&TH[forced])return{k:forced,auto:false,base,forced:true};
-  if(autoHol()){const h=autoTheme();if(h&&h!=='default'&&TH[h])return{k:h,auto:true,base}}
+  if(autoHol()){const h=autoTheme();if(h&&TH[h])return{k:h,auto:true,base}}
   return{k:base,auto:false,base};
 }
 /* readable text on the accent: dark ink on light accents (gold, mint, graphite) */
@@ -39,7 +39,6 @@ function applyTheme(opts){
   ROOT.dataset.accent=acc;
   s.setProperty('--ac-ink',inkFor(acc==='theme'?t.a:(ACCENT_SW[acc]||t.a)));
   identitySync();
-  rippleTint(acc==='theme'?t.a:(ACCENT_SW[acc]||t.a));
   holChip();
   if(changed){
     curKey=r.k;
@@ -50,13 +49,11 @@ function applyTheme(opts){
   }
   return r;
 }
-/* Hanging scenery for holiday themes; the aurora ribbons and the neon grid for
-   the two everyday themes that are built around them. Everything else stays
-   calm. Off with the Seasonal decorations switch. */
+/* Background scenes (themes/scenes) and hanging scenery for holiday themes. Off with the Seasonal decorations switch. */
 function decoPaint(instant){
   const d=$('#deco');if(!d)return;
-  const k=curKey,t=TH[k]||TH.default;
-  const html=!themeFxOn()?'':SCENES[k]?sceneHtml(k):seasonal(k)?buildDeco(t):(t.special==='aurora'||t.special==='neon')?buildDeco({special:t.special}):'';
+  const k=curKey,t=TH[k]||TH[THEME_DEF];
+  const html=!themeFxOn()?'':SCENES[k]?sceneHtml(k):seasonal(k)?buildDeco(t):'';
   ROOT.classList.toggle('xm-side',!!html&&t.special==='xmas');
   xmFront(!!html&&t.special==='xmas');           /* the falling snow, in front of the glass */
   d.classList.add('out');clearTimeout(decoTimer);
@@ -110,7 +107,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)themeReche
    being applied automatically. Clicking it opens the theme settings. */
 function holChip(){
   const c=$('#holChip');if(!c)return;
-  const r=curRes||resolveTheme(),t=TH[r.k]||TH.default;
+  const r=curRes||resolveTheme(),t=TH[r.k]||TH[THEME_DEF];
   if(!r.auto){c.hidden=true;return}
   c.hidden=false;
   c.innerHTML='<span class="hc-e" aria-hidden="true">'+t.e+'</span><b>'+esc(t.n)+'</b><em>Auto</em>';
@@ -163,11 +160,11 @@ document.addEventListener('click',e=>{
   if(popEl&&!popEl.hidden&&!e.composedPath().includes(popEl)&&!e.target.closest('#themeBtn'))closePop();
 });
 function holStatusHtml(){
-  const r=curRes||resolveTheme(),t=TH[r.k]||TH.default,base=TH[r.base]||TH.default;
+  const r=curRes||resolveTheme(),t=TH[r.k]||TH[THEME_DEF],base=TH[r.base]||TH[THEME_DEF];
   if(r.auto){
-    const h=nearest(r.k);
+    const h=nearest(r.k),nx=h&&autoTheme(addD(h.e,1));
     return '<div class="hstat on"><span class="hs-e">'+t.e+'</span><div><b>'+esc(t.n)+' is being applied automatically</b>'
-      +'<small>'+(h?'Until '+fm(h.e,{month:'long',day:'numeric'})+'. ':'')+'Then your theme, '+esc(base.n)+', comes back by itself.</small></div></div>';
+      +'<small>'+(h?'Until '+fm(h.e,{month:'long',day:'numeric'})+'. ':'')+(nx?'Then '+esc(TH[nx].n)+' takes over.':'Then your theme, '+esc(base.n)+', comes back by itself.')+'</small></div></div>';
   }
   const nh=nextHoliday();
   const nx=nh&&TH[nh.k]?TH[nh.k].e+' '+TH[nh.k].n+(nh.days?(nh.days===1?' tomorrow':' in '+nh.days+' days'):' today'):'';
@@ -200,7 +197,7 @@ function refreshThemeUI(){
   if(popEl&&!popEl.hidden){const sc=popEl.scrollTop;popEl.innerHTML='<h5>Choose a theme</h5>'+tgrid();popEl.scrollTop=sc}
   const sg=$('#sg');if(sg){if($('.tt',sg))ttRefresh(sg);else sg.innerHTML=tgrid()}
   const r=curRes||resolveTheme();
-  const nowT=$('#setThemeNow');if(nowT){const t=TH[curKey]||TH.default;nowT.textContent=t.e+' '+t.n+(r.auto?' · automatic':r.forced?' · preview':'')}
+  const nowT=$('#setThemeNow');if(nowT){const t=TH[curKey]||TH[THEME_DEF];nowT.textContent=t.e+' '+t.n+(r.auto?' · automatic':r.forced?' · preview':'')}
   const hs=$('#holStatus');if(hs)hs.innerHTML=holStatusHtml();
   const tg=$('#tah');if(tg){const on=autoHol();tg.classList.toggle('on',on);tg.setAttribute('aria-checked',on)}
   holChip();

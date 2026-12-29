@@ -347,6 +347,8 @@ function ckSnapshot(){
     const v=cloakSelfOn()?{t:cloakSite().t,i:cloakTabIcon(cloakSite())}:null;
     const s=JSON.stringify(v);
     if(s!==ckSnap){ckSnap=s;store.set('ckNow',v)}
+    /* a different site was picked: have it ready before it is needed */
+    if(READY_DONE&&CK.el&&!CK.on)setTimeout(ckPreload,200);
   }catch(_){}
 }
 /* ---- the document's own identity ----
@@ -381,16 +383,18 @@ function identitySync(){
 }
 
 /* ---- after a launch ----
-   3.3.1: when an app opens in another tab, this launcher tab switches to the
-   cloak site, full-screen (the same screen K opens). On by default with Cloak
-   on; "Show the cloak site after launching" in Settings turns it off. Apps
-   that open inside this tab don't trigger it. Esc brings the launcher back
-   exactly where you were. */
+   When an app opens in its own tab, this tab shows the cloak site while you are away (the same screen K opens), and
+   the launcher is back as soon as you are. Nobody has to know a key for it. If the browser opened the app without
+   leaving this tab, nothing is covered. "Show the cloak site after launching" in Settings turns it off. */
 const ckAfterOn=()=>cloakOn()&&store.get('ckAfter',true)!==false;
 function cloakAfterLaunch(){
   if(!ckAfterOn())return;
-  /* a beat later, so the new tab has taken focus before this one changes */
-  setTimeout(()=>{try{if(!CK.on)cloakOpen('launch')}catch(_){}},150);
+  let n=0;const look=()=>{
+    if(CK.on)return;
+    if(document.hidden||!document.hasFocus())cloakOpen('away');
+    else if(++n<8)setTimeout(look,150);          /* the new tab can take a moment to come to the front */
+  };
+  setTimeout(look,120);
 }
 
 /* ---- the cloak screen (K, Quick hide, after a launch) ----
@@ -404,20 +408,22 @@ function cloakAfterLaunch(){
    click hands focus to the framed site, focus comes straight back here. You
    can still scroll the site and click its links; typing into it doesn't work.
 
-   The site is loaded once in the background shortly after the launcher
-   starts, so the first Quick hide is instant rather than a blank page. */
+   The site is loaded in the background as soon as the launcher has started, and again whenever you pick
+   another one, so Quick hide is instant rather than a blank page. 3.7: a Wikipedia page also stays drawn
+   (see-through, .idle) instead of display:none. A browser doesn't draw a page that isn't displayed, and it
+   doesn't draw anything in a tab you have just left, so the cover could come up as an empty white page. */
 const CK={el:null,on:false,why:'',site:null,ret:null,t:0,tok:0};
 function ckBuild(){
   if(CK.el)return CK.el;
   const el=document.createElement('div');
-  el.id='cloakv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Website');el.hidden=true;
+  el.id='cloakv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Website');
   el.tabIndex=-1;
   el.innerHTML='<iframe id="ckFrame" title="Website" allow="fullscreen; clipboard-read; clipboard-write; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  CK.el=el;ckRest();
   document.body.appendChild(el);
-  const f=$('#ckFrame',el);
-  const refocus=()=>{if(CK.on&&document.activeElement===f){try{el.focus({preventScroll:true})}catch(_){}}};
+  const refocus=()=>{if(CK.on&&document.activeElement===$('#ckFrame',el)){try{el.focus({preventScroll:true})}catch(_){}}};
   addEventListener('blur',()=>setTimeout(refocus,0));
-  f.addEventListener('focus',()=>setTimeout(refocus,0));
+  el.addEventListener('focusin',()=>setTimeout(refocus,0));
   /* clicks inside the screen are the site's business, not the launcher's */
   el.addEventListener('pointerdown',e=>e.stopPropagation());
   return CK.el=el;
@@ -425,13 +431,33 @@ function ckBuild(){
 function ckLoad(s,force){
   const f=$('#ckFrame',ckBuild());
   if(!force&&f.dataset.u===s.u&&f.getAttribute('src'))return;
-  f.dataset.u=s.u;f.src=s.u;
+  /* always a new frame that has its address from the start. Changing the address of one that is already on the page
+     adds a step to the tab's Back button, and a browser won't let a tab with more than one step close itself */
+  const n=f.cloneNode(false);n.dataset.u=s.u;n.src=s.u;f.replaceWith(n);if(!CK.on)ckRest(s);
+  ckCheck(s);
 }
+/* put away: a Wikipedia page stays drawn, anything else (it may have animations) is really hidden */
+function ckRest(s){
+  const el=CK.el,keep=(s||cloakSite()).ik==='wikipedia';
+  el.classList.remove('out','in','now');el.classList.toggle('idle',keep);el.hidden=!keep;el.inert=true;el.setAttribute('aria-hidden','true');
+}
+/* A framed page can't say that it failed to load, so Wikipedia is asked separately. If it couldn't be
+   reached (the wifi dropped, the laptop was waking up), the frame is loaded again until it can. */
+function ckCheck(s){
+  clearTimeout(CK.rt);const n=CK.tok=(CK.tok||0)+1;CK.bad=false;
+  if(s.ik!=='wikipedia')return;
+  fetch(s.u,{mode:'no-cors',credentials:'omit'}).then(()=>{if(n===CK.tok)CK.fails=0},()=>{
+    if(n!==CK.tok)return;
+    CK.bad=true;CK.fails=(CK.fails||0)+1;
+    if(CK.fails<8)CK.rt=setTimeout(()=>ckLoad(s,true),Math.min(2000*CK.fails,15000));
+  });
+}
+addEventListener('online',()=>{if(CK.bad){CK.fails=0;ckLoad(CK.site&&CK.on?CK.site:cloakSite(),true)}});
 /* the background load: only with Cloak on, and only once the launcher has
    settled, so it never competes with the launcher's own start-up */
 function ckPreload(){try{if(cloakOn()&&!CK.on)ckLoad(cloakSite())}catch(_){}}
 (function(){
-  const go=()=>setTimeout(ckPreload,2500);
+  const go=()=>setTimeout(ckPreload,700);
   if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
 })();
 function cloakOpen(why,site){
@@ -443,18 +469,20 @@ function cloakOpen(why,site){
   ddClose(true);searchClose();closePop();try{tcClose()}catch(_){}
   if(ROOT.classList.contains('drawer'))closeDrawer();
   clearTimeout(CK.out);
-  el.hidden=false;el.classList.remove('out');
+  el.hidden=false;el.inert=false;el.removeAttribute('aria-hidden');
+  if(el.classList.contains('idle')){el.classList.add('now');el.classList.remove('idle');void el.offsetWidth}
+  el.classList.remove('out');
   if(why==='away'||effects()==='off')el.classList.add('in','now');
   else{el.classList.remove('now');requestAnimationFrame(()=>requestAnimationFrame(()=>{if(CK.on)el.classList.add('in')}))}
   lockScroll();coverSync();identitySync();
-  ckLoad(s);
+  ckLoad(s,CK.bad);
   /* focus the screen itself so Esc works straight away */
   setTimeout(()=>{try{el.focus({preventScroll:true})}catch(_){}},40);
 }
 function cloakClose(){
   if(!CK.on)return;
   const el=CK.el,ret=CK.ret;
-  CK.on=false;CK.why='';CK.tok++;
+  CK.on=false;CK.why='';
   clearTimeout(CK.t);
   el.classList.remove('in','now');el.classList.add('out');
   lockScroll();coverSync();identitySync();
@@ -465,7 +493,7 @@ function cloakClose(){
     try{if(ret.focus&&ret.focus.isConnected&&ret.focus.focus)ret.focus.focus({preventScroll:true})}catch(_){}
   }
   CK.ret=null;
-  const fin=()=>{if(CK.on)return;el.hidden=true;el.classList.remove('out')};
+  const fin=()=>{if(CK.on)return;ckRest()};
   clearTimeout(CK.out);
   if(effects()==='off')fin();else CK.out=setTimeout(fin,260);
 }

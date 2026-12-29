@@ -13,7 +13,7 @@
 /* out of the way whenever the shell is not what the person is looking at
    (the viewer and Quick Pause already cover it, but hiding it stops the
    popover from being left open behind them) */
-html.app-open #timeWrap,html.os-mode #timeWrap,html.drawer #timeWrap{display:none}
+html.app-open #timeWrap,html.drawer #timeWrap{display:none}
 
 #timeChip{
   display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;

@@ -13,13 +13,13 @@ function sprite(em){
   return FX.spr[em]=c;
 }
 function fxResize(){
-  FX.dpr=Math.min(devicePixelRatio||1,1.5);
+  FX.dpr=1;
   FX.W=innerWidth;FX.H=innerHeight;
   FX.cv.width=FX.W*FX.dpr;FX.cv.height=FX.H*FX.dpr;
 }
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function fxCount(){
-  const base=FX.cfg.n||20,area=Math.min(1,FX.W*FX.H/(1280*720)),lv=fxLevel()==='light'?.5:1;
+  const base=FX.cfg.n||20,area=Math.min(1,FX.W*FX.H/(1280*720)),lv=fxLevel()==='light'||(navigator.hardwareConcurrency||4)<=4?.5:1;
   return Math.max(6,Math.round(base*Math.max(.45,area)*lv));
 }
 function spawn(p,init){
@@ -45,19 +45,19 @@ function explode(r){
 function fxFrame(t){
   /* 2.0: leave the loop entirely rather than burning a callback every frame.
      fxWake() starts it again when the tab comes back. */
-  if(!FX.cfg||document.hidden||ROOT.classList.contains('covered')){FX.raf=0;return}
+  if(!FX.cfg||document.hidden||ROOT.classList.contains('covered')||ROOT.classList.contains('sc-stop')){FX.raf=0;return}
   FX.raf=requestAnimationFrame(fxFrame);
   /* 3.1: Subtle draws the particles at half rate — the same motion, half
      the work — and nothing at all is drawn while something covers the
      launcher (the viewer, Quick Pause, the cloak screen). */
-  if(fxLevel()==='light'&&t-FX.last<31)return;
-  const dt=Math.min((t-FX.last)/1000||0,.05);FX.last=t;
+  if(!pace(FX,t))return;
+  const dt=Math.min((t-FX.last)/1000||0,.05)*SCR.r;FX.last=t;
   const ctx=FX.ctx,W=FX.W,H=FX.H;
   ctx.setTransform(FX.dpr,0,0,FX.dpr,0,0);ctx.clearRect(0,0,W,H);
   const c=FX.cfg;
   if(c.k==='fire'){
-    FX.next-=dt;
-    if(FX.next<=0&&FX.R.length<3){launchRocket();FX.next=rnd(.7,1.7)}
+    FX.shot-=dt;
+    if(FX.shot<=0&&FX.R.length<3){launchRocket();FX.shot=rnd(.7,1.7)}
     ctx.globalCompositeOperation='lighter';
     for(let i=FX.R.length-1;i>=0;i--){
       const r=FX.R[i];r.y+=r.vy*dt;r.vy*=.992;
@@ -88,7 +88,7 @@ function fxFrame(t){
   ctx.globalAlpha=1;
 }
 function fxSet(cfg){
-  FX.cfg=null;FX.P=[];FX.S=[];FX.R=[];FX.next=.3;
+  FX.cfg=null;FX.P=[];FX.S=[];FX.R=[];FX.shot=.3;
   FX.ctx.setTransform(1,0,0,1,0,0);FX.ctx.clearRect(0,0,FX.cv.width,FX.cv.height);
   if(!cfg||fxLevel()==='off')return;
   FX.cfg=cfg;fxResize();
@@ -98,6 +98,6 @@ function fxSet(cfg){
   if(!FX.raf)FX.raf=requestAnimationFrame(fxFrame);
 }
 /* 2.0: resize is handled by the single rAF-throttled listener in the UI layer. */
-function fxWake(){if(FX.cfg&&!FX.raf&&!document.hidden&&!ROOT.classList.contains('covered')){FX.last=performance.now();FX.raf=requestAnimationFrame(fxFrame)}}
+function fxWake(){if(FX.cfg&&!FX.raf&&!document.hidden&&!ROOT.classList.contains('covered')&&!ROOT.classList.contains('sc-stop')){FX.last=performance.now();FX.raf=requestAnimationFrame(fxFrame)}}
 document.addEventListener('visibilitychange',fxWake);
 

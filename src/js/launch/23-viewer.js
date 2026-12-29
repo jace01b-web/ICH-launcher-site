@@ -79,12 +79,10 @@ function vIdent(h){
   const ic=$('#vIcon');
   if(ic){
     ic.style.background='';ic.style.color='';ic.textContent='';ic.innerHTML='';
-    if(h&&h.main)ic.innerHTML=ichMark({label:"Itsuki's Chat Hub"});
+    if(h&&h.main)ic.innerHTML=ichMark({label:"Sukis Chat Hub"});
     else if(h&&iconSrc(h))ic.innerHTML='<img src="'+iconSrc(h)+'" alt="">';
     else if(h){
-      const c=HUB_COLORS[(h.color||'').toLowerCase()]||HUB_COLORS.grey;
-      ic.style.background=c.bg;ic.style.color=c.fg;
-      ic.textContent=String(h.icon||h.name.slice(0,2)).slice(0,3);
+      ic.innerHTML=svgi(TYPE_IC[h.sec]||'apps');
     }
   }
   setT('vName',h?h.name:'');

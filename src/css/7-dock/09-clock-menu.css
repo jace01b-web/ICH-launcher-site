@@ -1,0 +1,31 @@
+/* ---------- the clock's menu: a month you can pick a day from ---------- */
+#timeWrap{left:0;top:0;width:0;height:0}
+#timePop{top:0;left:0;width:340px;padding:16px;border-radius:26px;background:#111218;border:1px solid var(--line2);box-shadow:0 26px 70px rgba(0,0,0,.62);transform-origin:0 70px;overflow:hidden}
+.tp-top{display:flex;align-items:center;justify-content:space-between;height:36px}
+.tp-top b{font-size:18px;font-weight:660;letter-spacing:-.03em;color:#fff}
+.tp-nav{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;background:rgba(255,255,255,.07)}.tp-nav:hover{background:rgba(255,255,255,.16)}
+#timePop .tp-nav svg.gi{width:14px;height:14px}
+.tp-wd,.tp-m{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.tp-wd{margin-top:12px}.tp-wd s{font-size:12px;font-weight:550;color:var(--tx3);text-decoration:none}
+.tp-cal{position:relative;height:252px;margin:4px -16px 0;overflow:hidden}
+.tp-m{position:absolute;inset:0 16px auto;grid-auto-rows:42px}
+.tp-m button{position:relative;padding:0;text-align:center;z-index:1;height:42px;border-radius:14px;font-size:14.5px;font-weight:560;font-variant-numeric:tabular-nums;color:#f1f1f5}
+.tp-m button::before{content:"";position:absolute;inset:2px 3px;z-index:-1;border-radius:13px;background:rgba(255,255,255,.1);opacity:0;transform:scale(.7);transition:opacity .16s,transform .35s var(--glide)}
+.tp-m button:hover::before{opacity:1;transform:none}
+.tp-m .o{color:#6d6e7b}.tp-m .t{color:var(--nc-b);font-weight:720}
+.tp-m .h::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--nc-b)}
+.tp-m .s{color:var(--ac-ink);transition:color .2s}.tp-m .s::after{background:currentColor}
+.tp-sel{position:absolute;z-index:0;left:0;top:0;border-radius:13px;background:var(--ac);transition:transform .5s var(--glide)}
+.tp-up{display:grid;gap:2px;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.tp-up button{display:flex;align-items:center;gap:11px;width:100%;padding:8px 10px;border-radius:13px;text-align:left;font-size:14px;font-weight:570;color:#fff}
+.tp-up button:hover{background:rgba(255,255,255,.08)}
+.tp-up span{width:22px;font-size:18px;text-align:center}.tp-up small{margin-left:auto;font-size:13px;font-weight:500;color:var(--tx3)}
+.tp-up .back{justify-content:center;color:var(--ac-ink);background:var(--ac)}.tp-up .back:hover{background:color-mix(in srgb,var(--ac) 86%,#fff)}
+.tp-opts{display:grid;gap:0;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.tp-opt{display:flex;align-items:center;justify-content:space-between;width:100%;height:42px;padding:0 10px;border-radius:13px;font-size:14px;font-weight:550;color:#fff}
+.tp-opt:hover{background:rgba(255,255,255,.06)}
+.tp-opt i{position:relative;width:44px;height:26px;border:0;border-radius:13px;background:rgba(255,255,255,.18);transition:background-color .25s}
+.tp-opt i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transform:none;transition:transform .45s var(--glide),background-color .25s}
+.tp-opt[aria-checked="true"] i{background:#fff}.tp-opt[aria-checked="true"] i::after{transform:translateX(18px);background:#0b0b0d}
+html[data-fxlevel="off"] :is(.tp-sel,.tp-opt i::after,.tp-m button::before){transition:none}
+@media(max-width:900px){#timePop{width:min(340px,calc(100vw - 28px));transform-origin:30% 0}}

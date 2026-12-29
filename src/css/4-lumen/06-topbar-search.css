@@ -75,7 +75,6 @@ html[data-fxlevel="full"] .sres .row{animation:rowIn .26s var(--ease) both;anima
 }
 .abtn:hover{background:rgba(255,255,255,.07);border-color:var(--line3);color:#fff}
 .abtn.icon{width:40px}
-.abtn.icon:hover svg{transform:rotate(40deg)}
 .abtn svg{transition:transform var(--t3) var(--ease)}
 .menub{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.04);border-color:var(--line2)}
 /* holiday indicator: only while a holiday theme is applied automatically */

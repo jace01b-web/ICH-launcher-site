@@ -5,8 +5,39 @@
    - date   shown next to it
    - notes  plain bullet points; keep them short
    - open   optional: name of an app in the library, adds an "Open <name>" button
+   tools/build.py also puts the newest entry in version.json, which is how older launchers find out about it.
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.9.2',date:'December 2026',notes:[
+    'Moving to about:blank on the first click is back on for everyone. You can still turn it off in Settings.'
+  ]},
+  {v:'3.9.1',date:'December 2026',notes:[
+    'If your browser won’t let the old tab close itself, it now tells you to close it, then goes to Google.'
+  ]},
+  {v:'3.9',date:'December 2026',notes:[
+    'Fixed: clicking the launcher sometimes didn’t move it to about:blank. It now works in every tab.',
+    'The old tab closes by itself. If your browser won’t allow that, it says where the launcher went.',
+    'Apps and the launcher now stay at a real about:blank address the whole time.'
+  ]},
+  {v:'3.8',date:'December 2026',notes:[
+    'The launcher now tells you when there is a newer version. One click opens it in a new about:blank tab and closes the old one.'
+  ]},
+  {v:'3.7',date:'December 2026',open:'Halcyon',notes:[
+    'New name! Itsuki’s Chat Hub is now Sukis Chat Hub, and this is the Sukis Chat Hub Launcher. Your account and everything saved here stay the same.',
+    'A whole new look, inspired by Halcyon: a dock instead of the sidebar, a big clock on Home, real pictures of every app, Halcyon’s clock in your theme’s colors, a calendar, new icons, and new Games, Proxies and Settings pages. Click the clock to preview another day.',
+    'Ocean is the new default theme for everyone, and holiday themes are off until you turn them on in Settings › Themes.',
+    'Everything fits your screen: it’s no longer zoomed in on Chromebooks. Change it in Settings › Appearance › Interface size.',
+    'Apps always open in their own about:blank tab, and the launcher is back as soon as you are.',
+    'Games and Settings remember where you were in every tab.',
+    'Search finds apps, themes and settings, and forgives typos. Press / or Ctrl K.',
+    'A click effect, smooth scrolling, and a frame rate setting from 30 to unlimited (Settings › Effects).',
+    'Much faster, most of all on Chromebooks. The blur, glow and ripple effects that caused the lag are gone, and backgrounds slow down in smooth slow motion as you scroll.',
+    'Halcyon now sits right under the Chat Hub on Home.',
+    'Rain (it takes the place of Midnight), Ocean and Valentine’s are now animated videos.',
+    'Holiday themes follow the USA calendar and never share dates any more.',
+    'Removed: Desktop mode, and the Lunar New Year, Eid, Cinco de Mayo, Sunset, Neon City and Aurora themes.',
+    'Fixed: the cloak site (Wikipedia) sometimes didn’t show when you switched away or opened an app.'
+  ]},
   {v:'3.6',date:'December 2026',notes:[
     'Apps open right away. The launch delay is now 0 seconds for everyone. You can still add one in Settings › Launcher Behavior.',
     'New Year is completely redone: a city at midnight, a drone show that draws in the sky, fireworks over the water, a live countdown and a “Light the fireworks” button. Keep the launcher open for the last minute of the year. 🎆',
@@ -14,14 +45,14 @@ const UPDATES=[
     'New setting: Background quality (1080p, 720p, 480p or Still) in Settings › Themes. Auto turns itself down on slower computers.'
   ]},
   {v:'3.5',date:'December 2026',open:'Halcyon',notes:[
-    'Halcyon is here! It’s a whole desktop in your browser, made by Suki, and the official OS of Itsuki’s Chat Hub. Find it on Home and in Suki’s Games.',
-    'Chat Hub, music, games, files, notes, a terminal and even Windows programs, each in its own window, with moving wallpapers.',
+    'Halcyon is here! It’s a whole desktop in your browser, made by Suki, and the official OS of Sukis Chat Hub. Find it on Home and in Suki’s Games.',
+    'Chat Hub, music, games, files, notes, and a terminal, each in its own window, with moving wallpapers.',
     'Use it as a guest, or make an account so your settings, notes and songs follow you.',
     'It updates by itself: you get the newest version each time you open it, and if one comes out while it’s open you’ll see an “Update now” button.',
     'Halcyon takes the place of Surge, which is no longer in the launcher. Halcyon has its own AI app.'
   ]},
   {v:'3.4.2',date:'December 2026',notes:[
-    'Itsuki’s Chat Hub now opens from the site’s own files instead of one big file. After the first time it starts faster, and updates only download what changed.'
+    'Sukis Chat Hub now opens from the site’s own files instead of one big file. After the first time it starts faster, and updates only download what changed.'
   ]},
   {v:'3.4.1',date:'December 2026',notes:[
     'Smoother: the Home dashboard no longer redraws its progress ring and bars every second, and the music panel no longer re-blurs the decorations behind it.',

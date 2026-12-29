@@ -1,43 +1,28 @@
 /* ======== js_holidays.js ======== */
 /* ===================== HOLIDAYS =====================
-   Each returns {s:start, e:end(inclusive), p:peak day}. The auto theme uses whichever holiday you are inside
-   (the peak day always wins, otherwise the shortest window). Movable holidays are worked out for any year. */
+   Each returns the days it would LIKE: {s:start, e:end(inclusive), p:the day itself}. Movable holidays are
+   worked out for any year. schedule() below then hands out the days so that no two holidays ever share one. */
 const D=(y,m,d)=>new Date(y,m,d);
 const addD=(d,n)=>D(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const nthDow=(y,m,dow,n)=>D(y,m,1+((dow-D(y,m,1).getDay()+7)%7)+(n-1)*7);
 const lastDow=(y,m,dow)=>{const l=D(y,m+1,0);return addD(l,-((l.getDay()-dow+7)%7))};
 const easter=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,t=h+l-7*m+114;return D(y,(t/31|0)-1,t%31+1)};
-const LUNAR={2024:[1,10],2025:[0,29],2026:[1,17],2027:[1,6],2028:[0,26],2029:[1,13],2030:[1,3],2031:[0,23],2032:[1,11],2033:[0,31],2034:[1,19],2035:[1,8],2036:[0,28],2037:[1,15],2038:[1,4],2039:[0,24],2040:[1,12]};
-/* Eid comes from the browser's built-in Islamic calendar */
-const calCache={};
-function calFind(cal,test,y,from,days){
-  const key=cal+y+from;if(key in calCache)return calCache[key];
-  let out=null;
-  try{
-    const F=new Intl.DateTimeFormat('en-u-ca-'+cal+'-nu-latn',{month:'long',day:'numeric'});
-    for(let i=0;i<days;i++){const dt=D(y,0,from+i),p={};F.formatToParts(dt).forEach(x=>p[x.type]=x.value);if(test(p)){out=dt;break}}
-  }catch(_){}
-  return calCache[key]=out;
-}
 const HOL={
   newyear:y=>({s:D(y,11,27),e:D(y+1,0,3),p:D(y+1,0,1)}),
-  lunar:y=>{const l=LUNAR[y];if(!l)return null;const p=D(y,l[0],l[1]);return{s:addD(p,-3),e:addD(p,7),p}},
   valentine:y=>({s:D(y,1,7),e:D(y,1,14),p:D(y,1,14)}),
   stpat:y=>({s:D(y,2,10),e:D(y,2,17),p:D(y,2,17)}),
   easter:y=>{const e=easter(y);return{s:addD(e,-6),e,p:e}},
   earth:y=>({s:D(y,3,18),e:D(y,3,22),p:D(y,3,22)}),
-  cinco:y=>({s:D(y,4,2),e:D(y,4,5),p:D(y,4,5)}),
   mothers:y=>{const p=nthDow(y,4,0,2);return{s:addD(p,-6),e:p,p}},
   fathers:y=>{const p=nthDow(y,5,0,3);return{s:addD(p,-6),e:p,p}},
   juneteenth:y=>({s:D(y,5,17),e:D(y,5,19),p:D(y,5,19)}),
   pride:y=>({s:D(y,5,1),e:D(y,5,30),p:D(y,5,28)}),
-  july4:y=>({s:D(y,5,28),e:D(y,6,5),p:D(y,6,4)}),
+  july4:y=>({s:D(y,6,1),e:D(y,6,5),p:D(y,6,4)}),
   labor:y=>{const p=nthDow(y,8,1,1);return{s:addD(p,-3),e:p,p}},
   halloween:y=>({s:D(y,9,1),e:D(y,9,31),p:D(y,9,31)}),
   veterans:y=>({s:D(y,10,9),e:D(y,10,11),p:D(y,10,11)}),
   thanks:y=>{const p=nthDow(y,10,4,4);return{s:D(y,10,20),e:p,p}},
-  xmas:y=>({s:D(y,11,1),e:D(y,11,26),p:D(y,11,25)}),
-  eid:y=>{const a=calFind('islamic-umalqura',p=>/Shaww/i.test(p.month)&&+p.day===1,y,0,380),b=calFind('islamic-umalqura',p=>/Hijjah/i.test(p.month)&&+p.day===10,y,0,380);return[a&&{s:addD(a,-1),e:addD(a,2),p:a},b&&{s:addD(b,-1),e:addD(b,2),p:b}]}
+  xmas:y=>({s:D(y,11,1),e:D(y,11,26),p:D(y,11,25)})
 };
 const dayOf=x=>D(x.getFullYear(),x.getMonth(),x.getDate());
 function instances(y){
@@ -48,13 +33,32 @@ function instances(y){
   });
   return out;
 }
-const span=h=>h.e-h.s;
+/* ---- who gets which day ----
+   Every day belongs to ONE holiday at most, and the picker, the automatic theme and the "until" date all read
+   this same list, so the dates shown never overlap.
+     1. each holiday's own day is set aside first (if two land on the same day, the shorter one keeps it);
+     2. then the shorter holidays take the days around theirs, stopping where another holiday begins;
+     3. Pride is all of June, so it goes last and takes whatever is left of the month, in more than one piece. */
+const schedCache={};
+function schedule(y){
+  if(schedCache[y])return schedCache[y];
+  const all=[...instances(y-1),...instances(y),...instances(y+1)].map((h,i)=>({...h,i,len:Math.round((h.e-h.s)/864e5)}));
+  all.sort((a,b)=>(a.k==='pride')-(b.k==='pride')||a.len-b.len||a.s-b.s);
+  const own={},out=[],free=(d,h)=>own[+d]===undefined||own[+d]===h.i;
+  all.forEach(h=>{if(h.k!=='pride'&&own[+h.p]===undefined)own[+h.p]=h.i});
+  all.forEach(h=>{
+    const runs=[];let r=null;
+    for(let d=h.s;d<=h.e;d=addD(d,1)){if(free(d,h)){if(r)r.e=d;else runs.push(r={s:d,e:d})}else r=null}
+    if(!runs.length)return;
+    const far=x=>h.p>=x.s&&h.p<=x.e?0:Math.min(Math.abs(x.s-h.p),Math.abs(x.e-h.p));
+    const keep=h.k==='pride'?runs:[runs.sort((a,b)=>far(a)-far(b))[0]];
+    keep.forEach(x=>{for(let d=x.s;d<=x.e;d=addD(d,1))own[+d]=h.i;out.push({k:h.k,s:x.s,e:x.e,p:h.p})});
+  });
+  return schedCache[y]=out.sort((a,b)=>a.s-b.s);
+}
 function autoTheme(d=now()){
-  d=dayOf(d);const y=d.getFullYear(),all=[...instances(y-1),...instances(y),...instances(y+1)];
-  const inside=all.filter(h=>d>=h.s&&d<=h.e);
-  if(!inside.length)return 'default';
-  const peak=inside.filter(h=>+h.p===+d).sort((a,b)=>span(a)-span(b));
-  return(peak[0]||inside.sort((a,b)=>span(a)-span(b))[0]).k;
+  d=dayOf(d);const h=schedule(d.getFullYear()).find(h=>d>=h.s&&d<=h.e);
+  return h?h.k:'';
 }
 function nextHoliday(d=now()){
   d=dayOf(d);const y=d.getFullYear();let best=null;
@@ -64,14 +68,18 @@ function nextHoliday(d=now()){
 /* the current / next occurrence of a holiday, for the date labels in the picker */
 function nearest(k,d=now()){
   d=dayOf(d);const y=d.getFullYear();
-  const l=[...instances(y-1),...instances(y),...instances(y+1)].filter(h=>h.k===k&&h.e>=d).sort((a,b)=>a.s-b.s);
+  const l=schedule(y).filter(h=>h.k===k&&h.e>=d);
   return l[0]||null;
 }
 const fm=(d,o)=>d.toLocaleDateString([],o);
-function rangeLabel(k){
-  const h=nearest(k);if(!h)return'';
+function rangeText(h){
   if(+h.s===+h.e)return fm(h.s,{month:'short',day:'numeric'});
   const same=h.s.getMonth()===h.e.getMonth();
   return fm(h.s,{month:'short',day:'numeric'})+' – '+(same?h.e.getDate():fm(h.e,{month:'short',day:'numeric'}));
+}
+function rangeLabel(k){
+  const h=nearest(k);if(!h)return'';
+  /* one holiday in several pieces (Pride): "Jun 1 – 16, 21 – 30" */
+  return schedule(h.p.getFullYear()).filter(x=>x.k===k&&+x.p===+h.p&&x.e>=h.s).map((x,i)=>{const t=rangeText(x);return i?t.replace(/^\D+/,''):t}).join(', ');
 }
 

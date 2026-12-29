@@ -12,7 +12,6 @@
 .tabs button{z-index:1}
 .tabs button.on{background:transparent;border-color:transparent;box-shadow:none}
 .tabs button .ni{transition:background var(--t2) var(--ease),color var(--t1),border-color var(--t1),transform .42s var(--spring),box-shadow var(--t2)}
-html.os-mode .tabs button.on{background:var(--ac-soft);border-color:var(--ac-line)}
 html[data-fxlevel="off"] .tabs .ind{transition:none}
 .nbtn .nck{flex:none;width:17px;height:17px;border-radius:5px;background:#fff;padding:1px;object-fit:contain}
 .nbtn[hidden]{display:none}

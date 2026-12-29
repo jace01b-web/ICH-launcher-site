@@ -1,0 +1,74 @@
+/* ---------- headings: plain sentence-case type ---------- */
+.ph{margin-bottom:22px}
+.ph h2{font-size:clamp(30px,4.2vw,44px);font-weight:680;letter-spacing:-.04em}
+.ph p{color:var(--tx2)}
+.sec-h{margin:40px 0 14px}
+.sec-h h3{font-size:20px;font-weight:640}
+.sec-h h3 svg{display:none}
+.sec-h h3 i,.grp-h i,.ck-gh i{background:none;border:0;padding:0;font-size:14px;font-weight:500;color:var(--tx3)}
+.sec-h a,.qh a{height:auto;padding:4px 0;border:0;background:none;font-size:13.5px;color:var(--tx2)}
+.sec-h a:hover,.qh a:hover{background:none;color:#fff;text-decoration:underline;text-underline-offset:3px}
+.grp-h,.tg-h,.ck-gh,.kv small,.tile h4,.tp-lab,.modal .mode-status{text-transform:none!important;letter-spacing:0!important}
+.grp-h{margin:26px 0 4px;font-size:15px;font-weight:600;color:var(--tx)}
+.grp-h::after{display:none}
+.tg-h{font-size:15px;font-weight:600;color:var(--tx)}
+.tg-h span{font-size:13px;color:var(--tx3)}
+
+/* ---------- app cards ---------- */
+.grid{grid-template-columns:repeat(auto-fill,minmax(262px,1fr))}
+html[data-design="modern"] .grid{gap:max(var(--dg),8px)}
+.card,html[data-blur] .card{align-items:center;border-radius:20px;background:var(--pane);background-image:none;border:1px solid var(--line);box-shadow:none;transition:background .12s,border-color .12s}
+html[data-fxlevel] .card:hover,html[data-fxlevel] .card:focus-visible{background:var(--pane2);border-color:var(--line3);box-shadow:none;transform:none}
+html[data-fxlevel] .card:active{transform:scale(.985)}
+.hub-ic{width:54px;height:54px;border-radius:16px;font-size:14px;font-weight:700;letter-spacing:-.02em;box-shadow:none;background-image:none!important}
+html[data-fxlevel] .card:hover .hub-ic{transform:none;filter:none}
+.hub-nm{font-size:14.5px;font-weight:600;color:#fff}
+.hub-desc{font-size:12.8px;line-height:1.42;color:var(--tx3);-webkit-line-clamp:2}
+.card .tag{display:none}
+.heart,.ext{background:none;border-color:transparent}
+.heart{opacity:0}.card:hover .heart,.heart.on,.heart:focus-visible,.card:focus-within .heart{opacity:1}
+.heart.on svg{filter:none}
+@media(hover:none){.heart{opacity:1}}
+.a-card{box-shadow:none!important}
+
+/* ---------- panels: tiles, features, settings ---------- */
+.tile,.opt,.grpset,.setnav,.loadnote,html[data-blur] .setnav{background:var(--pane);background-image:none;border:1px solid var(--line);box-shadow:none}
+.tile,.opt{border-radius:20px}
+.tile:hover,.opt:hover,html[data-fxlevel] .opt:hover{background:var(--pane);border-color:var(--line);box-shadow:none;transform:none}
+.tile.hol:hover{border-color:var(--line3)}
+.tile h4{font-size:13px;font-weight:550;color:var(--tx3)}
+.tile h4 svg{display:none}
+.tile .v,.opt p,.wc span{color:var(--tx2)}
+.bar i{transition:none}#rp{transition:none}
+.opt .ic{background:none;border:0;box-shadow:none;width:26px;height:26px;margin-bottom:12px;color:#fff}
+.opt .ic svg{width:24px;height:24px;stroke-width:1.6}
+.opt h3{font-size:15px}
+.grpset{border-radius:22px;padding:20px 22px}
+.grpset h4{font-size:16px;font-weight:640}
+.setnav{border-radius:22px;padding:8px}
+.setnav .sni{background:var(--lift2);border:0;box-shadow:none;border-radius:14px;transition:transform .22s cubic-bezier(.22,1,.36,1),height .2s}
+.setnav button svg,.setnav button.on svg{background:none;border:0;box-shadow:none;color:inherit}
+.note,.kv{background:rgba(255,255,255,.04)}
+.setrow .lbl small{color:var(--tx3);font-size:12.5px}
+.segc{background:rgba(255,255,255,.06);border:0;box-shadow:none;border-radius:14px}
+.segc .segi{background:rgba(255,255,255,.17);border:0;box-shadow:none;border-radius:11px}
+.btn{border-radius:14px;box-shadow:none}
+.btn.pri:not(.launch){background:#fff;color:#0b0b0d;border:0;box-shadow:none}
+.btn.pri:not(.launch):hover{background:#dfdfe4;filter:none}
+.btn.sec,.btn.ghost{background:rgba(255,255,255,.08);border:0;color:#fff;box-shadow:none}
+.btn.sec:hover,.btn.ghost:hover{background:rgba(255,255,255,.15)}
+.tg.on{background:#fff}.tg.on i{background:#0b0b0d;box-shadow:none}
+.modal,.dd-pop,.toast,.trouble,.ob-card,html[data-blur] .modal,html[data-blur] .dd-pop,html[data-blur] .toast{background:#111116;border:1px solid var(--line2);box-shadow:var(--sh3)}
+.modal{border-radius:26px}
+.tt,html[data-fxlevel] .tt:hover{border-radius:20px;background:var(--pane);border:1px solid var(--line);box-shadow:none;transform:none}
+html[data-fxlevel] .tt:hover{border-color:var(--line3)}
+.tt.act{border-color:#fff}
+.tt .pv{height:78px;border-radius:13px;filter:none;box-shadow:none;background:linear-gradient(120deg,color-mix(in srgb,var(--ta) 62%,var(--tg1)),var(--tg1) 58%,color-mix(in srgb,var(--tb) 42%,var(--tg1)))}
+.tt .pv-o,.tt .pv-ui,.tt .pv-sw{display:none}
+.tt .pv-e{filter:none}
+.tt b{font-size:14px}.tt small{font-size:12.5px}
+.tgrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-ic{width:48px;height:48px}}
+.foot small,.tqq small{text-transform:none!important;letter-spacing:0!important;font-size:12px}
+.wk i.now{background:#fff;color:#0b0b0d}
+.tp-opt[aria-checked="true"] i{background:#fff}

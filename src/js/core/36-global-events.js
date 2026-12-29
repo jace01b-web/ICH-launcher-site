@@ -25,25 +25,6 @@ $('#stage').addEventListener('keydown',e=>{
     launch(byKey[e.target.dataset.k]);
   }
 });
-/* pointer lighting, rAF-throttled: one style write per frame, never per move.
-   3.1: the glass surfaces outside the stage — the top bar, the sidebar, the
-   settings list, the quick panels — catch the same light, so the specular
-   highlight on every piece of glass answers the pointer. Mouse and pen only:
-   a finger has no hover. */
-let hovEl=null,hovX=0,hovY=0,hovRaf=0;
-const GLOW_SEL='.card,.feat,.a-card,.hal-card,.qpanel,.tile,.grpset,.setnav,.topbar,.nav,.loadnote,.opt,.dlcard,.ck-t,.tt,.modal';
-document.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'||effects()==='off')return;
-  const c=e.target.closest&&e.target.closest(GLOW_SEL);if(!c)return;
-  hovEl=c;hovX=e.clientX;hovY=e.clientY;
-  if(hovRaf)return;
-  hovRaf=requestAnimationFrame(()=>{
-    hovRaf=0;if(!hovEl||!hovEl.isConnected)return;
-    const r=hovEl.getBoundingClientRect();
-    hovEl.style.setProperty('--mx',(hovX-r.left)+'px');
-    hovEl.style.setProperty('--my',(hovY-r.top)+'px');
-  });
-},{passive:true});
 document.addEventListener('keydown',e=>{
   const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))||e.target.isContentEditable;
   if(e.key==='Escape'){
@@ -60,6 +41,7 @@ document.addEventListener('keydown',e=>{
     if(ROOT.classList.contains('drawer')){closeDrawer();return}
     closePop();return;
   }
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'&&!V.classList.contains('show')&&!CK.on){e.preventDefault();const q=$('#q');if(q){q.focus();q.select()}return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey)return;
   if(V.classList.contains('show')||$('#qpause').classList.contains('on')||CK.on)return;
   if($$('.modal-bg.show').length)return;
@@ -77,7 +59,7 @@ addEventListener('scroll',()=>{
   if(ttRaf)return;
   ttRaf=requestAnimationFrame(()=>{ttRaf=0;tt.classList.toggle('on',scrollY>480);ROOT.classList.toggle('scrolled',scrollY>120)});
 },{passive:true});
-tt.onclick=()=>scrollTo({top:0,behavior:effects()==='off'?'instant':'smooth'});
+tt.onclick=()=>ssTo(0);
 
 /* dialog wiring */
 $('#qpResume').onclick=qpOff;
@@ -89,7 +71,6 @@ $('#stBg').onclick=e=>{if(e.target.id==='stBg')closeTabDialog()};
 $('#pbX').onclick=closePopupBlocked;
 $('#pbClose').onclick=closePopupBlocked;
 $('#pbRetry').onclick=()=>{const h=pbFor;closePopupBlocked();if(h)launch(h);else doSeparateTab()};
-$('#pbFall').onclick=()=>{const h=pbFor;closePopupBlocked();if(h)viewerOpen(h)};
 $('#pbBg').onclick=e=>{if(e.target.id==='pbBg')closePopupBlocked()};
 $('#modeX').onclick=()=>{if(!launching)closeModeModal()};
 $('#modeRetry').onclick=()=>{launching=false;launchMainFrame()};

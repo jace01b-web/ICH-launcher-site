@@ -1,0 +1,36 @@
+/* ======================================================================
+   3.7: THE DOCK LOOK
+   Black panels over the picture, white type, one tall thin clock, and the dock Halcyon has.
+
+   Rules that keep it fast on a Chromebook:
+   - nothing is blurred. A panel is one flat see-through black, which costs nothing to draw;
+   - nothing moves by itself except the background, and that stops while you scroll;
+   - shadows only on things that float (menus, dialogs, the dock), one each.
+   ====================================================================== */
+@font-face{font-family:"Inter";src:url(/*@datauri assets/fonts/inter-latin-wght-normal.woff2*/null) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Clock";src:url(/*@datauri assets/fonts/clock.woff2*/null) format("woff2");font-weight:200;font-display:swap}
+:root{
+  --sb:0px;--topbar:68px;
+  --pane:rgba(9,9,12,.8);--pane2:rgba(20,20,25,.9);--solid:#0d0d11;
+  --lift:rgba(255,255,255,.07);--lift2:rgba(255,255,255,.12);
+  --s1:#0f0f13;--s2:#17171c;--s3:#202027;--s4:#2b2b33;--s5:#363640;
+  --panel:var(--pane);--panel2:var(--pane2);--panel-hi:none;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.12);--line3:rgba(255,255,255,.2);--line4:rgba(255,255,255,.3);
+  --tx:#f6f6f8;--tx2:#cbccd3;--tx3:#a3a4ae;--tx4:#8a8b95;
+  --r1:10px;--r2:12px;--r3:18px;--r4:22px;
+  --lip:none;--lip2:none;--sh1:none;--sh2:none;--sh3:0 24px 60px rgba(0,0,0,.6);
+  --lg-gloss:none;--lg-caustic:none;--lg-edge2:0 0 #0000;--lg-float:0 24px 60px rgba(0,0,0,.6);--gl-sheen:none;--gl-edge:0 0 #0000;
+}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body{letter-spacing:-.006em}
+body::after,.bgfx::after,.feat .fi::after,.feat::after,.feat::before,.qpanel::before,.qpanel::after,.grpset::after,.setnav::after,.topbar::after,
+.tile::before,.loadnote::after,.card::before,.card::after,.hal-card::after,.hub-ic::after,.opt::after,.tt::after,.modal::before,.dd-pop::before,.grpset::before,.setnav::before{display:none!important}
+/* the plain background of a theme with no picture: fixed, painted once */
+.bgfx,.bgx{position:fixed;inset:0;height:100%}
+#deco *{filter:none}
+#deco .dc,#deco .hang{animation:none}
+.sv.on>*,.sv.on .wrap>*,.setpane.on .grpset,.tt,.tagline i,.loadnote svg,.empty2 .em2{animation:none!important}
+.sv.on .card.going{animation:cardGo .2s ease forwards!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+/* scenery holds still while you scroll */
+html.sc-stop #deco *,html.sc-stop .xm-front *{animation-play-state:paused!important}

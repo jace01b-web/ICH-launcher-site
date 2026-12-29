@@ -1,7 +1,7 @@
 {
- "v": "3.8",
- "build": "20261229101253",
+ "v": "3.9.2",
+ "build": "20261229192816",
  "notes": [
-  "The launcher now tells you when there is a newer version. One click opens it in a new about:blank tab and closes the old one."
+  "Moving to about:blank on the first click is back on for everyone. You can still turn it off in Settings."
  ]
 }

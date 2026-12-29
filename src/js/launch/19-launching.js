@@ -1,16 +1,8 @@
 /* ===================== LAUNCHING ===================== */
-/* open mode: auto (3.1 default) | tab (a separate tab) | viewer (inside the launcher)
-   Auto is the smart one. With "Open Auto in about:blank" on (the default) it
-   keeps every launch inside an about:blank page this launcher controls, so the
-   tab keeps the identity you chose — a cloak, or your own name and icon —
-   for as long as the app runs. If this launcher is already running in
-   about:blank, Auto reuses this page instead of opening another one. With
-   the switch off, Auto behaves exactly like Separate tab. An explicitly saved
-   Separate tab or In the launcher is never changed. */
-const OPENMODES=[['auto','Auto'],['tab','Separate tab'],['viewer','In the launcher']];
-function openMode(){const m=store.get('open','tab');return(m==='viewer'||m==='auto')?m:'tab'}
-const autoBlankOn=()=>store.get('autoBlank',true)!==false;
-function pushRecent(h){store.set('opens',store.get('opens',0)+1);store.set('rec',[h.key,...rec().filter(x=>x!==h.key)].slice(0,8))}
+/* Everything opens in its own about:blank tab, with the app in a frame that fills it, so the tab keeps the identity you
+   chose (a cloak, or your own name and icon) the whole time. The only exceptions are sites that refuse to be shown
+   inside another page (willRefuse): those can only work as the tab itself. */
+function pushRecent(h){const ra=store.get('recAt',{})||{};ra[h.key]=Date.now();store.set('recAt',ra);store.set('opens',store.get('opens',0)+1);store.set('rec',[h.key,...rec().filter(x=>x!==h.key)].slice(0,8))}
 
 /* The identity a launched tab shows: the selected cloak when Cloak is on,
    otherwise the launcher's own (your tab name and icon). One source, used by
@@ -121,17 +113,21 @@ function tabFrame(win,h,o){
    the user is told and offered a retry and an in-launcher fallback, and this
    tab is never closed or navigated anywhere.
 
-   opt.embed  keep a plain site inside the about:blank page as a frame
-              (Auto) instead of sending the tab to the site's own address
    opt.ready  wait for the launcher's boot to finish before loading anything.
               The window itself is still created first, synchronously, inside
               the click — that is what keeps it from being blocked as a popup. */
+/* The starting screen, put in without touching the tab's address, so it stays about:blank while the app runs */
+function splashInto(win,name){
+  const d=win.document;
+  if(d.readyState!=='complete'){d.open();d.write(SPLASH(name));d.close();return}      /* Firefox is still setting the empty page up */
+  d.replaceChild(d.importNode(new DOMParser().parseFromString(SPLASH(name),'text/html').documentElement,true),d.documentElement);
+}
 async function openInTab(h,opt){
   opt=opt||{};
   const direct=!needsText(h);
   const win=openBlank();                       // must happen straight from the click
   if(!win){popupBlocked(h);return null}
-  try{win.document.open();win.document.write(SPLASH(h.name));win.document.close()}catch(_){}
+  try{splashInto(win,h.name)}catch(_){}
   stampIdentity(win);
   armTrouble(h);
   cloakAfterLaunch();
@@ -140,7 +136,7 @@ async function openInTab(h,opt){
     /* a site known to refuse framing can only ever work as the tab itself */
     /* 3.3.3: with a cloak on, Separate tab frames the site too, so the tab
        keeps the cloak's name and icon instead of becoming the app's own */
-    if((opt.embed||cloakOn())&&!willRefuse(h)){
+    if(!willRefuse(h)){
       await new Promise(r=>setTimeout(r,Math.min(loadDelay(),2500)));
       if(win.closed)return win;
       try{tabFrame(win,h,{src:h.url})}catch(_){try{win.location.replace(h.url)}catch(e){}}
@@ -170,40 +166,17 @@ async function openInTab(h,opt){
   }
   return win;
 }
-/* ---- Auto ----
-   1 · already running in about:blank? Then this page is the destination: the
-       app opens in the launcher's own viewer, and no second blank tab is made.
-   2 · otherwise the about:blank tab is created synchronously, inside the
-       click (a popup created after an await is blocked), and the app is only
-       loaded into it once the launcher's boot has finished.
-   3 · a second click on the same app while it is still starting is the same
-       launch, not another tab. */
-const autoLock={};
-function autoOpen(h){
-  if(!autoBlankOn()){openInTab(h,{ready:true});return}
-  if(inBlank()){viewerOpen(h);return}
-  const k=h.key||h.url,t=Date.now();
-  if(autoLock[k]&&t-autoLock[k]<1600)return;
-  autoLock[k]=t;
-  openInTab(h,{embed:true,ready:true});
-}
+/* a second click on the same app while it is still starting is the same launch, not another tab */
+const openLock={};
 function launch(h){
   if(!h)return;
   if(h.main){mainFlow();return}
   if(!h.url){toast(h.name+' has no link yet.','err');return}
-  pushRecent(h);
-  const m=openMode();
-  if(m==='viewer')viewerOpen(h);else if(m==='auto')autoOpen(h);else openInTab(h);
+  const k=h.key||h.url,t=Date.now();if(openLock[k]&&t-openLock[k]<1200)return;openLock[k]=t;
+  pushRecent(h);openInTab(h,{ready:true});
   if(at==='home')fillHomeDynamic();
 }
-/* the little ↗ on a card always means "a new tab", whatever the open mode is */
-function launchExternal(h){
-  if(!h)return;
-  if(h.main){pushRecent(MAIN_ITEM);openMainInTab();if(at==='home')fillHomeDynamic();return}
-  if(!h.url){toast(h.name+' has no link yet.','err');return}
-  pushRecent(h);openTab(h);
-  if(at==='home')fillHomeDynamic();
-}
+const launchExternal=launch;
 /* plain new tab, no delay, used by the card's ↗ and the viewer's "New tab" */
 /* A plain new tab with no link back to this one. window.open(url,'_blank',
    'noopener') always returns null — that is what the spec says it must do —
@@ -225,7 +198,7 @@ function openTab(h){
     if(cloakOn()&&!willRefuse(h)){
       const win=openBlank();
       if(!win){popupBlocked(h);return}
-      try{win.document.open();win.document.write(SPLASH(h.name));win.document.close()}catch(_){}
+      try{splashInto(win,h.name)}catch(_){}
       stampIdentity(win);
       try{tabFrame(win,h,{src:h.url})}catch(_){try{win.location.replace(h.url)}catch(e){}}
       cloakAfterLaunch();
@@ -236,7 +209,7 @@ function openTab(h){
   }
   const win=openBlank();
   if(!win){popupBlocked(h);return}
-  try{win.document.open();win.document.write(SPLASH(h.name));win.document.close()}catch(_){}
+  try{splashInto(win,h.name)}catch(_){}
   stampIdentity(win);
   cloakAfterLaunch();
   const pg=rlProgress(h.name);
@@ -244,7 +217,7 @@ function openTab(h){
     pg.done();if(win.closed)return;
     if(h.repo&&h.repo.live){rlWatch(h,tabFrame(win,h,{srcdoc:text}));return}      // stays in a frame, so an update can be swapped in
     const g=cloakGuard();
-    win.document.open();win.document.write(g?rlInject(text,g):text);win.document.close();stampIdentity(win,h.name);
+    writeInto(win,g?rlInject(text,g):text);setTimeout(()=>stampIdentity(win,h.name),30);
   }).catch(()=>{pg.done();try{win.close()}catch(_){}toast('Failed to load '+h.name,'err')});
 }
 /* ---- popup blocked: say so plainly, offer a retry and a fallback ---- */
@@ -253,7 +226,6 @@ function popupBlocked(h){
   pbFor=h||null;
   const bg=$('#pbBg');if(!bg)return;
   $('#pbName').textContent=h?h.name:'the launcher';
-  $('#pbFall').hidden=!h||!!h.main;
   modalShow(bg);
   const r=$('#pbRetry');if(r)setTimeout(()=>{try{r.focus({preventScroll:true})}catch(_){}},40);
   toast('Popup blocked — allow popups for this site','err');
@@ -290,13 +262,13 @@ function showTrouble(h){
   hideTrouble();
   const e=document.createElement('div');e.className='trouble';e.setAttribute('role','status');
   e.innerHTML='<span class="te">'+svgi('alert')+'</span>'
-   +'<div class="tx"><b>Didn’t load?</b><small>If '+esc(h.name)+' didn’t open in the new tab, try it inside the launcher instead.</small></div>'
-   +'<button class="btn pri sm" type="button" id="trIf">Open here</button>'
+   +'<div class="tx"><b>Didn’t load?</b><small>If '+esc(h.name)+' didn’t open, close that tab and try again.</small></div>'
+   +'<button class="btn pri sm" type="button" id="trIf">Try again</button>'
    +'<button class="tclose" type="button" id="trX" aria-label="Dismiss">'+svgi('x')+'</button>';
   document.body.appendChild(e);trEl=e;
   requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('in')));
   e.querySelector('#trX').onclick=hideTrouble;
-  e.querySelector('#trIf').onclick=()=>{hideTrouble();if(h.main)launchMainFrame();else viewerOpen(h)};
-  trT=setTimeout(hideTrouble,25000);
+  e.querySelector('#trIf').onclick=()=>{hideTrouble();launch(h)};
+  trT=setTimeout(hideTrouble,10000);
 }
 

@@ -1,0 +1,79 @@
+.h4-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.h4-row:not(:has(>:not([hidden]))){display:none}
+.h3-hol,.xm-gift,.ny-boom{height:36px;padding:0 15px;border-radius:18px;font-size:13px;font-weight:600;box-shadow:none}
+.h3-hol{background:rgba(9,9,12,.72);border:1px solid var(--line2);color:#fff}
+.ny-boom{background:#fff;border:0;color:#0b0b0d}
+html.has-scene .h4-side{text-shadow:0 1px 14px rgba(5,3,16,.55)}
+html.has-scene .h4-row{text-shadow:none}
+.sc-veil{background:linear-gradient(180deg,rgba(6,5,12,.3),rgba(6,5,12,.12) 40%,rgba(6,5,12,.5))}
+html[data-theme="valentine"] .sc-veil{background:linear-gradient(180deg,rgba(60,6,32,.6),rgba(60,6,32,.44) 45%,rgba(40,6,24,.66))}
+.sc-veil::after{background:rgba(6,6,9,.74);transition:none}
+
+/* ---------- Sukis Chat Hub ---------- */
+.feat,html[data-blur] .feat{
+  grid-template-columns:auto minmax(0,1fr) auto;gap:26px;padding:26px 28px;border-radius:28px;
+  background:var(--pane);border:1px solid var(--line2);box-shadow:none;
+}
+.feat .fi{width:92px;height:92px}
+.feat .fi svg{border-radius:50%;box-shadow:0 0 0 1px var(--line2)}
+.feat .tagline{display:none}
+.feat h3{font-size:clamp(24px,2.7vw,33px);font-weight:680;letter-spacing:-.035em;margin:0}
+.feat p{margin-top:6px;max-width:58ch;font-size:14.5px;line-height:1.5;color:var(--tx2)}
+.feat .chips{gap:6px 18px;margin-top:13px}
+.feat .chips span{padding:0;background:none;border:0;font-size:13px;color:var(--tx2)}
+.feat .chips span svg{width:15px;height:15px;color:#fff}
+.feat .fa{min-width:222px;gap:9px}
+.feat .btn.pri.launch,.hal-go{height:52px;border-radius:26px;font-size:15px;font-weight:650;box-shadow:none}
+.feat .btn.pri.launch{background:var(--ac);color:var(--ac-ink)}
+.feat .btn.pri.launch:hover{background:color-mix(in srgb,var(--ac) 86%,#fff);filter:none}
+html[data-fxlevel="full"] .feat .btn.pri:hover svg{transform:none}
+.fnote{display:none}
+.dlcard{height:44px;padding:0 14px;justify-content:center;border-radius:22px;background:none;border:1px solid var(--line2);box-shadow:none}
+.dlcard:hover{background:var(--lift)}
+.dli{width:18px;height:18px;background:none;border:0;color:#fff}
+.dlt b{font-size:13.5px;font-weight:550}
+.dlt small,.dlgo{display:none}
+
+/* ---------- Halcyon ---------- */
+#s-home .wrap>.hal-card{margin-top:12px}
+.hal-card,html[data-fxlevel] .hal-card:hover{border-radius:28px;min-height:236px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);box-shadow:none;border-color:var(--line2);background:#050506;transform:none}
+html[data-fxlevel] .hal-card:hover{border-color:var(--line4)}
+.hal-main{padding:26px 0 26px 28px}
+.hal-head img{width:60px;height:60px;border-radius:18px}
+.hal-title{font-size:clamp(24px,2.7vw,33px);font-weight:680;letter-spacing:-.035em}
+.hal-title span{border-radius:20px}
+.hal-desc{margin-top:14px;font-size:14.5px;line-height:1.5}
+.hal-cta{margin-top:18px}
+.hal-go{height:44px;font-size:14px;border-radius:22px}
+.hal-shot img{object-position:50% 34%}
+
+/* ---------- recent and favorites: shown once there is something in them ---------- */
+.quick{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.qpanel[hidden]{display:none}
+.quick:not(:has(>.qpanel:not([hidden]))){display:none}
+.qpanel{flex:1 1 380px;padding:16px 18px;border-radius:22px;background:var(--pane);background-image:none;border:1px solid var(--line);box-shadow:none}
+.qh h3{font-size:14px;font-weight:600}
+.qpanel .miniList{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:2px}
+.mini{padding:7px;font-size:13px;color:var(--tx)}
+.mini:hover,html[data-fxlevel="full"] .mini:hover{background:var(--lift);border-color:transparent;transform:none}
+.mini .hub-ic{width:34px;height:34px;border-radius:10px;font-size:10px}
+
+@media(max-width:900px){
+  .feat,html[data-blur] .feat{grid-template-columns:auto minmax(0,1fr);gap:18px}
+  .feat .fa{grid-column:1/-1;flex-direction:row}.feat .fa>*{flex:1}
+  .feat .fi{width:64px;height:64px}
+  .hal-card,html[data-fxlevel] .hal-card:hover{grid-template-columns:1fr}
+  .hal-main{padding:20px 22px 24px}
+  .hal-shot{aspect-ratio:21/9}
+}
+@media(max-width:620px){
+  .hero4{flex-direction:column;align-items:flex-start;gap:16px}
+  .h4-time{font-size:min(39vw,190px)}
+  .feat,html[data-blur] .feat{grid-template-columns:auto minmax(0,1fr);padding:20px;border-radius:24px}
+  .feat .fi{width:52px;height:52px;align-self:center}
+  .feat .fb{display:contents}.feat h3{align-self:center;font-size:23px}
+  .feat p,.feat .chips{grid-column:1/-1;margin-top:0}
+  .feat .fa{flex-direction:column}.feat .fa>*{flex:none}
+  .hal-card{border-radius:24px}
+}
+.dlcard{display:flex;align-items:center;gap:9px}.dlcard .dlt{flex:none;min-width:0}.dlcard .dli{flex:none;position:relative}

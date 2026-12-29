@@ -1,0 +1,112 @@
+/* ---------- the clock ----------
+   Halcyon's clock: tall thin digits with a gradient, in the colors of the theme that is on. */
+:root{--nc-a:color-mix(in srgb,var(--a) 20%,#fff);--nc-b:color-mix(in srgb,var(--a) 86%,#fff);--nc-glow:color-mix(in srgb,var(--a) 34%,transparent)}
+.hero4{display:flex;align-items:flex-end;gap:clamp(24px,3.4vw,46px);padding:clamp(14px,3.4vh,34px) 0 clamp(22px,4vh,36px)}
+.h4-clock{flex:none;display:flex;flex-direction:column;align-items:center}
+#greetDate{font-size:17px;font-weight:600;letter-spacing:.01em;color:var(--nc-a);text-shadow:0 1px 12px rgba(5,3,16,.6)}
+.h4-time{display:block;margin:4px 0 0;border-radius:16px;font-family:"Clock","Arial Narrow",sans-serif;font-weight:200;font-size:clamp(112px,14.5vw,190px);line-height:1;letter-spacing:.004em}
+#heroT{display:flex;align-items:center;height:.98em;filter:drop-shadow(0 6px 22px rgba(5,3,16,.45)) drop-shadow(0 0 16px var(--nc-glow))}
+.nc-d{display:block;transform:scaleY(1.12);background:linear-gradient(180deg,var(--nc-a) 16%,var(--nc-b) 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:not([data-fxlevel="off"]) .nc-in{animation:ncIn .6s cubic-bezier(.22,1,.36,1)}
+@keyframes ncIn{from{opacity:0;transform:translateY(.26em) scaleY(1.12)}}
+.nc-colon{display:flex;flex-direction:column;justify-content:center;gap:.25em;margin:0 .075em}
+.nc-colon i{width:.07em;height:.07em;border-radius:50%;background:var(--nc-a)}.nc-colon i+i{background:var(--nc-b)}
+.h4-info{white-space:nowrap;margin-top:12px;padding:6px 15px;border-radius:99px;font-size:14px;font-weight:570;color:#fff;background:rgba(10,10,16,.5);border:1px solid rgba(255,255,255,.12)}
+
+.h4-side{min-width:0;padding-bottom:1px}.h4-side .h4-row{margin:0}
+
+/* ---------- pictures of apps ---------- */
+.po{display:block;flex:none;background:#12131b center/cover no-repeat}
+.po-hub,.po-no{display:grid;place-items:center;background-color:#15161f}
+.po-hub{background:linear-gradient(150deg,color-mix(in srgb,var(--a) 88%,#fff),color-mix(in srgb,var(--a) 72%,#1a0f2a) 52%,color-mix(in srgb,var(--a) 30%,#120c20))}.hub-eyes{fill:color-mix(in srgb,var(--a) 34%,#140a18)}
+.po-hub svg{width:100%;height:100%;stroke:none!important}.po-hub svg *{stroke:none!important}.po-no{color:#fff;background-color:rgba(255,255,255,.07)}
+.cv{position:relative;display:block;overflow:hidden;border-radius:15px;aspect-ratio:16/10;transform:translateZ(0)}
+.cv .po{position:absolute;inset:0}.cv .po-no svg.gi{width:38px;height:38px}
+.cv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.cv-go{position:absolute;z-index:1;right:10px;bottom:10px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#0b0b0d;opacity:0;transform:scale(.7)}
+.cv-go svg.gi{width:17px!important;height:17px!important}
+:is(.card,.jump):is(:hover,:focus-visible) .cv-go{opacity:1;transform:none}
+
+.covers,.jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card.cover,html[data-blur] .card.cover,.jump{display:block;padding:8px 8px 14px;text-align:left;border-radius:22px;background:var(--glass);border:1px solid var(--rim);color:#fff;overflow:visible}
+html[data-fxlevel] .card.cover:is(:hover,:focus-visible),.jump:hover{background:var(--glass2);border-color:var(--line4)}
+.card.cover .nm{padding:12px 8px 0}
+.card.cover .hub-nm{font-size:16px;font-weight:650;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.cover .hub-desc{margin-top:3px;font-size:13.2px;line-height:1.4;color:#b3b4c0;-webkit-line-clamp:2;min-height:2.8em;overflow:hidden}
+.card.cover .heart{z-index:2;top:15px;right:15px;width:36px;height:36px;color:#fff;background:rgba(8,8,12,.66)}
+
+/* ---------- Home: jump back in, favorites ---------- */
+.quick{display:block;margin-top:34px}
+.qpanel,.qpanel:hover{padding:0;background:none;border:0}.qpanel+.qpanel{margin-top:30px}
+.qh{margin-bottom:14px;min-height:28px}.qh h3{font-size:23px;font-weight:670;letter-spacing:-.035em}.qh h3 svg{display:none}
+.jp-t{display:block;min-width:0}
+.jump .jp-t{padding:12px 8px 0}
+.jp-t b,.jp-t small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jump b{font-size:16px;font-weight:650;letter-spacing:-.025em}.jump small{margin-top:2px;font-size:13.2px;font-weight:500;color:#b3b4c0}
+.favrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.favr{display:flex;align-items:center;gap:13px;padding:8px 14px 8px 8px;text-align:left;border-radius:18px;background:var(--glass);border:1px solid var(--rim);color:#fff}
+.favr .po{width:70px;height:46px;border-radius:11px}.favr .jp-t{flex:1}
+.favr .po-no svg.gi{width:20px;height:20px}
+.favr b{font-size:14.6px;font-weight:620;letter-spacing:-.015em}.favr small{margin-top:1px;font-size:12.6px;color:#b3b4c0}
+.favr>.gi{color:var(--tx3)}.favr:hover{background:var(--glass2);border-color:var(--line4)}
+
+/* ---------- hubs, links and proxies: no picture, so the name does the work ---------- */
+#libGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;align-items:stretch}
+#libGrid .grp-h{margin:26px 0 0}#libGrid .grp-h:first-child{margin-top:4px}
+.card:not(.cover),html[data-blur] .card:not(.cover){position:relative;display:block;min-height:112px;padding:18px 44px 18px 20px;border-radius:20px}
+.card:not(.cover) .hub-nm{font-size:16.5px;font-weight:650;letter-spacing:-.03em}
+.card:not(.cover) .hub-desc{margin-top:5px;font-size:13.4px;line-height:1.42;-webkit-line-clamp:3}
+.card:not(.cover)>.heart{top:12px;right:12px}
+.card:not(.cover)>.ext{top:auto;right:12px;bottom:12px}
+.covers.px{grid-template-columns:repeat(3,minmax(0,1fr))}.covers.px .hub-nm{font-size:19px}.covers.px .hub-desc{min-height:0}
+.grid.more{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+html[data-layout="list"] #libGrid{grid-template-columns:minmax(0,1fr);gap:8px!important}html[data-layout="list"] #libGrid .card{min-height:0}
+html[data-layout="tiles"] #libGrid{grid-template-columns:repeat(5,minmax(0,1fr))}html[data-layout="tiles"] #libGrid .card{min-height:0}
+
+@media(max-width:1000px){.covers,.jumps,.favrs,#libGrid,.grid.more{grid-template-columns:repeat(2,minmax(0,1fr))}.covers.px{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .hero4{flex-direction:column;align-items:flex-start;gap:20px}.h4-side{padding:0}
+  .covers,.jumps,#libGrid{gap:9px!important}.favrs,.grid.more{grid-template-columns:minmax(0,1fr)}
+  .card.cover,html[data-blur] .card.cover,.jump{padding:6px 6px 11px;border-radius:19px}.card.cover .hub-nm,.jump b{font-size:14.5px}.card.cover .hub-desc{-webkit-line-clamp:1;min-height:0;font-size:12.6px}.card.cover .nm,.jump .jp-t{padding:9px 6px 0}
+  .cv-go{display:none}
+}
+
+/* ---------- motion for all of it ---------- */
+html:not([data-fxlevel="off"]) .cv-go{transition:opacity .22s,transform .5s var(--glide)}
+@media(hover:hover) and (pointer:fine){
+  html:not([data-fxlevel="off"]) .cv .po{transition:transform .8s var(--glide)}
+  html:not([data-fxlevel="off"]) :is(.card.cover,.jump):hover .cv .po{transform:scale(1.07)}
+  html:not([data-fxlevel="off"]) .card:not(.cover){transition:transform .45s var(--glide),background-color .16s,border-color .16s}
+  html[data-fxlevel]:not([data-fxlevel="off"]) :is(.card,.jump):hover:not(:active){transform:translate3d(0,-4px,0)}
+}
+/* ---------- click effect ---------- */
+.ce{position:fixed;left:0;top:0;width:0;height:0;z-index:2147483000;pointer-events:none}
+.ce i{position:absolute;opacity:0}
+.ce-r{left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--nc-a);background:radial-gradient(circle,color-mix(in srgb,var(--a) 34%,transparent),transparent 70%)}
+.ce-s{left:-5px;top:-1.25px;width:12px;height:3.5px;border-radius:2px;background:var(--nc-a)}
+
+/* ---------- odds and ends ---------- */
+/* the scroll bar's place is always kept, so nothing centered jumps sideways between long and short pages */
+html{overflow:hidden scroll}html body{overflow:visible}
+/* clicking around never selects text. Boxes you type in still can */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+/* no bar at the top: only the buttons float, over a soft shade */
+.topbar,html.scrolled .topbar,html[data-blur] .topbar{border:0;box-shadow:none;background:linear-gradient(180deg,rgba(6,6,9,.7),rgba(6,6,9,.4) 50%,transparent)}
+.search,.abtn,.holchip,.hm-btn{background:rgba(12,12,17,.88)}
+/* the name floats as a pill too, once there is something behind it */
+.tb-brand{margin-left:-5px;padding:3px 16px 3px 5px;height:42px;border-radius:21px;border:1px solid transparent;transition:background-color .3s,border-color .3s}
+html.scrolled .tb-brand{background:rgba(12,12,17,.88);border-color:var(--line2)}
+@media(max-width:900px){.tb-brand{padding:3px}}
+/* the tabs in Games stay in reach: they stick under the top buttons, and nothing on the page may nudge the scroll */
+html{overflow-anchor:none}
+@media(min-width:901px){
+  #s-lib .ctrl{position:sticky;top:calc(var(--topbar) + 4px);z-index:20}
+  html.scrolled #s-lib .ctrl :is(.search,.segc,.dd-t){background:#15151d}
+}
+@media(min-width:901px){
+  /* a soft shade so the cards fade out before they reach the tabs. Only while the tabs are stuck */
+  #s-lib .ctrl::before{content:"";position:absolute;z-index:-1;left:-50vw;right:-50vw;top:-90px;bottom:-26px;pointer-events:none;opacity:0;transition:opacity .3s;background:linear-gradient(180deg,rgba(12,8,16,.97) 72%,rgba(12,8,16,.7) 86%,transparent)}
+  html.scrolled #s-lib .ctrl::before{opacity:1}
+}

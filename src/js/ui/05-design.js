@@ -83,8 +83,8 @@ const isModern=()=>true;
   if(store.get('mig4theme',false)===true)return;
   const t=store.get('theme',null);
   let hw=null;try{hw=localStorage.getItem('ich.hwTheme')}catch(_){}
-  if(t==='auto'){store.set('autoHoliday',true);store.set('theme','default')}
-  else if(t===null&&hw==='0'){store.set('theme','default')}
+  if(t==='auto'){store.set('autoHoliday',true);store.set('theme','sakura')}
+  else if(t===null&&hw==='0'){store.set('theme','sakura')}
   store.set('mig4theme',true);
 })();
 /* 3.2: holiday themes ON and "Open apps in" = Separate tab for everyone,
@@ -101,6 +101,32 @@ const isModern=()=>true;
   store.set('delay',0);
   if(store.get('theme',null)==='default')store.set('theme','sakura');
   store.set('mig6',true);
+})();
+/* 3.7: Midnight became Rain. Sunset, Aurora, Neon City and Lunar New Year are gone; anyone on one of
+   them gets the default theme. Desktop mode is gone too, so its settings are cleared. */
+(function migrate7(){
+  if(store.get('mig7',false)===true)return;
+  const t=store.get('theme',null);
+  if(t==='default')store.set('theme','rain');
+  else if(['sunset','aurora','neon','lunar','eid','cinco'].includes(t))store.set('theme','sakura');
+  if(store.get('setCat',null)==='desktop')store.set('setCat','themes');
+  ['os','osSkin','osWall'].forEach(k=>{try{localStorage.removeItem('ichl.'+k)}catch(_){}});
+  store.set('mig7',true);
+})();
+/* 3.7: Ocean for everyone and holiday themes off, overwriting whatever was saved, together with the saved
+   background quality (it was measured on the old, heavier version). Runs once; later changes stick. */
+(function migrate8(){
+  if(store.get('mig8',false)===true)return;
+  store.set('theme','ocean');store.set('autoHoliday',false);
+  ['bgq','bgq.auto','bgq.video','accent','look.blur','dateOv'].forEach(k=>{try{localStorage.removeItem('ichl.'+k)}catch(_){}});
+  store.set('mig8',true);
+})();
+/* ---- 3.9.2: moving to about:blank goes back on, once, for everybody ----
+   Some browsers had it saved as off from long ago, and then clicking the launcher just did nothing. Turning it off
+   after this sticks. */
+(function migrate9(){
+  if(store.get('v9.blankOn',false))return;
+  store.set('v9.blankOn',true);store.set('blankOnClick',true);
 })();
 /* matchMedia is cheap and this runs before `reduce` is defined further down */
 function reduceEarly(){

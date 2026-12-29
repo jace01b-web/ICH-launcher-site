@@ -8,20 +8,13 @@
   renderTopbar();
   const h=(location.hash||'').slice(1);
   go(ORD.includes(h)?h:(ORD.includes(store.get('startTab','home'))?store.get('startTab','home'):'home'));
-  /* an invite link opens the Chat Hub right away, inside the launcher (no pop-up to be blocked) */
-  if(PENDING_INVITE)setTimeout(()=>{try{pushRecent(MAIN_ITEM);launchMainFrame()}catch(_){}},400);
+  /* an invite link opens the Chat Hub right away. If the browser blocks the tab, the dialog's Try again opens it */
+  if(PENDING_INVITE)setTimeout(()=>{try{pushRecent(MAIN_ITEM);openMainInTab(true)}catch(_){}},400);
   badge();
-  applyOS();
-  /* Measure the document before the first background paint, then keep
-     watching it. The boot screen is still up at this point, so the page is
-     already laid out and scrollHeight is real rather than a guess. */
-  pageSync(true);
-  dotSync(true);
-  pageWatch();
   tcSync();
   const k=$('#qpKey');if(k)k.textContent=keyLabel(pauseKey());
-  const ql=$('#qpLogo');if(ql)ql.innerHTML=ichMark({label:'ICH'});
-  const bi=$('#bootImg');if(bi&&!bi.firstChild)bi.innerHTML=ichMark({label:'ICH'});
+  const ql=$('#qpLogo');if(ql)ql.innerHTML=ichMark({label:'Sukis Chat Hub'});
+  const bi=$('#bootImg');if(bi&&!bi.firstChild)bi.innerHTML=ichMark({label:'Sukis Chat Hub'});
   const bootEl=$('#boot');
   if(bootEl){
     const t0=performance.now(),bar=$('.bbar i',bootEl),msg=$('#bootMsg');

@@ -25,7 +25,5 @@ function setStatusSt(kind,msg){
   box.classList.add('busy');st.classList.toggle('err',kind==='err');
   $('#stStatusTxt').textContent=msg;$('#stRetry').hidden=kind!=='err';
 }
-/* kept so desktop mode's power buttons keep working */
-function abDone(){try{sessionStorage.setItem('ichl.autoDone','1')}catch(_){}}
 function abBlocked(){popupBlocked(null)}
 

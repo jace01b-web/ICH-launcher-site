@@ -9,7 +9,12 @@ const autoPause=()=>store.get('hide',true)!==false;
 /* 3.3.2: the one "hide it now" action behind the top-bar and sidebar buttons.
    Cloak mode: your cloak site, framed over the launcher (the same as K).
    Normal mode: Quick Pause, as before. */
-function quickHide(why){if(cloakOn())cloakOpen(why||'button');else qpOn(why||'button')}
+function quickHide(why){
+  /* the first time it is done with the button, say how to get back before the screen is covered */
+  if(why==='button'&&store.get('hideTip',false)!==true){
+    store.set('hideTip',true);toast('Press '+keyLabel(pauseKey())+' or Esc to come back');setTimeout(()=>quickHide('button'),1700);return;
+  }
+  if(cloakOn())cloakOpen(why||'button');else qpOn(why||'button')}
 let qpWhy='',qpRebind=false,qpClockT=0,qpReturn=null,qpT=0;
 /* ---- what is covering the launcher, in one place ----
    The viewer, Quick Pause, the cloak screen and the full-screen hub all sit
@@ -28,8 +33,7 @@ function coverSync(){
   const cov=(V.classList.contains('show')&&!V.classList.contains('closing'))||qpShown()||CK.on||ROOT.classList.contains('app-open');
   ROOT.classList.toggle('covered',cov);
   if(!cov){
-    try{if(DOTS.due){DOTS.due=false;dotSync()}}catch(_){}
-    try{fxWake()}catch(_){}try{dfxWake()}catch(_){}
+    try{fxWake()}catch(_){}
   }
 }
 /* Quick Pause, 3.1: the screen fades in and the mark, the title and the
@@ -81,12 +85,26 @@ function awayBack(){
   if(qpWhy==='away')qpOff();
   else if(CK.on&&CK.why==='away')cloakClose();
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)awayCover();else awayBack()});
+/* 3.7: being visible again is not the same as being back. Another window moving off this one, or the
+   overview screen on a Chromebook, makes the tab visible while you are still somewhere else, and that used
+   to take the cover down. It now also waits for the tab to have focus. */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)awayCover();
+  else setTimeout(()=>{if(document.hasFocus())awayBack()},60);
+});
 addEventListener('blur',()=>{
   if(!autoPause())return;
   setTimeout(()=>{if(!document.hasFocus())awayCover()},0);
 });
 addEventListener('focus',awayBack);
+/* 3.7: while you are inside an app the launcher is showing, the app has the focus, so the launcher gets no
+   blur event when you leave the window. This looks for itself, and acts only when the answer changes. */
+let awayFoc=document.hasFocus();
+setInterval(()=>{
+  const f=document.hasFocus();if(f===awayFoc)return;
+  awayFoc=f;
+  if(f)awayBack();else awayCover();
+},250);
 /* ---- the shortcut ----
    Normal mode: K toggles Quick Pause, exactly as before.
    Cloak mode:  K shows your cloak site over the launcher, and K again (or

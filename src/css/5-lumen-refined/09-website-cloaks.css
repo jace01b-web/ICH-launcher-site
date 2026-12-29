@@ -15,6 +15,8 @@
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 #cloakv[hidden]{display:none}
+/* put away but still drawn, so it is there the instant it is needed */
+#cloakv.idle{opacity:0;transform:none;transition:none;pointer-events:none}
 #cloakv.in{opacity:1;transform:none}
 #cloakv.now{transition:none}
 #cloakv.out{opacity:0;transform:scale(1.006);transition:opacity .22s ease,transform .26s var(--ease)}

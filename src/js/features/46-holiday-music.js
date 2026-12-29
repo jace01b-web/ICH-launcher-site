@@ -64,13 +64,6 @@ const HM_CDN=[
 const HM_BASES=HM_FILE?[HM_LOCAL,...HM_CDN]:[...HM_CDN,HM_LOCAL];
 const HM_LOAD_TO=10000;   /* a mirror that hasn't started sending the song in 10 s counts as failed */
 const HM_XF=4,HM_SKIP=1.2,HM_PREP=30;      /* cross-fade, skip fade, seconds before the end to preload the next song */
-Object.assign(PATHS,{
-  hmPrev:'M18 6.5 10 12l8 5.5ZM6.5 6.5v11',
-  hmNext:'M6 6.5 14 12l-8 5.5ZM17.5 6.5v11',
-  hmShuf:'M4 7.5h3c4.8 0 5.2 9 10 9h3m0 0-2.4-2.4M20 16.5l-2.4 2.4M4 16.5h3c1.7 0 2.7-1.1 3.6-2.6M20 7.5h-3c-1.7 0-2.7 1.1-3.6 2.6M20 7.5l-2.4-2.4M20 7.5l-2.4 2.4',
-  hmVol:'M4.5 9.5h3l4-3.5v12l-4-3.5h-3ZM15 9.3a4 4 0 0 1 0 5.4M17.6 6.9a7.4 7.4 0 0 1 0 10.2',
-  hmMute:'M4.5 9.5h3l4-3.5v12l-4-3.5h-3ZM15.5 9.5l5 5m0-5-5 5'
-});
 
 const hmPref=()=>{const v=store.get('music.on',null);return v===true?true:v===false?false:null};
 const hmVolPref=()=>{const v=+store.get('music.vol',60);return isFinite(v)?Math.max(0,Math.min(100,v)):60};

@@ -1,0 +1,71 @@
+/* ---------- top bar ---------- */
+.shell{grid-template-columns:minmax(0,1fr)}
+.nav,.navscrim{display:none!important}
+.stage{padding-top:0;padding-bottom:calc(112px + var(--safeB))}
+.wrap{max-width:1200px}
+#s-lib,#s-px,#s-favs,#s-set{padding-top:26px}
+.topbar,html[data-blur] .topbar{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px) minmax(0,1fr);gap:16px;border:0;box-shadow:none;
+  background:linear-gradient(180deg,rgba(6,6,9,.62),transparent);
+  padding-left:max(clamp(16px,2.4vw,30px),calc((100vw - 1200px)/2));padding-right:max(clamp(16px,2.4vw,30px),calc((100vw - 1200px)/2));
+}
+.tspace{display:none}
+.tb-brand{justify-self:start;display:flex;align-items:center;gap:11px;min-width:0;font-size:15px;font-weight:650;letter-spacing:-.02em;color:#fff;border-radius:12px}
+.tb-brand svg{width:34px;height:34px;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--line2)}
+.tb-brand b{font-weight:inherit;white-space:nowrap}
+.sbar{max-width:none;width:100%}
+.search{height:42px;border-radius:21px;background:rgba(9,9,12,.72);border:1px solid var(--line2);box-shadow:none;font-size:14px}
+.search:hover{background:rgba(20,20,25,.86)}
+.search:focus{background:#101014;border-color:var(--line4);box-shadow:none}
+.sbar kbd{border-radius:7px;font-family:inherit;font-size:11px}
+.sres{background:#111116;border-radius:20px;box-shadow:var(--sh3);animation:none!important}
+.sres .row{animation:none!important}
+.sres .row.sel{background:var(--lift);border-color:transparent}
+.sres .row.sel::before{display:none}
+.sres-h{text-transform:none;letter-spacing:0;font-size:12px;font-weight:550}
+.sres .row .ty,.ty.t-apps,.ty.t-hubs,.ty.t-links,.ty.t-proxies{color:var(--tx3);background:none;border-color:transparent!important;letter-spacing:0;text-transform:none;font-size:12px;font-weight:500}
+.tact{justify-self:end;gap:8px}
+.abtn,.holchip,.hm-btn{height:42px;border-radius:21px;background:rgba(9,9,12,.72);border:1px solid var(--line2);box-shadow:none;color:var(--tx);font-size:13px;font-weight:550}
+.abtn:hover,.holchip:hover,.hm-btn:hover{background:rgba(32,32,39,.95);border-color:var(--line3);box-shadow:none}
+.abtn.icon{width:42px;padding:0;justify-content:center}
+.holchip{animation:none!important}
+.holchip em{display:none}
+
+/* ---------- the dock ---------- */
+.mtabs,html[data-blur] .mtabs{
+  left:50%;right:auto;bottom:calc(16px + var(--safeB));transform:translateX(-50%);
+  width:auto;height:68px;padding:6px;gap:2px;border-radius:24px;
+  background:rgba(10,10,13,.93);border:1px solid var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.5);
+}
+.mtabs button{flex:none;width:80px;gap:5px;border-radius:18px;font-size:11.5px;font-weight:550;color:var(--tx3)}
+.mtabs button:hover{color:#fff}
+.mtabs .mi2 svg{width:22px;height:22px;stroke-width:1.6}
+.mtabs button.on,.mtabs button.on .mi2 svg{color:#fff}
+html[data-fxlevel="full"] .mtabs button.on .mi2 svg{transform:none}
+.mtabs .mind{top:6px;bottom:6px;border-radius:18px;background:var(--lift2);border:0;transition:transform .26s cubic-bezier(.22,1,.36,1)}
+.mtabs .mi2 em{background:#fff;color:#0b0b0d}
+.totop{bottom:calc(24px + var(--safeB))}
+.toasts{bottom:calc(98px + var(--safeB))}
+.trouble{bottom:calc(98px + var(--safeB))}
+
+/* the date changer hangs from the big clock */
+#timeChip{display:none}
+#timeWrap{left:max(clamp(16px,2.4vw,30px),calc((100vw - 1200px)/2));top:84px;bottom:auto;z-index:95}
+#timePop{top:0;bottom:auto;background:#111116;border-radius:22px;box-shadow:var(--sh3);animation:none}
+.tp-big{font-weight:600;color:#fff}
+
+@media(max-width:900px){
+  .topbar,html[data-blur] .topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+  .tb-brand b{display:none}
+  .abtn{width:42px;padding:0;justify-content:center}.abtn .lb{display:none}
+  .holchip{width:42px;padding:0;justify-content:center}.holchip b{display:none}
+}
+@media(max-width:560px){
+  .mtabs,html[data-blur] .mtabs{left:10px;right:10px;transform:none;height:62px;bottom:calc(10px + var(--safeB))}
+  .mtabs button{flex:1;width:auto;font-size:10.5px}
+  #btnSet{display:none}
+  .topbar,html[data-blur] .topbar{padding-left:14px;padding-right:14px}
+}
+.totop{width:44px;height:44px;border-radius:50%;background:rgba(10,10,13,.93);border:1px solid var(--line2);box-shadow:none;color:#fff}
+/* away from Home the picture steps back, so lists are easy to read */
+html[data-at]:not([data-at="home"]) .sc-veil::after{opacity:.8}

@@ -31,7 +31,7 @@ body::after{
 body::after{background-size:auto,160px 160px}
 /* the halftone dot field stays, a little quieter so the light can read */
 #dots{opacity:.66}
-html.app-open body::after,html.os-mode body::after{display:none}
+html.app-open body::after{display:none}
 
 /* theme overlay painted by the theme itself (a holiday's own glow) */
 .bgx{
@@ -60,11 +60,4 @@ html[data-fxlevel="off"] #fx{display:none!important}
 @keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.35;filter:brightness(.7)}}
 .rbar{position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe14d,#38d96b,#35a8ff,#9b5cff,#ff3bb0,#ff3b3b);background-size:200% 100%;animation:rbar 6s linear infinite}
 @keyframes rbar{to{background-position:200% 0}}
-.aur{position:absolute;inset:-20% -10% auto;height:70%;filter:blur(40px);opacity:.55;background:linear-gradient(100deg,transparent 10%,rgba(74,222,128,.55) 30%,rgba(56,189,248,.5) 50%,rgba(167,139,250,.5) 70%,transparent 90%);animation:aur 14s ease-in-out infinite alternate}
-.aur.b{height:50%;opacity:.35;animation-duration:20s;animation-direction:alternate-reverse}
-@keyframes aur{from{transform:translateX(-8%) skewX(-8deg)}to{transform:translateX(8%) skewX(8deg)}}
-.grid3d{position:absolute;left:-50%;right:-50%;bottom:-6%;height:46%;opacity:.5;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;
-  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--a) 70%,transparent) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--b) 70%,transparent) 0 1px,transparent 1px 48px);
-  -webkit-mask:linear-gradient(0deg,#000,transparent);mask:linear-gradient(0deg,#000,transparent);animation:gridmove 3s linear infinite}
-@keyframes gridmove{to{background-position:0 48px,0 48px}}
 

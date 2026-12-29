@@ -28,22 +28,22 @@ function obMark(){obMem=true;store.set(OB_KEY,true);try{localStorage.removeItem(
 
 const OB_ALL=[
   {kind:'welcome'},
-  {ic:'menu',t:'Find your way around',sel:['#nav .tabs','#mtabs'],
-   d:'This is the navigation. <b>Home</b> is your dashboard, <b>Games</b> holds every game, app and hub, <b>Proxies</b> opens blocked sites, <b>Favorites</b> keeps what you’ve pinned, and <b>Settings</b> is where you make it yours. Keys <kbd>1</kbd>–<kbd>5</kbd> jump between them.'},
+  {ic:'menu',t:'Find your way around',sel:['#mtabs'],
+   d:'This is the dock. <b>Home</b> is your dashboard, <b>Games</b> holds every game, app and hub, <b>Proxies</b> opens blocked sites, <b>Favorites</b> keeps what you’ve pinned, and <b>Settings</b> is where you make it yours. Keys <kbd>1</kbd>–<kbd>5</kbd> jump between them.'},
   {ic:'home',t:'Your Home dashboard',go:'home',sel:['#s-home .feat'],
-   d:'Home greets you and puts the main site front and centre: <b>Launch Chat Hub</b> opens Itsuki’s Chat Hub. Below it are your favorites, the things you opened recently, Suki’s games and a few at-a-glance tiles.'},
-  {ic:'games',t:'Games and hubs',sel:['#nav [data-s="lib"]','#mtabs [data-s="lib"]'],
+   d:'Home greets you and puts the main site front and centre: <b>Launch Chat Hub</b> opens Sukis Chat Hub. Right below it is <b>Halcyon</b>, a whole desktop in your browser, then your favorites, the things you opened recently, Suki’s games and a few at-a-glance tiles.'},
+  {ic:'apps',t:'Games and hubs',sel:['#mtabs [data-s="lib"]'],
    d:'The full library. Filter by Apps, Hubs or Links, sort A–Z or favorites first, and switch between Cards, List and Tiles. Tap a card to open it, or its <b>New tab</b> button to open it in a separate tab.'},
   {ic:'search',t:'Search everything',sel:['#sbarTop'],
    d:'Type part of a name to find any game, app, hub, link or proxy instantly — each result says what it is. Press <kbd>/</kbd> from anywhere to jump here, the arrow keys to move and <kbd>Enter</kbd> to open.'},
-  {ic:'globe',t:'Proxies',sel:['#nav [data-s="px"]','#mtabs [data-s="px"]'],
+  {ic:'globe',t:'Proxies',sel:['#mtabs [data-s="px"]'],
    d:'Web proxies for opening sites that are blocked on your network. Every one belongs to its original creators.'},
-  {ic:'heart',t:'Favorites',sel:['#nav [data-s="favs"]','#mtabs [data-s="favs"]'],
+  {ic:'heart',t:'Favorites',sel:['#mtabs [data-s="favs"]'],
    d:'Tap the <b>heart</b> on any card to save it here. Favorites also show up on Home, and they stay saved in this browser.'},
   {ic:'music',t:'Holiday music',sel:['#hmBtn'],when:()=>hmAvail(),
    d:'While a holiday with music is on, this button controls it: <b>switch songs</b>, pick one from the list, shuffle, change the volume or <b>turn it off</b>. It fades out when you leave the tab or open a game.'},
-  {ic:'cog',t:'Make it yours',sel:['#nav [data-s="set"]','#mtabs [data-s="set"]','#btnSet'],
-   d:'Settings has themes (including optional automatic holiday themes), effects, how apps open and the launch delay, Quick Pause, your tab name and icon, the clock, desktop mode and more.'},
+  {ic:'cog',t:'Make it yours',sel:['#mtabs [data-s="set"]','#btnSet'],
+   d:'Settings has themes (including optional automatic holiday themes), effects, how apps open and the launch delay, Quick Pause, your tab name and icon, the clock and more.'},
   {kind:'finish'}
 ];
 /* 3.4: steps with when() only appear while they apply (the music step needs a holiday with music) */
@@ -140,9 +140,9 @@ function obShow(i,dir){
   $$('#obDots i',el).forEach((d,k)=>{d.className=k<n-1?'done':k===n-1&&!special?'cur':''});
   const hero=$('#obHero',el),ic=$('#obIc',el);
   if(st.kind==='welcome'){
-    hero.innerHTML='<span class="ob-logo">'+ichMark({label:'ICH'})+'</span>';
+    hero.innerHTML='<span class="ob-logo">'+ichMark({label:'Sukis Chat Hub'})+'</span>';
     ic.innerHTML='';
-    $('#obT',el).textContent='Welcome to Itsukis Chat Hub!';
+    $('#obT',el).textContent='Welcome to Sukis Chat Hub!';
     $('#obD',el).innerHTML='<span class="ob-sub">Your games, hubs, proxies, and favorite tools — all in one place.</span>'
       +'Everything here is unlocked and opens straight from the launcher, no sign-in needed. Take a 30-second tour to see where things are.';
   }else if(st.kind==='finish'){
@@ -255,7 +255,7 @@ function obKey(e){
 }
 function obAuto(){
   if(obDone())return;
-  if(PENDING_INVITE||ROOT.classList.contains('app-open')||osOn())return;
+  if(PENDING_INVITE||ROOT.classList.contains('app-open'))return;
   const h=(location.hash||'').slice(1);
   if(h&&h!=='home')return;                   /* a deep link: wait for an ordinary visit */
   setTimeout(()=>{

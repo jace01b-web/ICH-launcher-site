@@ -1,5 +1,5 @@
 /* ===================== NAVIGATION ===================== */
-const TABS=[['home','home','🏠','Home'],['lib','games','🎮','Games'],['px','globe','🌐','Proxies'],['favs','star','⭐','Favorites'],['set','cog','⚙️','Settings']];
+const TABS=[['home','home','🏠','Home'],['lib','apps','🎮','Games'],['px','globe','🌐','Proxies'],['favs','star','⭐','Favorites'],['set','cog','⚙️','Settings']];
 const ORD=TABS.map(t=>t[0]);
 let at='';
 function renderNav(){
@@ -7,10 +7,10 @@ function renderNav(){
   const tabsHtml='<div class="tabs" id="tabs"><i class="ind" id="ind"></i>'
    +TABS.map(([k,ic,em,n])=>'<button type="button" data-s="'+k+'" aria-label="'+n+'">'
       +'<span class="ni">'+svgi(ic)+'</span>'
-      +'<b>'+n+'</b>'+(k==='favs'?'<em id="fb"></em>':'')+'</button>').join('')
+      +'<b>'+n+'</b>'+'</button>').join('')
    +'</div>';
-  nav.innerHTML='<div class="brand"><span class="bi">'+ichMark({label:'ICH'})+'</span>'
-    +'<span class="bt"><b>Itsukis Chat Hub</b><small>Launcher '+LVER+'</small></span></div>'
+  nav.innerHTML='<div class="brand"><span class="bi">'+ichMark({label:'Sukis Chat Hub'})+'</span>'
+    +'<span class="bt"><b>Sukis Chat Hub</b><small>Launcher '+LVER+'</small></span></div>'
     +'<div class="nlabel">Library</div>'+tabsHtml
     +'<div class="nspace"></div>'
     +'<div class="nfoot">'
@@ -29,7 +29,7 @@ function renderNav(){
   const mt=$('#mtabs');
   if(mt){
     mt.innerHTML='<i class="mind" id="mind"></i>'+TABS.map(([k,ic,,n])=>'<button type="button" data-s="'+k+'" aria-label="'+n+'">'
-      +'<span class="mi2">'+svgi(ic)+(k==='favs'?'<em id="mfb"></em>':'')+'</span><b>'+n+'</b></button>').join('');
+      +'<span class="mi2">'+svgi(ic)+svgi(ic+'F','on')+'</span><b>'+n+'</b></button>').join('');
     mt.onclick=e=>{const b=e.target.closest('button[data-s]');if(b){closeDrawer();go(b.dataset.s)}};
   }
   badge();ind();
@@ -53,20 +53,20 @@ function navKeySync(){
 function renderTopbar(){
   const tb=$('#topbar');if(!tb)return;
   tb.hidden=false;
-  tb.innerHTML='<button class="menub" id="menub" type="button" aria-label="Menu" aria-expanded="false">'+svgi('menu')+'</button>'
-   +'<div class="sbar" id="sbarTop"><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PATHS.search+'"/></svg>'
-     +'<input class="search" id="q" placeholder="Search games, apps, hubs and proxies…" autocomplete="off" spellcheck="false" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">'
+  tb.innerHTML='<button class="tb-brand" id="tbBrand" type="button" aria-label="Sukis Chat Hub Launcher, go to Home">'+ichMark({label:''})+'<b>Sukis Chat Hub</b></button>'
+   +'<div class="sbar" id="sbarTop">'+svgi('search','si')+''
+     +'<input class="search" id="q" placeholder="Search apps, themes and settings" autocomplete="off" spellcheck="false" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">'
      +'<kbd title="Press / to search">/</kbd><button class="sclear" id="qClear" type="button" aria-label="Clear search">'+svgi('x')+'</button>'
      +'<div class="sres" id="sres" role="listbox" aria-label="Search results" hidden></div></div>'
    +'<div class="tspace"></div>'
    +'<div class="tact">'
      +hmBtnHtml()
      +'<button class="holchip" id="holChip" type="button" hidden></button>'
-     +'<button class="abtn" id="btnTab" type="button" title="Open the launcher in a separate tab">'+svgi('tab')+'<span class="lb">Separate tab</span></button>'
-     +'<button class="abtn pz" id="btnPause" type="button" title="Quick Pause">'+svgi('pause')+'<span class="lb">Quick Pause</span></button>'
+     +'<button class="abtn icon" id="btnTab" type="button" title="Open the launcher in a separate tab" aria-label="Open the launcher in a separate tab">'+svgi('tab')+'</button>'
+     +'<button class="abtn pz" id="btnPause" type="button" title="Quick Pause">'+svgi('hide')+'<span class="lb">Quick Pause</span></button>'
      +'<button class="abtn icon" id="btnSet" type="button" title="Settings" aria-label="Settings">'+svgi('cog')+'</button>'
    +'</div>';
-  $('#menub').onclick=()=>toggleDrawer();
+  $('#tbBrand').onclick=()=>go('home');
   $('#btnTab').onclick=()=>openTabDialog();
   $('#btnPause').onclick=()=>quickHide('button');
   $('#btnSet').onclick=()=>go('set');
@@ -107,12 +107,7 @@ function ind(){
   if(!ind.done){void i.offsetHeight;i.style.transition='';ind.done=true}
   t.classList.add('ready');          /* fades the marker in on first place */
 }
-function badge(){
-  const n=fav().length;
-  const e=$('#fb');if(e)e.textContent=n||'';
-  const m=$('#mfb');if(m)m.textContent=n||'';
-  ind();
-}
+function badge(){ind()}
 /* mobile drawer */
 function toggleDrawer(on){
   const want=on===undefined?!ROOT.classList.contains('drawer'):!!on;
@@ -123,6 +118,11 @@ const closeDrawer=()=>toggleDrawer(false);
 $('#navscrim').onclick=closeDrawer;
 
 const RENDER={home:renderHome,lib:renderLib,px:renderPx,favs:renderFavs,set:renderSet};
+/* A page is built once and kept, so going back to it is instant. FRESH brings it up to date again. */
+const BUILT={},FRESH={home:()=>fillHomeDynamic(),lib:()=>libFresh(),px:()=>{},favs:()=>renderFavs(),set:()=>{showCat(setCat,{keep:true})}};
+function build(n){if(BUILT[n])FRESH[n]();else{BUILT[n]=true;RENDER[n]();if(n==='home')riseWatch($('#s-home'))}}
+/* Games is the big one: get it ready in a quiet moment, before it is asked for */
+READY.then(()=>(window.requestIdleCallback||setTimeout)(()=>{if(!BUILT.lib)build('lib')},{timeout:6000}));
 /* ---------- navigating between sections ----------
    The transition is built so that the failure modes are impossible rather
    than unlikely:
@@ -140,90 +140,48 @@ const RENDER={home:renderHome,lib:renderLib,px:renderPx,favs:renderFavs,set:rend
      tidies up after itself;
    · the token is checked before the history write, so the slowest navigation
      of a rapid burst cannot overwrite the hash of the newest one.         */
-let goTok=0,goLeave=null,goT=0;
+let goTok=0;
 /* 3.1: where each section was scrolled to. Coming back to a section puts you
    on the same row you left rather than at the top — the way tabs in a
    desktop app behave. A section you have not visited yet starts at the top,
    which is the top-level behaviour 3.0 had. */
 const goScroll={};
 /* the thing that scrolls: the window, or the desktop-mode window's body */
-const osScroller=()=>ROOT.classList.contains('os-mode')?$('#osBody'):null;
-function scY(){const o=osScroller();return o?o.scrollTop:(window.scrollY||0)}
-function scTo(y){const o=osScroller();if(o)o.scrollTop=y;else scrollTo({top:y,behavior:'instant'})}
-function scMax(){const o=osScroller(),de=document.documentElement;return Math.max(0,o?o.scrollHeight-o.clientHeight:de.scrollHeight-de.clientHeight)}
-function goClear(){
-  clearTimeout(goT);goT=0;
-  const el=goLeave;goLeave=null;
-  if(!el)return;
-  el.classList.remove('leaving');
-  el.style.top='';el.style.left='';el.style.right='';
-}
+function scY(){return window.scrollY||0}
+function scTo(y){ssStop();scrollTo({top:y,behavior:'instant'})}
+function scMax(){const de=document.documentElement;return Math.max(0,de.scrollHeight-de.clientHeight)}
+function goClear(){slideEnd('page')}
 function go(n,opts){
   if(!ORD.includes(n))n='home';
+  ROOT.dataset.at=n;
   if(n===at)return;
   opts=opts||{};
-  closePop();
-  ddClose(true);                   /* its trigger is about to be replaced */
-  searchClose();
-  goClear();                       /* whatever was leaving is gone now */
-  const tok=++goTok,prev=at&&$('#s-'+at),el=$('#s-'+n);
-  if(!el)return;
-  const stage=$('#stage');
-  const y0=scY();
+  closePop();ddClose(true);searchClose();goClear();try{tcClose()}catch(_){}
+  const tok=++goTok,prev=at&&$('#s-'+at),el=$('#s-'+n);if(!el)return;
+  const stage=$('#stage'),y0=scY();
   if(at)goScroll[at]=y0;
-  /* forward through the navigation order enters from the right, back from
-     the left; the one leaving goes the other way */
-  const from=ORD.indexOf(at),to=ORD.indexOf(n);
-  if(stage)stage.style.setProperty('--sx',to<from?-1:1);
-  const anim=effects()!=='off'&&!reduce;
-
-  $$('.sv').forEach(x=>{
-    if(x===el)return;
-    x.classList.remove('on','leaving');
-    x.style.top='';x.style.left='';x.style.right='';
-  });
-
-  let padTop=0;
-  if(anim&&prev&&prev!==el){
-    /* Lift it onto its own layer at the stage's content box. An absolutely
-       positioned child is laid out against the padding box, so the stage's
-       own padding has to be put back by hand or the section would jump by
-       that much on its way out. The stage clips (overflow:clip), so the
-       outgoing layer can never add scroll height for the instant it exists. */
-    try{
-      const cs=getComputedStyle(stage);
-      padTop=parseFloat(cs.paddingTop)||0;
-      prev.style.top=padTop+'px';
-      prev.style.left=cs.paddingLeft;
-      prev.style.right=cs.paddingRight;
-    }catch(_){}
-    prev.classList.remove('on');
-    prev.classList.add('leaving');
-    goLeave=prev;
-    goT=setTimeout(()=>{if(goTok===tok)goClear()},460);
-  }
-
+  const dir=ORD.indexOf(n)<ORD.indexOf(at)?-1:1,anim=effects()!=='off'&&!!prev&&prev!==el&&!document.hidden;
+  $$('.sv').forEach(x=>{if(x!==el)x.classList.remove('on','leaving')});
   at=n;ind();
-  RENDER[n]();
+  build(n);
+  let padTop=0;
+  if(anim){
+    /* the old page is lifted out of the flow at the spot where it is, so the new one can take its place */
+    const cs=getComputedStyle(stage);padTop=parseFloat(cs.paddingTop)||0;
+    prev.style.left=cs.paddingLeft;prev.style.right=cs.paddingRight;
+    prev.classList.add('leaving');stage.classList.add('sliding');
+  }
   el.classList.add('on');
-  /* the node is reused, so the enter animation has to be restarted by hand */
-  if(anim){el.style.animation='none';void el.offsetWidth;el.style.animation=''}
-  /* Where to land: the remembered row, clamped to what the new section can
-     actually scroll to. The outgoing layer is then shifted by exactly the
-     scroll change, so it stays put on screen while it fades instead of
-     jumping by however far the page moved under it. */
-  let y=opts.top?0:(goScroll[n]||0);
-  if(y>0){const mx=scMax();if(y>mx)y=mx}
-  if(goLeave&&goLeave===prev)prev.style.top=(padTop+(y-y0)).toFixed(1)+'px';
+  /* land where you left this page, and shift the old one by as much, so it stays put on screen while it leaves */
+  const y=opts.top?0:Math.min(goScroll[n]||0,scMax());
+  if(anim)prev.style.top=(padTop+(y-y0)/uiScale()).toFixed(1)+'px';
   scTo(y);
   segs.forEach(s=>s.place());
-  if(n==='set')setInd();            /* measured now that the section is visible */
+  if(n==='set')setInd();
+  if(anim)slide('page',prev,el,'x',dir,Math.ceil(innerWidth/uiScale()),()=>{
+    prev.classList.remove('leaving');prev.style.top=prev.style.left=prev.style.right='';stage.classList.remove('sliding');
+  });
   if(tok!==goTok)return;
   try{if(!inBlank())history.replaceState(null,'','#'+n)}catch(_){}
 }
-/* the moment the sweep-out finishes, rather than waiting for the backstop */
-document.addEventListener('animationend',e=>{
-  if(e.animationName==='mvout'&&goLeave&&e.target===goLeave)goClear();
-});
 const gotoSection=go;
-
