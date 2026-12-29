@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="launcher-build" content="20261229101253">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07070b">
 <meta name="description" content="Sukis Chat Hub Launcher - games, apps, hubs and proxies in one place.">
@@ -5231,6 +5232,43 @@ html{overflow-anchor:none}
 .tp-opt[aria-checked="true"] i{background:#fff}.tp-opt[aria-checked="true"] i::after{transform:translateX(18px);background:#0b0b0d}
 html[data-fxlevel="off"] :is(.tp-sel,.tp-opt i::after,.tp-m button::before){transition:none}
 @media(max-width:900px){#timePop{width:min(340px,calc(100vw - 28px));transform-origin:30% 0}}
+/* ---------- the bar that says there is a newer launcher (features/47-update-check.js) ---------- */
+#updbar{position:fixed;z-index:190;left:50%;top:14px;zoom:var(--ui);width:max-content;max-width:min(680px,calc(100vw/var(--ui) - 24px));padding:12px;border-radius:30px;overflow:hidden;color:#fff;transform:translateX(-50%);transform-origin:50% 0;
+  background:radial-gradient(90% 190px at 0 0,color-mix(in srgb,var(--ac) 34%,transparent),transparent 72%),#101017;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 26px 70px rgba(0,0,0,.6)}
+.up-row{display:flex;align-items:center;gap:15px}
+.up-ic{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:19px;color:var(--ac-ink);background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 66%),var(--ac)}
+.up-ic svg.gi{width:28px;height:28px}
+.up-tx{flex:1;min-width:0;margin-right:16px}
+.up-tx b{display:block;font-size:17px;font-weight:680;letter-spacing:-.03em;line-height:1.25}
+.up-tx p{margin-top:2px;font-size:13.6px;line-height:1.38;color:rgba(255,255,255,.74);max-width:42ch}
+.up-act{flex:none;display:flex;gap:7px}
+.up-act button{height:42px;padding:0 18px;border-radius:21px;font-size:14px;font-weight:620;white-space:nowrap;text-align:center;color:#fff;background:rgba(255,255,255,.1)}
+.up-act button:hover{background:rgba(255,255,255,.2)}
+.up-act .up-go{color:var(--ac-ink);background:var(--ac)}.up-act .up-go:hover{background:color-mix(in srgb,var(--ac) 84%,#fff)}
+.up-more{display:flex;align-items:center;gap:7px;margin:6px 0 0 69px;padding:4px 0;font-size:13.4px;font-weight:580;color:rgba(255,255,255,.8)}.up-more:hover{color:#fff}
+#updbar .up-more svg.gi{width:11px;height:11px}
+.up-notes{display:grid;grid-template-rows:0fr;margin-left:69px}.up-notes ul{min-height:0;overflow:hidden;margin:0;padding:0;list-style:none;width:0;min-width:100%}
+.up-notes li{position:relative;padding:0 14px 0 15px;margin-top:8px;font-size:13.6px;line-height:1.42;color:rgba(255,255,255,.82)}
+.up-notes li:last-child{margin-bottom:8px}.up-notes li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+#updbar.open .up-notes{grid-template-rows:1fr}#updbar.open .up-more svg{transform:rotate(180deg)}
+.up-bar{position:absolute;left:0;right:0;bottom:0;height:3px;opacity:0;background:linear-gradient(90deg,transparent,var(--ac),transparent);background-size:45% 100%;background-repeat:no-repeat}
+#updbar.busy .up-act{opacity:.45;pointer-events:none}#updbar.busy .up-bar{opacity:1;animation:upRun 1.1s linear infinite}
+#updbar.err .up-tx p{color:#ffc2c2}
+@keyframes upRun{from{background-position:-90% 0}to{background-position:190% 0}}
+/* it drops out of the top edge as a small pill and opens up, then what is in it follows */
+html:not([data-fxlevel="off"]) #updbar{animation:upDrop .8s var(--glide) both;transition:opacity .24s,transform .38s cubic-bezier(.5,0,.8,.4)}
+html:not([data-fxlevel="off"]) :is(.up-row>*,.up-more){animation:upIn .6s .2s var(--glide) backwards}
+html:not([data-fxlevel="off"]) .up-tx{animation-delay:.26s}html:not([data-fxlevel="off"]) .up-act{animation-delay:.32s}html:not([data-fxlevel="off"]) .up-more{animation-delay:.38s}
+html:not([data-fxlevel="off"]) .up-notes{transition:grid-template-rows .5s var(--glide)}html:not([data-fxlevel="off"]) .up-more svg{transition:transform .4s var(--glide)}
+@keyframes upDrop{from{opacity:0;transform:translate(-50%,-90px) scale(.36,.4)}30%{opacity:1}to{opacity:1;transform:translateX(-50%)}}
+@keyframes upIn{from{opacity:0;transform:translate3d(0,-14px,0)}}
+html #updbar.bye{animation:none!important;opacity:0;transform:translate(-50%,-80px) scale(.5,.5);pointer-events:none}
+#updgone{position:fixed;inset:0;z-index:2147482400;display:grid;place-items:center;text-align:center;color:#fff;background:radial-gradient(70% 60% at 50% 38%,color-mix(in srgb,var(--ac) 22%,#0c0c12),#08080c)}
+#updgone svg{width:92px;height:92px}#updgone h2{margin:20px 0 6px;font-size:27px;font-weight:680;letter-spacing:-.04em}#updgone p{font-size:15px;color:rgba(255,255,255,.72)}
+@media(max-width:620px){
+  #updbar{width:calc(100vw - 20px);max-width:none;top:10px}.up-row{flex-wrap:wrap;gap:12px}.up-tx{flex:1 1 60%;margin-right:0}
+  .up-act{width:100%}.up-act button{flex:1;height:46px}.up-more,.up-notes{margin-left:4px}
+}
 </style>
 <script>
 /* Runs before the first paint, after the sheets exist so it can switch them.
@@ -5578,8 +5616,12 @@ const iconSrc=h=>(h&&h.img&&ICONS[h.img])||'';
    - date   shown next to it
    - notes  plain bullet points; keep them short
    - open   optional: name of an app in the library, adds an "Open <name>" button
+   tools/build.py also puts the newest entry in version.json, which is how older launchers find out about it.
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.8',date:'December 2026',notes:[
+    'The launcher now tells you when there is a newer version. One click opens it in a new about:blank tab and closes the old one.'
+  ]},
   {v:'3.7',date:'December 2026',open:'Halcyon',notes:[
     'New name! Itsuki’s Chat Hub is now Sukis Chat Hub, and this is the Sukis Chat Hub Launcher. Your account and everything saved here stay the same.',
     'A whole new look, inspired by Halcyon: a dock instead of the sidebar, a big clock on Home, real pictures of every app, Halcyon’s clock in your theme’s colors, a calendar, new icons, and new Games, Proxies and Settings pages. Click the clock to preview another day.',
@@ -10989,7 +11031,7 @@ PANES.advanced=()=>{
      '<button class="btn sec sm danger" id="resetAll" type="button">'+svgi('alert')+'Reset settings</button>'))
    +grp('Diagnostics','Useful if something is not behaving.',
      '<div class="kvs">'
-      +'<div class="kv"><small>Interface</small><b>Dock 3.7</b></div>'
+      +'<div class="kv"><small>Interface</small><b>Dock '+LVER+'</b></div>'
       +'<div class="kv"><small>Cloak</small><b>'+(cloakOn()?esc(cloakSite().n):'Normal')+'</b></div>'
       +'<div class="kv"><small>Running in about:blank</small><b>'+(inBlank()?'Yes':'No')+'</b></div>'
       +'<div class="kv"><small>Theme</small><b>'+esc((TH[curKey]||TH[THEME_DEF]).n)+((curRes&&curRes.auto)?' (auto)':'')+'</b></div>'
@@ -11034,7 +11076,7 @@ WIRE.advanced=()=>{
 PANES.about=()=>grp('Sukis Chat Hub Launcher',' ',
   '<div class="kvs">'
    +'<div class="kv"><small>Version</small><b>'+LVER+'</b></div>'
-   +'<div class="kv"><small>Design</small><b>Dock 3.7</b></div>'
+   +'<div class="kv"><small>Design</small><b>Dock '+LVER+'</b></div>'
    +'<div class="kv"><small>Catalogue</small><b>'+ALL.length+' games, apps, hubs and proxies</b></div>'
    +'<div class="kv"><small>Made by</small><b>Jace</b></div>'
   +'</div>'
@@ -11329,7 +11371,7 @@ const blankClickOn=()=>store.get('blankOnClick',true)!==false;
     if(done||!blankClickOn()||inBlank())return;
     if(e.button!==0||!e.isTrusted)return;
     /* the switch for this very setting, so it can always be turned off */
-    if(e.target&&e.target.closest&&e.target.closest('#tbc'))return;
+    if(e.target&&e.target.closest&&e.target.closest('#tbc,#updbar'))return;
     done=true;
     if(blankGo(true)){e.preventDefault();e.stopImmediatePropagation();removeEventListener('click',h,true)}
     else{try{toast('Your browser blocked the about:blank tab. Allow popups for this page to use it.','err')}catch(_){}}
@@ -12519,6 +12561,91 @@ try{new MutationObserver(hmWatch).observe(ROOT,{attributes:true,attributeFilter:
 document.addEventListener('visibilitychange',()=>{hmSync();if(!document.hidden)setTimeout(hmAskLater,900)});
 addEventListener('pagehide',()=>{hmSave();if(HM.running){HM.running=false;hmPauseAll()}});
 READY.then(()=>{hmWatch();hmSync();setInterval(()=>{if(hmNeedsAsk())hmAskLater()},3000)});
+/* ===================== IS THERE A NEWER LAUNCHER? =====================
+   Every build has a number (the time it was made; tools/build.py puts it in the page and in version.json). A little
+   after opening, then every few minutes, and when you come back to the tab, this reads version.json from GitHub. If the
+   number there is higher, the new launcher is downloaded in the background, and only once it is really here does a bar
+   drop in from the top. So the button always opens the new one at once, never an old copy that GitHub was still handing
+   out. "Open new version" writes it into a fresh about:blank tab, waits until it is running, then closes this one. */
+const BUILD=+document.querySelector('meta[name="launcher-build"]').content||0;
+const UPD_FROM=['https://raw.githubusercontent.com/jace01b-web/ICH-launcher-site/main/','https://cdn.jsdelivr.net/gh/jace01b-web/ICH-launcher-site@main/'];
+const UPD={next:null,html:'',bar:null,skip:0,last:0,busy:false,look:false};
+const updOf=h=>+((/<meta name="launcher-build" content="(\d+)"/.exec(h)||[])[1]||0);
+async function updGet(file,ok,ms){
+  for(const b of UPD_FROM){
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+    try{const r=await fetch(b+file+'?t='+Date.now(),{cache:'no-store',signal:c.signal});if(r.ok){const x=ok(await r.text());if(x)return x}}catch(_){}
+    finally{clearTimeout(t)}
+  }
+  return null;
+}
+async function updCheck(){
+  if(!BUILD||UPD.look||UPD.busy||UPD.bar||Date.now()-UPD.last<20000)return;
+  UPD.look=true;UPD.last=Date.now();
+  try{
+    const m=await updGet('version.json',t=>{const j=JSON.parse(t);return j&&+j.build>BUILD&&+j.build!==UPD.skip?j:null},12000);
+    if(m){
+      const h=UPD.html&&updOf(UPD.html)>=+m.build?UPD.html:await updGet('index.html',t=>updOf(t)>=+m.build&&/<\/html>\s*$/.test(t)?t:null,60000);
+      if(h){UPD.next=m;UPD.html=h;updShow()}
+    }
+  }catch(_){}
+  UPD.look=false;
+}
+/* never on top of the tour, a question, the cloak or an app */
+const updWait=()=>document.hidden||!READY_DONE||launching||CK.on||$$('.modal-bg.show').length>0||$('#qpause').classList.contains('on')||['ob-open','app-open','booting','covered'].some(c=>ROOT.classList.contains(c));
+function updShow(){
+  if(UPD.bar||!UPD.next)return;
+  if(updWait()){setTimeout(updShow,1500);return}
+  const m=UPD.next,v=String(m.v||'').slice(0,12),notes=(Array.isArray(m.notes)?m.notes:[]).slice(0,4).map(n=>String(n).slice(0,220));
+  const b=UPD.bar=document.createElement('div');b.id='updbar';b.setAttribute('role','status');
+  b.innerHTML='<div class="up-row"><span class="up-ic">'+svgi('rocket')+'</span>'
+    +'<div class="up-tx"><b>'+(v&&v!==LVER?'Launcher '+esc(v)+' is here':'A new launcher is here')+'</b><p id="upMsg">You’re on '+(v&&v!==LVER?esc(LVER):'an older copy')+'. It opens in a new tab and closes this one.</p></div>'
+    +'<div class="up-act"><button class="up-go" type="button">Open new version</button><button class="up-no" type="button">Later</button></div></div>'
+    +(notes.length?'<button class="up-more" type="button" aria-expanded="false">What’s new'+svgi('chevd')+'</button><div class="up-notes"><ul>'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div>':'')
+    +'<i class="up-bar"></i>';
+  document.body.appendChild(b);
+  $('.up-go',b).onclick=updOpen;$('.up-no',b).onclick=updLater;
+  const more=$('.up-more',b);if(more)more.onclick=()=>{const on=b.classList.toggle('open');more.setAttribute('aria-expanded',on)};
+}
+function updHide(){const b=UPD.bar;if(!b)return;UPD.bar=null;b.classList.add('bye');setTimeout(()=>b.remove(),effects()==='off'?0:380)}
+/* not now: quiet about this one until the launcher is opened again */
+function updLater(){UPD.skip=+UPD.next.build;updHide()}
+function updSay(t,err){const p=$('#upMsg');if(p)p.textContent=t;if(UPD.bar){UPD.bar.classList.toggle('busy',!err);UPD.bar.classList.toggle('err',!!err)}}
+function updOpen(){
+  if(UPD.busy)return;
+  const w=openBlank();                       /* straight from the click, or the browser blocks it */
+  if(!w){updSay('Your browser blocked the new tab. Allow pop-ups for this page, then try again.',true);return}
+  UPD.busy=true;updSay('Opening it in the new tab…');
+  const want=updOf(UPD.html),back=t=>{UPD.busy=false;try{w.close()}catch(_){}updSay(t,true)};
+  /* the new tab writes the page into itself. Written from here, it would take over this page's address */
+  try{w.__ICH_BLANK=true;w.name=AB_NAME;w.__upd=UPD.html;w.setTimeout('var h=window.__upd;delete window.__upd;document.open();document.write(h);document.close()',0)}
+  catch(_){back('The new version couldn’t start. Try again.');return}
+  try{w.focus()}catch(_){}
+  /* this one only goes once the new one is up */
+  const t0=Date.now(),iv=setInterval(()=>{
+    let up=false,gone=false;
+    try{gone=w.closed;const d=w.document,k=d.querySelector('meta[name="launcher-build"]');up=!!k&&+k.content===want&&!d.documentElement.classList.contains('booting')&&!!d.querySelector('#mtabs button')}catch(_){}
+    if(up){clearInterval(iv);updDone();return}
+    if(gone){clearInterval(iv);UPD.busy=false;updSay('The new tab was closed. This is still the old version.',true);return}
+    if(Date.now()-t0>25000){clearInterval(iv);back('The new version didn’t start. Try again in a minute.')}
+  },250);
+}
+/* close this tab. A tab you opened yourself can refuse, so what is left behind is quiet and says where to go */
+function updDone(){
+  updHide();
+  try{hmPauseAll()}catch(_){}
+  $$('audio,video').forEach(e=>{try{e.pause()}catch(_){}});
+  const g=document.createElement('div');g.id='updgone';
+  g.innerHTML='<div>'+ichMark({label:''})+'<h2>The new version is open</h2><p>It’s in your other tab. You can close this one.</p></div>';
+  document.body.appendChild(g);ROOT.classList.add('covered');
+  const W=(()=>{try{return window.top}catch(_){return window}})();
+  const shut=()=>{try{W.close()}catch(_){}try{window.close()}catch(_){}};
+  shut();setTimeout(()=>{shut();try{const s=W.open('','_self');if(s)s.close()}catch(_){}},250);
+}
+READY.then(()=>{
+  setTimeout(updCheck,2500);setInterval(updCheck,5*60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-UPD.last>60000)updCheck()});
+});
 /* ======== js_boot.js ======== */
 /* ===================== BOOT ===================== */
 (function boot(){
