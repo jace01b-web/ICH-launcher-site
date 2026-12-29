@@ -115,12 +115,12 @@ const GOLD = {
 /* daily pool: 3 of these per person per day (picked by the backend, so they can't be re-rolled). n = how many. */
 const DAILY = [
   { id: 'gen10', n: 10, t: 'Send 10 messages in #general' },
-  { id: 'react5', n: 5, t: 'React to 5 messages in ICH' },
+  { id: 'react5', n: 5, t: 'React to 5 messages in Sukis Chat Hub' },
   { id: 'poll', n: 1, t: 'Vote in a poll in #polls' },
-  { id: 'reply', n: 1, t: 'Reply to someone in ICH' },
-  { id: 'otherhi', n: 1, t: 'Say hi in a server that isn’t ICH' },
+  { id: 'reply', n: 1, t: 'Reply to someone in Sukis Chat Hub' },
+  { id: 'otherhi', n: 1, t: 'Say hi in a server that isn’t Sukis Chat Hub' },
   { id: 'spin', n: 1, t: 'Spin the Daily Spin' },
-  { id: 'gif', n: 1, t: 'Send a GIF in ICH' },
+  { id: 'gif', n: 1, t: 'Send a GIF in Sukis Chat Hub' },
   { id: 'promote', n: 1, t: 'Visit #promote-your-server' },
   { id: 'winter5', n: 5, t: 'Send 5 messages in #winter-chat' },
   { id: 'snow3', n: 3, t: 'Throw 3 snowballs' },

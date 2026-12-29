@@ -58,7 +58,7 @@ async function blockedWhy(id, t) {
   if (rem && rem.event) return 'removed';
   return null;
 }
-const WHY = { deleted: 'This account was deleted.', suspended: 'Suspended accounts can’t take part.', banned: 'You’re banned from ICH chat, so you can’t earn right now.', timedout: 'You’re timed out, so you can’t earn right now.', removed: 'You were removed from the event by ICH staff.' };
+const WHY = { deleted: 'This account was deleted.', suspended: 'Suspended accounts can’t take part.', banned: 'You’re banned from Sukis Chat Hub, so you can’t earn right now.', timedout: 'You’re timed out, so you can’t earn right now.', removed: 'You were removed from the event by Sukis Chat Hub staff.' };
 
 /* ---------------- the per-person state (xmas/u/<id>) ---------------- */
 /* every change goes through a transaction, so the chat counter and a button press can never overwrite each other */
