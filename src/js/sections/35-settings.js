@@ -181,10 +181,12 @@ WIRE.themes=()=>{
 
 /* ---- 3. Effects ---- */
 PANES.effects=()=>grp('Opening animation','',
-  row('When the launcher opens','Plays each time after the intro. Pick one to see it.','<span id="opHost"></span><button class="btn sec sm" id="opPlay" type="button">'+svgi('play')+'Play</button>'))
+  row('When the launcher opens','Plays each time after the intro. Pick one to see it.','<span id="opHost"></span><button class="btn sec sm" id="opPlay" type="button">'+svgi('play')+'Play</button>')
+ +segRow('Opening sound','Water sounds made for each animation.','opvTabs',OPSV.map(v=>[v[0],v[1]])))
 +grp('Sound','',
-  tgl('tsea','Ocean sound','Waves and a few gulls in the background. The wave button at the top does the same. It goes quiet while an app or music is playing.',seaOn())
- +segRow('Volume','','seaTabs',SEAV.map(v=>[v[0],v[1]]))
+  segRow('Interface sounds','A soft swish between tabs, and quiet sounds for buttons, switches and opening apps.','uisTabs',UISV.map(v=>[v[0],v[1]]))
+ +tgl('tsea','Ocean sound','Waves and a few gulls in the background. The wave button at the top does the same. It goes quiet while an app or music is playing.',seaOn())
+ +segRow('Ocean volume','','seaTabs',SEAV.map(v=>[v[0],v[1]]))
  +tgl('tvo','Voice in the tutorial','Reads each step out loud.',obVoOn()))
 +grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
   segRow('Effects','Off removes decorative animation entirely. Subtle keeps short transitions. Full adds the moving backgrounds’ extras and livelier transitions.','fxTabs',[['off','Off'],['subtle','Subtle'],['full','Full']])
@@ -198,6 +200,8 @@ PANES.effects=()=>grp('Opening animation','',
 WIRE.effects=()=>{
   dd($('#opHost'),{label:'Opening animation',value:openPref(),items:OPENS.map(([k,l])=>({value:k,label:l})),onChange:k=>{store.set('openAnim',k);if(k!=='off')setTimeout(openPreview,260)}});
   $('#opPlay').onclick=openPreview;
+  seg($('#opvTabs'),k=>{store.set('open.vol',k);opStop();if(k!=='off'&&openPref()!=='off')openPreview()},store.get('open.vol','mid'));
+  seg($('#uisTabs'),k=>{store.set('ui.snd',k);if(k!=='off'){uiWake();uiSay('tab',1)}},store.get('ui.snd','mid'));
   $('#tsea').onclick=()=>seaSet(!seaOn());
   seg($('#seaTabs'),k=>store.set('sea.vol',k),store.get('sea.vol','mid'));
   bindToggle('tvo','ob.voice');

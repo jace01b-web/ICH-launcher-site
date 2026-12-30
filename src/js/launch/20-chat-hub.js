@@ -72,6 +72,7 @@ async function openMainInTab(waitReady){
   });
 }
 function mainFlow(){
+  uiSay('launch');
   pushRecent(MAIN_ITEM);
   openMainInTab(true);
 }

@@ -9,6 +9,14 @@
    tools/build.py also puts the newest entry in version.json, which is how older launchers find out about it.
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'4.2',date:'December 2026',intro:true,notes:[
+    'The launcher has sounds now: an airy swish when you change tabs, and soft ones for buttons, switches, favorites and opening apps.',
+    'Change how loud they are, or turn them off, in Settings › Effects › Interface sounds.'
+  ]},
+  {v:'4.1',date:'December 2026',intro:true,notes:[
+    'The opening animations have sound now: real splashes, waves and bubbles, made to fit each one.',
+    'Change how loud it is, or turn it off, in Settings › Effects › Opening sound.'
+  ]},
   {v:'4.0',date:'December 2026',intro:true,notes:[
     'New name! The launcher is now Sukis Cove. The Chat Hub keeps its name, and everything saved here stays.',
     'It has an intro now. Watch it again any time in Settings › Personalization.',

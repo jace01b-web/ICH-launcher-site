@@ -3,7 +3,7 @@
    the launcher is going to stay: in about:blank, or on the normal page when "Move to about:blank on first click" is off
    (otherwise the first click would throw the film away). Settings > Personalization and Search can play it again.
 
-   FILES   bg/intro.mp4 (1080p) and bg/intro-small.mp4 (768p, for Chromebooks), music/cove/splash.mp3.
+   FILES   bg/intro.mp4 (1080p) and bg/intro-small.mp4 (768p, for Chromebooks), music/cove/dive.mp3 and rise.mp3.
    SOUND   Browsers only allow it after a click. If this tab hasn't had one, a "Dive in" screen asks for it.
    THE END The film finishes on the same frame of the same ocean video the Ocean theme uses. Light gathers where the icon went
            under, the water bursts open there, and the launcher is thrown out of it.
@@ -33,7 +33,8 @@ function introWanted(){
 }
 /* boot calls this when everything is ready. The loading screen stays up until the film can start */
 function introGate(bootOut,next){
-  if(!introWanted()){if(openWanted())openRun(openKind(),bootOut,next);else{bootOut();next()}return}
+  if(!introWanted()){if(openWanted())openStart(openKind(),bootOut,next);else{opDone();bootOut();next()}return}
+  opDone();
   introRun({bootOut,next});
 }
 function introReplay(){if(!IN.on)introRun({replay:true})}
@@ -429,19 +430,72 @@ function openKind(){
   return k!=='off'&&effects()==='subtle'?'float':k;
 }
 const openWanted=()=>introSeen()&&!PENDING_INVITE&&!document.hidden&&effects()!=='off'&&openPref()!=='off'&&(inBlank()||!blankClickOn());
-/* get the water ready while the loading screen is still up */
-if(openWanted()&&OPX[openKind()])try{inPrep()}catch(_){}
+/* get the water and the sound ready while the loading screen is still up */
+if(openWanted()){if(OPX[openKind()])try{inPrep()}catch(_){}setTimeout(()=>opPrep(openKind()),0)}
+
+/* ---- its sound: music/cove/open-<kind>.mp3 ----
+   Each file is made for its own animation and starts together with it. The surface breaks at .34 s in splash, 1.12 s in wave and
+   .68 s in erupt, so changing a time in OPX means changing the sound too.
+   Browsers keep a new tab silent until it has been clicked, and the about:blank tab hasn't been. The tab it came from has, so the
+   sound is played from there: that tab stays open behind this one until the sound is over (leaveSoon in 37-about-blank.js). */
+const OPSV=[['off','Off',0],['low','Quiet',.25],['mid','Normal',.55],['high','Loud',1]];
+const opVol=()=>(OPSV.find(v=>v[0]===store.get('open.vol','mid'))||OPSV[2])[2];
+const opClicked=w=>{try{return w.navigator.userActivation.hasBeenActive}catch(_){return false}};
+function opFrom(){
+  if(opClicked(window))return window;
+  try{const o=window.opener;if(o&&!o.closed&&opClicked(o))return o}catch(_){}
+  return window;
+}
+const OPS={a:null,k:'',ready:null,watch:null};
+const opFile=k=>'music/cove/open-'+k+'.mp3';
+/* newer than HM_PIN, so jsDelivr doesn't have these: the site itself, then GitHub */
+const opUrls=k=>[HM_LOCAL,HM_CDN[HM_CDN.length-1]].map(b=>b(opFile(k))).filter(Boolean);
+function opPrep(k){
+  if(OPS.a&&OPS.k===k)return OPS.ready;
+  opStop();if(!opVol())return OPS.ready=Promise.resolve();
+  const l=opUrls(k);let i=0,a;
+  try{a=new (opFrom().Audio)()}catch(_){a=new Audio()}
+  OPS.a=a;OPS.k=k;a.preload='auto';
+  return OPS.ready=new Promise(r=>{a.oncanplaythrough=r;a.onerror=()=>{if(++i<l.length)a.src=l[i];else r()};a.src=l[0]});
+}
+/* tells the tab this one came from that it can close now */
+function opDone(){try{window.__coveOpen='done'}catch(_){}}
+function opStop(){
+  const a=OPS.a;OPS.a=null;OPS.k='';if(OPS.watch){OPS.watch();OPS.watch=null}
+  if(a)try{a.onended=a.onerror=a.oncanplaythrough=null;a.pause()}catch(_){}
+}
+function opPlay(k){
+  const v=opVol();if(!v){opDone();return}
+  opPrep(k);const a=OPS.a,t0=performance.now(),over=()=>{if(OPS.a===a)opStop();opDone()};
+  a.volume=v;a.onended=over;
+  /* a busy computer can start it late: catch up with the picture, or leave it out when the moment has gone */
+  const sync=()=>{if(OPS.a!==a||a.ended)return;const s=(performance.now()-t0)/1000;if(s-a.currentTime>.12)a.currentTime=s};
+  a.play().then(()=>{if(performance.now()-t0>900)over();else{sync();setTimeout(sync,220)}}).catch(over);
+  /* Quick Pause, the cloak and leaving the tab cut it off at once */
+  const look=()=>{if(document.hidden||ROOT.classList.contains('covered'))over()},mo=new MutationObserver(look),tm=setTimeout(over,6500);
+  mo.observe(ROOT,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',look);
+  OPS.watch=()=>{mo.disconnect();clearTimeout(tm);document.removeEventListener('visibilitychange',look)};
+}
+/* gives the sound a moment to arrive, but never holds the launcher up for long */
+function openStart(k,bootOut,next){
+  const p=opVol()&&opClicked(opFrom())?Promise.race([opPrep(k),new Promise(r=>setTimeout(r,700))]):Promise.resolve();
+  p.then(()=>openRun(k,bootOut,next));
+}
+/* is the next tab going to want this one for its sound? Then have the sound here already */
+const opHold=()=>!!opVol()&&introSeen()&&!PENDING_INVITE&&effects()!=='off'&&openPref()!=='off';
+READY.then(()=>{if(!inBlank()&&blankClickOn()&&opHold())setTimeout(()=>(openPref()==='any'?['splash','wave','erupt','float']:[openKind()]).forEach(k=>{const a=new Audio(),l=opUrls(k);a.preload='auto';a.onerror=()=>{a.onerror=null;if(l[1])a.src=l[1]};a.src=l[0]}),1200)});
 let openOn=false;
 function openRun(kind,bootOut,next){
   const out=()=>{if(bootOut){const f=bootOut;bootOut=null;f();const b=$('#boot');if(b&&kind!=='float'&&kind!=='erupt')b.remove()}},X=OPX[kind];
   if(openOn||IN.on){out();if(next)next();return}
   const end=()=>{openOn=false;openPick='';inFree();if(host)host.remove();ROOT.classList.remove('intro-on');if(next)next()};
   let host=null;openOn=true;
-  if(!X){ROOT.classList.add('intro-on');out();introRise('float');setTimeout(end,1100);return}
+  if(!X){ROOT.classList.add('intro-on');out();opPlay('float');introRise('float');setTimeout(end,1100);return}
   host=document.createElement('div');host.className='opn';host.setAttribute('aria-hidden','true');document.body.appendChild(host);
   const at=t=>Math.max(0,(t-X.from)/X.speed*1000);
   const go=()=>{
-    if(!inWipe(X.how,X,host)){ROOT.classList.add('intro-on');out();introRise('float');setTimeout(end,1100);return}
+    if(!inWipe(X.how,X,host)){ROOT.classList.add('intro-on');out();opPlay('float');introRise('float');setTimeout(end,1100);return}
+    opPlay(kind);
     if(kind==='splash')host.animate([{opacity:0},{opacity:1}],{duration:190,easing:'ease-out'});
     /* the screen under it changes while the water covers everything */
     if(kind!=='erupt')setTimeout(()=>{ROOT.classList.add('intro-on');out()},kind==='splash'?200:at(1.12));
@@ -453,4 +507,4 @@ function openRun(kind,bootOut,next){
     setTimeout(()=>{ROOT.classList.add('intro-on');out()},bootOut?0:230);setTimeout(go,bootOut?300:260);
   }else go();
 }
-function openPreview(){const k=openKind();if(k==='off'||effects()==='off'){toast('No opening animation');return}openRun(k,null,null)}
+function openPreview(){const k=openKind();if(k==='off'||effects()==='off'){toast('No opening animation');return}openStart(k,null,null)}

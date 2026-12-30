@@ -61,12 +61,12 @@ function updOpen(){
   const t0=Date.now(),iv=setInterval(()=>{
     let up=false,gone=false;
     try{gone=w.closed;const d=w.document,k=d.querySelector('meta[name="launcher-build"]');up=!!k&&+k.content===want&&!d.documentElement.classList.contains('booting')&&!!d.querySelector('#mtabs button')}catch(_){}
-    if(up){clearInterval(iv);updDone();return}
+    if(up){clearInterval(iv);updDone(w);return}
     if(gone){clearInterval(iv);UPD.busy=false;updSay('The new tab was closed. This is still the old version.',true);return}
     if(Date.now()-t0>25000){clearInterval(iv);back('The new version didn’t start. Try again in a minute.')}
   },250);
 }
-function updDone(){updHide();leaveTab('The new version is open in your other tab.')}
+function updDone(w){updHide();leaveSoon(w,'The new version is open in your other tab.')}
 READY.then(()=>{
   setTimeout(updCheck,2500);setInterval(updCheck,5*60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-UPD.last>60000)updCheck()});

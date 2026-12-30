@@ -163,6 +163,7 @@ function go(n,opts){
   const stage=$('#stage'),y0=scY();
   if(at)goScroll[at]=y0;
   const dir=ORD.indexOf(n)<ORD.indexOf(at)?-1:1,anim=effects()!=='off'&&!!prev&&prev!==el&&!document.hidden;
+  if(prev)uiSay('tab',dir);
   $$('.sv').forEach(x=>{if(x!==el)x.classList.remove('on','leaving')});
   at=n;ind();
   build(n);

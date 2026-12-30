@@ -88,6 +88,16 @@ function leaveTab(title){
   },1000);
   $('button',g).onclick=go;
 }
+/* the same, once the new tab's opening animation has had its sound (see 41-intro.js). Coming back to this tab closes it right away */
+function leaveSoon(w,title){
+  let hold=false;try{hold=opHold()&&w.__coveOpen!=='done'}catch(_){}
+  if(!hold){leaveTab(title);return}
+  try{hmPauseAll()}catch(_){}try{seaHush(true)}catch(_){}
+  const t0=Date.now(),back=()=>{if(!document.hidden)end()};
+  const iv=setInterval(()=>{let done=true;try{done=w.closed||w.__coveOpen==='done'}catch(_){}if(done||Date.now()-t0>15000)end()},250);
+  const end=()=>{clearInterval(iv);document.removeEventListener('visibilitychange',back);removeEventListener('pointerdown',end,true);leaveTab(title)};
+  document.addEventListener('visibilitychange',back);addEventListener('pointerdown',end,true);
+}
 let abBusy=false;
 /* opens the about:blank copy. close=true also closes this tab, once the new one has its page. returns false when the
    popup was blocked. */
@@ -106,7 +116,7 @@ function blankGo(close){
     clearInterval(iv);
     if(!up){abBusy=false;if(!gone)shutTab(w);return}       /* it never started, so this one stays */
     if(close===false){abBusy=false;return}
-    leaveTab('The launcher is open in your other tab.');
+    leaveSoon(w,'The launcher is open in your other tab.');
   },60);
   return true;
 }

@@ -53,6 +53,7 @@ function tabSwap(o){
   /* always long enough to be able to open at its start */
   o.box.style.minHeight=Math.ceil((innerHeight-o.line)/z)+'px';
   o.swap();
+  if(o.old&&o.dir)uiSay('sub',o.dir);
   const old=o.old,anim=!!old&&!!o.dir&&effects()!=='off'&&!document.hidden;
   if(anim){old.style.overflow='clip';old.style.height=Math.max(1,(innerHeight-top0)/z)+'px'}       /* what is below the window plays no part */
   let y=y0;if(y0>=anchor-1)y=o.from===o.to?anchor:Math.max(anchor,mem[o.to]||0);

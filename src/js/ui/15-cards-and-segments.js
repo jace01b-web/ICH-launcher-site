@@ -15,7 +15,7 @@ const keyList=k=>{const v=store.get(k,[]);return Array.isArray(v)?v.filter(x=>ty
 const fav=()=>keyList('fav'),rec=()=>keyList('rec');
 const isFav=h=>fav().includes(h.key);
 function toggleFav(k){
-  let f=fav();const on=!f.includes(k);f=on?[...f,k]:f.filter(x=>x!==k);store.set('fav',f);
+  let f=fav();const on=!f.includes(k);uiSay(on?'fav':'unfav');f=on?[...f,k]:f.filter(x=>x!==k);store.set('fav',f);
   $$('[data-fav="'+CSS.escape(k)+'"]').forEach(b=>{
     b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
     b.classList.remove('beat');void b.offsetWidth;b.classList.add('beat');

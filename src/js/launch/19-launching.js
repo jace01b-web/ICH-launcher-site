@@ -223,6 +223,7 @@ function launch(h){
   if(h.main){mainFlow();return}
   if(!h.url){toast(h.name+' has no link yet.','err');return}
   const k=h.key||h.url,t=Date.now();if(openLock[k]&&t-openLock[k]<1200)return;openLock[k]=t;
+  uiSay('launch');
   pushRecent(h);openInTab(h,{ready:true});
   if(at==='home')fillHomeDynamic();
 }
@@ -286,10 +287,12 @@ function closePopupBlocked(){modalHide($('#pbBg'))}
    it again mid-exit simply cancels the exit. With effects off it is instant. */
 function modalShow(bg){
   if(!bg)return;
+  if(!bg.classList.contains('show'))uiSay('open');
   clearTimeout(bg._mt);bg.classList.remove('closing');bg.classList.add('show');
 }
 function modalHide(bg){
   if(!bg||!bg.classList.contains('show'))return;
+  if(!bg.classList.contains('closing'))uiSay('close');
   clearTimeout(bg._mt);
   if(effects()==='off'){bg.classList.remove('show','closing');return}
   bg.classList.add('closing');

@@ -21,6 +21,8 @@ function searchCmds(){
     set('Background quality','themes','1080p to still','video lag laggy slow performance','Quality'),set('Frame rate','effects','30, 60, 120 or unlimited','fps lag smooth hz slow','Frame rate'),
     set('Click effect','effects','A ring and sparks when you click','tap cursor mouse','Click effect'),set('Smooth scrolling','effects','Glide when you use a mouse wheel','','Smooth scrolling'),set('Effects','effects','Off, subtle or full','animations motion lag laggy slow performance','Effects'),
     set('Opening animation','effects','Splash, big wave, eruption and more','intro start startup load splash wave','When the launcher opens'),
+    set('Interface sounds','effects','Swishes between tabs and quiet button sounds','ui click swish audio volume mute noise sound effects sfx','Interface sounds'),
+    set('Opening sound','effects','Off, quiet, normal or loud','volume mute audio noise splash startup intro','Opening sound'),
     set('Launch delay','behavior','Wait before an app opens','seconds'),
     set('Website cloak','privacy','What your tab looks like','wikipedia algebra tab title icon disguise','Mode'),set('Hide shortcut','privacy','The key that hides the launcher','key k panic','Shortcut'),
     set('24-hour clock','clock','13:00 or 1:00 PM','time am pm','24-hour clock'),set('Nickname','personal','The name in your greeting','name','Nickname'),set('Clear cache','advanced','Download games again','storage reset','Clear the game cache')
