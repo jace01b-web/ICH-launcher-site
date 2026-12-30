@@ -4,7 +4,7 @@
    icon of launched app tabs and, from 3.3 and by default, of this tab too;
    they never imitate a page's content. launcherTitle()/launcherIcon() there
    decide which of the two this tab shows.) */
-const APP_TITLE='Sukis Chat Hub Launcher';
+const APP_TITLE='Sukis Cove';
 const tabName=()=>String(store.get('tabName','')||'').trim();
 const tabTitle=()=>tabName()||APP_TITLE;
 

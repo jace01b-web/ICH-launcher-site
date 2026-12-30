@@ -1,0 +1,146 @@
+/* ======================================================================
+   4.0: Sukis Cove. The loading screen, the intro, today's pick, the bar while scrolling
+   ====================================================================== */
+/* ---------- loading ---------- */
+#boot{background:#1c0d1f url(/*@datauri assets/ocean-poster.webp*/null) 50% 50%/cover;overflow:hidden}
+#boot::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 44%,rgba(12,5,14,.28),rgba(12,5,14,.72))}
+#boot .bw{position:relative;z-index:2;margin-top:-5vh;transition:transform .5s cubic-bezier(.3,0,.8,.4),opacity .34s}
+#boot.done .bw{transform:translateY(-14px) scale(1.03);opacity:0}
+#boot .bring,html[data-fxlevel] #boot .bring{width:88px;height:88px;margin:0 auto 22px;border-radius:50%;background:none;box-shadow:0 18px 44px rgba(10,2,14,.55);animation:cvBob 3.6s ease-in-out infinite}
+@keyframes cvBob{50%{transform:translateY(-7px) rotate(-1.5deg)}}
+#boot h1{font-size:30px;font-weight:750;letter-spacing:-.04em;color:#fff}
+#boot .bbar{width:176px;height:4px;margin:20px auto 13px;border-radius:4px;background:rgba(255,255,255,.18)}
+#boot .bbar i{background:#fff;box-shadow:none;border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+#boot p{font-size:13px;font-weight:550;color:rgba(255,255,255,.82)}
+/* the light on the water behind it breathes */
+#boot .b-glow{position:absolute;left:50%;top:41%;width:min(70vw,900px);aspect-ratio:1;translate:-50% -50%;z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,150,.34),rgba(255,90,130,.12) 52%,transparent);animation:cvGlow 3.6s ease-in-out infinite}
+@keyframes cvGlow{0%,100%{opacity:.55;scale:.94}50%{opacity:1;scale:1.05}}
+
+/* ---------- the intro ---------- */
+@font-face{font-family:"Cove";src:url(/*@datauri assets/fonts/cove.woff2*/null) format("woff2");font-weight:100 900;font-display:swap}
+#intro{position:fixed;inset:0;z-index:2147480000;outline:0;color:#fff;overflow:hidden}
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on .shell,html.intro-on #timeWrap,html.intro-on .toasts,html.intro-on .totop,html.intro-on #updbar{opacity:0}
+/* opacity only: visibility and pointer-events are inherited, and Chrome can leave them stuck on things introRise() animates */
+html.intro-on .sc-veil{opacity:0}
+.in-sea{position:absolute;inset:0;background:#1c0d1f 50% 50%/cover}
+.in-sea,.in-gate,.in-v{transition:opacity .9s ease}
+#intro.own .in-sea{opacity:0}
+.in-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#intro.play .in-v{opacity:1}
+/* very tall or very wide windows see the whole picture, melting into the water around it */
+#intro.letter .in-v{object-fit:contain}
+#intro.letter.play .in-sea{opacity:1;filter:brightness(.6)}
+#intro.veil{animation:scIn .5s ease both}
+#intro.wiped .in-v,#intro.wiped .in-sea,#intro.wiped .in-gate{visibility:hidden}
+#intro.out{pointer-events:none}
+.in-w{position:absolute;inset:0;width:100%;height:100%}
+.in-gate{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;background:radial-gradient(70% 60% at 50% 46%,rgba(14,5,16,.42),rgba(14,5,16,.12) 70%,rgba(14,5,16,.35));transition:opacity .7s ease,visibility 0s .7s}
+#intro.gate .in-gate{opacity:1;visibility:visible;transition-delay:0s}
+.in-gate-in{text-align:center;padding:24px;margin-top:-3vh}
+/* the name, the way the film writes it: standing in the water, with its reflection rippling below */
+.in-gate h2{position:relative;font-family:"Cove","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(70px,11.6vw,200px);line-height:.82;letter-spacing:.004em}
+.in-gate h2>span{display:block;padding:.16em .06em .03em;margin:-.16em -.06em -.03em;background:linear-gradient(#fff 34%,#ffd3d6 66%,#ff97a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(60,6,40,.35))}
+.in-ref{display:block;position:relative;left:50%;translate:-50% 0;margin-top:.035em;height:.5em}
+.in-gate p{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;font-size:15px;font-weight:500;color:rgba(255,255,255,.86);text-shadow:0 1px 10px rgba(20,4,20,.6)}
+.in-gate p svg{width:18px;height:18px}
+.in-gate-in>*{opacity:0;translate:0 26px}
+#intro.gate .in-gate-in>*{opacity:1;translate:0 0;transition:opacity .8s ease,translate 1s cubic-bezier(.16,.84,.28,1)}
+#intro.gate .in-gate-in>:nth-child(2){transition-delay:.12s}#intro.gate .in-gate-in>:nth-child(3){transition-delay:.22s}#intro.gate .in-gate-in>:nth-child(4){transition-delay:.32s}
+.in-dive{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;height:60px;min-width:200px;margin-top:8px;padding:0 38px;border-radius:30px;background:#fff;color:#3a0f2c;font-size:18px;font-weight:700;letter-spacing:-.02em;box-shadow:0 16px 44px rgba(40,4,30,.4);cursor:pointer}
+.in-dive span{position:relative;display:inline-block;transition:transform .25s cubic-bezier(.16,.84,.28,1)}
+.in-dive i{position:absolute;left:-10%;right:-10%;top:100%;height:150%;border-radius:46% 54% 0 0/22% 18% 0 0;background:linear-gradient(#ff9fb4,#ff6f91);transition:transform .55s cubic-bezier(.16,.84,.28,1)}
+.in-dive:hover i,.in-dive:focus-visible i{transform:translateY(-34%)}
+.in-dive:active{transform:scale(.97)}
+/* the button fills up while the film arrives */
+#intro.wait .in-dive{cursor:default}#intro.wait .in-dive i{transform:translateY(calc(-34% - var(--in-p,.2)*50%))}
+.in-dive:focus-visible,.in-bar :focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}.in-dive:focus-visible{border-radius:30px}
+/* ---- the controls: part of the picture, no boxes ---- */
+.in-shade{position:absolute;right:0;bottom:0;width:min(720px,90%);height:300px;pointer-events:none;background:radial-gradient(100% 100% at 100% 100%,rgba(10,2,12,.72),rgba(10,2,12,.34) 42%,transparent 74%);opacity:0;transition:opacity .8s ease}
+.in-bar{position:absolute;right:calc(40px + var(--safeR,0px));bottom:calc(34px + var(--safeB,0px));display:flex;align-items:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+#intro.can .in-bar{opacity:1;visibility:visible;transition-delay:0s}#intro.can .in-shade{opacity:1}
+#intro.can .in-bar>*{animation:cvIn .9s cubic-bezier(.16,.84,.28,1) both}#intro.can .in-skip{animation-delay:.08s}
+@keyframes cvIn{from{opacity:0;translate:0 22px}}
+.in-bar button{color:#fff;cursor:pointer;background:none;border:0}
+/* SKIP fills with water from the bottom when you point at it */
+.in-skip{display:flex;align-items:center;gap:13px;padding:8px 4px}
+.in-sk{position:relative;font-family:"Cove","Arial Narrow",sans-serif;font-weight:760;font-size:46px;line-height:.8;letter-spacing:.012em;text-shadow:0 2px 22px rgba(20,2,20,.55)}
+.in-sk b{position:absolute;inset:-6px 0;padding:6px 0;font:inherit;font-weight:inherit;text-shadow:none;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='120'%3E%3Cpath d='M0 8q10-9 20 0t20 0 20 0 20 0V120H0Z' fill='%23ff6f91'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:80px 120px;background-position:0 62px;transition:background-position .7s cubic-bezier(.16,.84,.28,1)}
+.in-skip:hover b,.in-skip:focus-visible b{background-position:80px -8px}
+.in-ar{width:33px;height:22px;fill:none;stroke:#fff;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 10px rgba(20,2,20,.5))}
+.in-ar path{transition:transform .4s cubic-bezier(.16,.84,.28,1),stroke .3s}.in-ar path+path{transition-delay:.04s}
+.in-skip:hover .in-ar path,.in-skip:focus-visible .in-ar path{transform:translateX(6px);stroke:#ff8aa5}
+.in-skip:active{scale:.95}
+/* volume: four bars that dance with the film, and a slider that slides out beside them */
+.in-vol{display:flex;align-items:center;gap:14px}
+.in-mute{display:flex;align-items:center;gap:4px;height:44px;padding:0 6px}
+.in-mute s{display:block;width:4.5px;height:26px;border-radius:3px;background:#fff;transform:scaleY(calc(.2 + var(--v,1)*.55));transition:transform .3s,opacity .3s;box-shadow:0 2px 12px rgba(20,2,20,.5)}
+#intro.play:not(.muted) .in-mute s{animation:cvBar .9s ease-in-out infinite alternate}.in-mute s:nth-child(2){animation-delay:-.5s!important}.in-mute s:nth-child(3){animation-delay:-.2s!important}.in-mute s:nth-child(4){animation-delay:-.75s!important}
+@keyframes cvBar{from{transform:scaleY(calc(.16 + var(--v,1)*.14))}to{transform:scaleY(calc(.2 + var(--v,1)*.8))}}
+#intro.muted .in-mute s{transform:scaleY(.17);opacity:.6}
+.in-vol input{-webkit-appearance:none;appearance:none;width:0;opacity:0;height:24px;margin:0;background:none;cursor:pointer;transition:width .45s cubic-bezier(.16,.84,.28,1),opacity .25s}
+.in-vol:hover input,.in-vol:focus-within input{width:116px;opacity:1}
+.in-vol input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff calc(var(--v,1)*100%),rgba(255,255,255,.28) 0)}
+.in-vol input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff calc(var(--v,1)*100%),rgba(255,255,255,.28) 0)}
+.in-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(20,2,20,.5)}
+.in-vol input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+@media(hover:none){.in-vol input{display:none}}
+/* holding still: the pointer goes, and the controls step back */
+#intro.idle,#intro.idle *{cursor:none!important}
+#intro.idle .in-bar{opacity:.5}#intro.idle .in-shade{opacity:.5}
+#intro.out .in-bar,#intro.out .in-shade{opacity:0;transition-duration:.25s}
+#intro.wiped .in-bar{visibility:hidden}
+@media(max-width:560px){.in-bar{right:22px;bottom:calc(26px + var(--safeB,0px));gap:18px}.in-sk{font-size:38px}}
+
+/* ---------- the bar: nothing reads through it once the page moves ---------- */
+.topbar::before,html[data-blur] .topbar::before{content:"";display:block!important;position:absolute;z-index:-1;inset:0 0 -18px;opacity:0;pointer-events:none;background:linear-gradient(180deg,#0c090f 0,#0c090f calc(100% - 26px),rgba(12,9,15,0));transition:opacity .22s ease}
+html.sc-top .topbar::before{opacity:.97}
+
+/* ---------- ocean sound ---------- */
+#btnSea svg{width:20px;height:20px}
+#btnSea.on{background:#fff;border-color:#fff;color:#0b0b0d}
+html[data-fxlevel="full"] #btnSea.on svg{animation:cvBob2 2.4s ease-in-out infinite}
+@keyframes cvBob2{50%{transform:translateY(-2px)}}
+@media(max-width:560px){#btnSea{display:none}}
+
+/* ---------- today's pick ---------- */
+.h4-side{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.h4-side .h4-row{justify-content:flex-end}
+.pick{position:relative;width:min(392px,100%);display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:12px;border-radius:26px;background:var(--pane);border:1px solid var(--line2);text-align:left;cursor:pointer;text-shadow:none;transition:border-color .16s,background .16s}
+.pick:hover{border-color:var(--line4)}
+.pick .cv{position:relative;display:block;aspect-ratio:16/11;border-radius:16px;overflow:hidden}
+.pick .cv .po{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background-size:cover;background-position:50% 50%}
+.pick small{display:block;font-size:13px;color:var(--tx3)}
+.pick b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:18px;line-height:1.2;font-weight:660;letter-spacing:-.025em;color:#fff}
+.pick .pk-go{display:inline-flex;align-items:center;gap:7px;margin-top:10px;height:34px;padding:0 15px;border-radius:17px;background:var(--lift2);font-size:13.5px;font-weight:600;color:#fff;transition:background .16s,color .16s}
+.pick:hover .pk-go{background:#fff;color:#0b0b0d}
+.pick .pk-go svg{width:12px;height:12px}
+@media(max-width:900px){.h4-side{align-items:flex-start;width:100%}.h4-side .h4-row{justify-content:flex-start}}
+@media(max-width:620px){.pick{width:100%;grid-template-columns:128px minmax(0,1fr)}}
+
+.pick-w{position:relative;width:min(392px,100%)}.pick-w .pick{width:100%}
+.pick>span:last-child{min-width:0;padding-right:26px}
+.pick-x{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--tx3);cursor:pointer;transition:background .16s,color .16s}
+.pick-x:hover,.pick-x:focus-visible{background:var(--lift2);color:#fff}.pick-x svg{width:13px;height:13px}
+@media(max-width:620px){.pick-w{width:100%}}
+
+/* the tour's voice button */
+.ob-vo{display:grid;place-items:center;width:34px;height:34px;margin:-8px -6px -8px auto;border-radius:50%;color:var(--tx3)}
+.ob-vo:hover{color:#fff;background:var(--lift)}.ob-vo svg{width:18px;height:18px}
+.ob.center .ob-vo{position:absolute;right:20px;top:20px;margin:0}
+
+.ob-ic svg,.ob-ic .gi{width:22px!important;height:22px!important;font-size:22px}
+.in-gate p.in-what{margin:14px 0 26px;font-size:clamp(18px,1.7vw,25px);font-weight:620;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+
+/* the opening animation */
+.opn{position:fixed;inset:0;z-index:2147480000;pointer-events:none;overflow:hidden}
+
+/* ---------- notifications sit in the corner, level with the dock ---------- */
+.toasts{right:20px;bottom:calc(20px + var(--safeB))}
+body:has(.totop.on) .toasts{bottom:calc(82px + var(--safeB))}
+@media(max-width:1100px){.toasts,body:has(.totop.on) .toasts{bottom:calc(98px + var(--safeB))}}
+@media(max-width:560px){.toasts,body:has(.totop.on) .toasts{right:12px;bottom:calc(84px + var(--safeB))}}
+
+/* the count beside the filters never pushes them around */
+.ctrl .ccount{min-width:66px;text-align:right;font-variant-numeric:tabular-nums}

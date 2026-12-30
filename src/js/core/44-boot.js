@@ -28,10 +28,12 @@
       const wait=Math.max(0,320-(performance.now()-t0));
       setTimeout(()=>{
         try{ind.done=false;ind();segs.forEach(x=>x.place());setInd.done=false;setInd()}catch(e){console.error(e)}
-        bootEl.classList.add('done');ROOT.classList.remove('booting');
-        setTimeout(()=>bootEl.remove(),500);
-        bootReady();
-        hmGate(()=>{obAuto();wnAuto()});    /* 3.4: the holiday-music question comes before the tour */
+        /* the intro, if this visit gets one, starts from under the loading screen */
+        introGate(()=>{
+          bootEl.classList.add('done');ROOT.classList.remove('booting');
+          setTimeout(()=>bootEl.remove(),500);
+          bootReady();
+        },()=>hmGate(()=>{obAuto();wnAuto()}));    /* 3.4: the holiday-music question comes before the tour */
       },wait);
     });
   }else{ROOT.classList.remove('booting');bootReady();hmGate(()=>{obAuto();wnAuto()})}

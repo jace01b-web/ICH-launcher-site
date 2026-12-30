@@ -51,8 +51,8 @@ html[data-fxlevel] .card.cover:is(:hover,:focus-visible),.jump:hover{background:
 .favr>.gi{color:var(--tx3)}.favr:hover{background:var(--glass2);border-color:var(--line4)}
 
 /* ---------- hubs, links and proxies: no picture, so the name does the work ---------- */
-#libGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;align-items:stretch}
-#libGrid .grp-h{margin:26px 0 0}#libGrid .grp-h:first-child{margin-top:4px}
+:is(#libGrid,.lgrid){grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;align-items:stretch}
+:is(#libGrid,.lgrid) .grp-h{margin:26px 0 0}:is(#libGrid,.lgrid) .grp-h:first-child{margin-top:4px}
 .card:not(.cover),html[data-blur] .card:not(.cover){position:relative;display:block;min-height:112px;padding:18px 44px 18px 20px;border-radius:20px}
 .card:not(.cover) .hub-nm{font-size:16.5px;font-weight:650;letter-spacing:-.03em}
 .card:not(.cover) .hub-desc{margin-top:5px;font-size:13.4px;line-height:1.42;-webkit-line-clamp:3}
@@ -60,13 +60,13 @@ html[data-fxlevel] .card.cover:is(:hover,:focus-visible),.jump:hover{background:
 .card:not(.cover)>.ext{top:auto;right:12px;bottom:12px}
 .covers.px{grid-template-columns:repeat(3,minmax(0,1fr))}.covers.px .hub-nm{font-size:19px}.covers.px .hub-desc{min-height:0}
 .grid.more{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
-html[data-layout="list"] #libGrid{grid-template-columns:minmax(0,1fr);gap:8px!important}html[data-layout="list"] #libGrid .card{min-height:0}
-html[data-layout="tiles"] #libGrid{grid-template-columns:repeat(5,minmax(0,1fr))}html[data-layout="tiles"] #libGrid .card{min-height:0}
+html[data-layout="list"] :is(#libGrid,.lgrid){grid-template-columns:minmax(0,1fr);gap:8px!important}html[data-layout="list"] :is(#libGrid,.lgrid) .card{min-height:0}
+html[data-layout="tiles"] :is(#libGrid,.lgrid){grid-template-columns:repeat(5,minmax(0,1fr))}html[data-layout="tiles"] :is(#libGrid,.lgrid) .card{min-height:0}
 
-@media(max-width:1000px){.covers,.jumps,.favrs,#libGrid,.grid.more{grid-template-columns:repeat(2,minmax(0,1fr))}.covers.px{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.covers,.jumps,.favrs,:is(#libGrid,.lgrid),.grid.more{grid-template-columns:repeat(2,minmax(0,1fr))}.covers.px{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
   .hero4{flex-direction:column;align-items:flex-start;gap:20px}.h4-side{padding:0}
-  .covers,.jumps,#libGrid{gap:9px!important}.favrs,.grid.more{grid-template-columns:minmax(0,1fr)}
+  .covers,.jumps,:is(#libGrid,.lgrid){gap:9px!important}.favrs,.grid.more{grid-template-columns:minmax(0,1fr)}
   .card.cover,html[data-blur] .card.cover,.jump{padding:6px 6px 11px;border-radius:19px}.card.cover .hub-nm,.jump b{font-size:14.5px}.card.cover .hub-desc{-webkit-line-clamp:1;min-height:0;font-size:12.6px}.card.cover .nm,.jump .jp-t{padding:9px 6px 0}
   .cv-go{display:none}
 }

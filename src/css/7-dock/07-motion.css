@@ -72,7 +72,7 @@ html .sv.leaving{display:block!important;position:absolute;animation:none!import
 .stage.sliding{overflow:clip}
 #setPanes{position:relative}#setPanes.sliding{clip-path:inset(0 -24px -200vh -24px)}
 .setpane.out{display:block!important;position:absolute;top:0;left:0;right:0;pointer-events:none;animation:none!important}
-.lib-view{position:relative}.lgrid.off{display:none}.lgrid.out{display:grid;position:absolute;top:0;left:0;right:0;pointer-events:none}
+.lib-view{position:relative}.lgrid{align-content:start}.lgrid.off{display:none}.lgrid.out{display:grid;position:absolute;top:0;left:0;right:0;pointer-events:none}
 /* no card or panel animates by itself when it is shown: older styles did, on every card at once, which is what made
    changing tab in Games stutter. slide(), libRedo() and riseWatch() do it instead, only for what is on screen */
 .card,.sv.on .card,.setpane.on .grpset,.sv.on>.wrap>*{animation:none!important}

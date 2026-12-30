@@ -1,8 +1,10 @@
 {
- "v": "3.9.4",
- "build": "20261230015439",
+ "v": "4.0",
+ "build": "20261230223223",
  "notes": [
-  "Fixed: an app could sit on “Preparing…” forever. The loading screen now shows progress, says when nothing is coming through, and has a Try again button.",
-  "Apps now ask before closing or refreshing while they’re still loading too."
+  "New name! The launcher is now Sukis Cove. The Chat Hub keeps its name, and everything saved here stays.",
+  "It has an intro now. Watch it again any time in Settings › Personalization.",
+  "The launcher opens with a splash. Pick a different opening animation in Settings › Effects.",
+  "Ocean sound: press the wave button at the top for waves and gulls in the background."
  ]
 }

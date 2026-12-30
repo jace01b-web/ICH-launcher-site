@@ -29,7 +29,7 @@ async function updCheck(){
   UPD.look=false;
 }
 /* never on top of the tour, a question, the cloak or an app */
-const updWait=()=>document.hidden||!READY_DONE||launching||CK.on||$$('.modal-bg.show').length>0||$('#qpause').classList.contains('on')||['ob-open','app-open','booting','covered'].some(c=>ROOT.classList.contains(c));
+const updWait=()=>document.hidden||!READY_DONE||launching||CK.on||$$('.modal-bg.show').length>0||$('#qpause').classList.contains('on')||['ob-open','app-open','booting','covered','intro-on'].some(c=>ROOT.classList.contains(c));
 function updShow(){
   if(UPD.bar||!UPD.next)return;
   if(updWait()){setTimeout(updShow,1500);return}

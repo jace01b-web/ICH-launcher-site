@@ -45,7 +45,7 @@ function heroPaint(){
   }
 }
 const FOOT='<footer class="foot">'
- +'<div class="foot-card"><span class="fc-i">'+ichMark({label:'Sukis Chat Hub'})+'</span><div><b>Sukis Chat Hub Launcher</b><span>Version '+LVER+' · made by <strong>Jace</strong></span></div></div>'
+ +'<div class="foot-card"><span class="fc-i">'+ichMark({label:'Sukis Chat Hub'})+'</span><div><b>Sukis Cove</b><span>Version '+LVER+' · made by <strong>Jace</strong></span></div></div>'
  +'<div class="tqq"><span class="tqq-badge">TQQ</span><div class="tqq-txt"><small>Name inspiration</small><b>The Quintessential Quintuplets</b></div>'
  +'<div class="tqq-sis" aria-hidden="true"><i style="background:#ff9ec4"></i><i style="background:#b78cff"></i><i style="background:#5aa9ff"></i><i style="background:#5ee08a"></i><i style="background:#ff5d73"></i></div></div>'
  +'<div class="foot-keys"><kbd>1</kbd>–<kbd>5</kbd> sections · <kbd>/</kbd> search · <kbd>Esc</kbd> close</div></footer>';
@@ -88,6 +88,19 @@ function loadNote(){
 /* The dashboard reads top to bottom in order of what you came for: who and
    when (the greeting), the main site, Halcyon, your own things (favorites and recent),
    Suki's games, then the at-a-glance tiles and the main-site tour. */
+/* one of Suki's games, a different one every day. The X closes today's; Settings > Personalization turns it off for good */
+const pickDay=()=>now().toDateString();
+function pickCard(list){
+  const l=list.filter(hasArt);if(!l.length||store.get('pickOn',true)===false||store.get('pickShut','')===pickDay())return '';
+  const n=now(),day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),h=l[(day*7)%l.length];
+  return '<div class="pick-w"><button class="pick" type="button" data-k="'+esc(h.key)+'"><span class="cv">'+art(h)+'</span><span><small>Today’s pick</small><b>'+esc(h.name)+'</b><span class="pk-go">'+svgi('play')+'Play</span></span></button><button class="pick-x" type="button" aria-label="Close today’s pick" title="Close">'+svgi('x')+'</button></div>';
+}
+function pickClose(){
+  store.set('pickShut',pickDay());const w=$('.pick-w');if(!w)return;
+  const gone=()=>w.remove();
+  if(effects()==='off')gone();else w.animate([{opacity:1,scale:1},{opacity:0,scale:.95,translate:'0 8px'}],{duration:220,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).onfinish=gone;
+  toast('Closed. New pick tomorrow');
+}
 function renderHome(){
   const sukis=ALL.filter(h=>h.group==='Apps By Suki');
   const hor=sukis.find(h=>h.arena),rest=sukis.filter(h=>!h.arena&&!h.main);
@@ -95,7 +108,7 @@ function renderHome(){
   h.push('<div class="wrap">');
   h.push('<header class="hero4">'
     +'<div class="h4-clock"><p id="greetDate"></p><button class="h4-time" id="heroClock" type="button" title="Clock and date" aria-label="Clock. Show the launcher another day" aria-haspopup="dialog"><span id="heroT"></span></button><p class="h4-info" id="greetLine"></p></div>'
-    +'<div class="h4-side">'
+    +'<div class="h4-side">'+pickCard(rest)
     +'<div class="h4-row"><span class="h3-hol" id="greetHol" hidden></span><button class="xm-gift" id="xmGift" type="button" hidden><span aria-hidden="true">🎁</span>Open a gift</button><button class="xm-gift ny-boom" id="nyBoom" type="button" hidden><span aria-hidden="true">🎆</span>Light the fireworks</button></div></div></header>');
   h.push(featCard());
   if(hor)h.push(arena(hor));                 /* Halcyon, right under the Chat Hub */

@@ -86,7 +86,7 @@ html[data-design="modern"] .tile,html[data-design="modern"] .opt,.tile:hover{pad
   .setwrap{grid-template-columns:minmax(0,1fr)}.setnav{border-radius:20px}
 }
 @media(max-width:560px){
-  #libGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#libGrid>.card:not(.cover){grid-column:1/-1}
+  :is(#libGrid,.lgrid){grid-template-columns:repeat(2,minmax(0,1fr))}:is(#libGrid,.lgrid)>.card:not(.cover){grid-column:1/-1}
   .tiles{grid-template-columns:minmax(0,1fr)}.tile.s2{grid-column:auto}
   .grpset{padding:17px}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tt .pv{height:86px}
   .ctrl .segc{max-width:100%;overflow-x:auto}

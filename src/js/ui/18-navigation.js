@@ -10,7 +10,7 @@ function renderNav(){
       +'<b>'+n+'</b>'+'</button>').join('')
    +'</div>';
   nav.innerHTML='<div class="brand"><span class="bi">'+ichMark({label:'Sukis Chat Hub'})+'</span>'
-    +'<span class="bt"><b>Sukis Chat Hub</b><small>Launcher '+LVER+'</small></span></div>'
+    +'<span class="bt"><b>Sukis Cove</b><small>'+LVER+'</small></span></div>'
     +'<div class="nlabel">Library</div>'+tabsHtml
     +'<div class="nspace"></div>'
     +'<div class="nfoot">'
@@ -53,7 +53,7 @@ function navKeySync(){
 function renderTopbar(){
   const tb=$('#topbar');if(!tb)return;
   tb.hidden=false;
-  tb.innerHTML='<button class="tb-brand" id="tbBrand" type="button" aria-label="Sukis Chat Hub Launcher, go to Home">'+ichMark({label:''})+'<b>Sukis Chat Hub</b></button>'
+  tb.innerHTML='<button class="tb-brand" id="tbBrand" type="button" aria-label="Sukis Cove, go to Home">'+ichMark({label:''})+'<b>Sukis Cove</b></button>'
    +'<div class="sbar" id="sbarTop">'+svgi('search','si')+''
      +'<input class="search" id="q" placeholder="Search apps, themes and settings" autocomplete="off" spellcheck="false" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">'
      +'<kbd title="Press / to search">/</kbd><button class="sclear" id="qClear" type="button" aria-label="Clear search">'+svgi('x')+'</button>'
@@ -61,12 +61,14 @@ function renderTopbar(){
    +'<div class="tspace"></div>'
    +'<div class="tact">'
      +hmBtnHtml()
+     +'<button class="abtn icon" id="btnSea" type="button" title="Ocean sound" aria-label="Ocean sound" aria-pressed="false">'+svgi('waves')+'</button>'
      +'<button class="holchip" id="holChip" type="button" hidden></button>'
      +'<button class="abtn icon" id="btnTab" type="button" title="Open the launcher in a separate tab" aria-label="Open the launcher in a separate tab">'+svgi('tab')+'</button>'
      +'<button class="abtn pz" id="btnPause" type="button" title="Quick Pause">'+svgi('hide')+'<span class="lb">Quick Pause</span></button>'
      +'<button class="abtn icon" id="btnSet" type="button" title="Settings" aria-label="Settings">'+svgi('cog')+'</button>'
    +'</div>';
   $('#tbBrand').onclick=()=>go('home');
+  $('#btnSea').onclick=()=>seaSet(!seaOn());
   $('#btnTab').onclick=()=>openTabDialog();
   $('#btnPause').onclick=()=>quickHide('button');
   $('#btnSet').onclick=()=>go('set');

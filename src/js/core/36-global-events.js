@@ -12,6 +12,7 @@ $('#stage').addEventListener('click',e=>{
   if(e.target.closest('#mainGo')){mainFlow();return}
   if(e.target.closest('#holTile')){go('set');setTimeout(()=>showCat('themes'),0);return}
   const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
+  if(e.target.closest('.pick-x')){pickClose();return}
   const x=e.target.closest('[data-ext]');if(x){e.stopPropagation();launchExternal(byKey[x.dataset.ext]);return}
   const u=e.target.closest('[data-url]');
   if(u){e.stopPropagation();if(!openPlain(u.dataset.url))popupBlocked(null);return}
@@ -57,7 +58,7 @@ let ttRaf=0;
 const tt=$('#totop');
 addEventListener('scroll',()=>{
   if(ttRaf)return;
-  ttRaf=requestAnimationFrame(()=>{ttRaf=0;tt.classList.toggle('on',scrollY>480);ROOT.classList.toggle('scrolled',scrollY>120)});
+  ttRaf=requestAnimationFrame(()=>{ttRaf=0;tt.classList.toggle('on',scrollY>480);ROOT.classList.toggle('scrolled',scrollY>120);ROOT.classList.toggle('sc-top',scrollY>14)});
 },{passive:true});
 tt.onclick=()=>ssTo(0);
 

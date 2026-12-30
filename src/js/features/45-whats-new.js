@@ -37,12 +37,14 @@ function wnBuild(){
      +UPDATES.slice(1).map(o=>'<div class="wn-prev"><b>'+esc(o.v)+'</b><span>'+esc(o.date||'')+'</span>'+list(o.notes)+'</div>').join('')+'</details>':'')
    +'<div class="mact">'
      +'<button class="btn pri" id="wnOk" type="button">Got it</button>'
+     +(u.intro?'<button class="btn sec" id="wnIntro" type="button">'+svgi('play')+'Watch the intro</button>':'')
      +(app?'<button class="btn sec" id="wnOpenApp" type="button">Open '+esc(app.name)+'</button>':'')
    +'</div></div>';
   document.body.appendChild(bg);
   const close=()=>{store.set(WN_KEY,LVER);modalHide(bg)};
   bg.addEventListener('mousedown',e=>{if(e.target===bg)close()});
   bg.querySelector('#wnX').onclick=close;bg.querySelector('#wnOk').onclick=close;
+  const wi=bg.querySelector('#wnIntro');if(wi)wi.onclick=()=>{close();introReplay()};
   const oa=bg.querySelector('#wnOpenApp');if(oa)oa.onclick=()=>{close();launch(app)};
   return bg;
 }

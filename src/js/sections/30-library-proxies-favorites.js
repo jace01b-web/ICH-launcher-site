@@ -12,7 +12,7 @@ function renderLib(){
      +'<div class="segc" id="libLay" role="group" aria-label="Layout">'
         +'<button type="button" data-k="cards" title="Cards" aria-label="Cards layout">'+svgi('grid')+'</button>'
         +'<button type="button" data-k="list" title="List" aria-label="List layout">'+svgi('rows')+'</button>'
-        +'<button type="button" data-k="tiles" title="Tiles" aria-label="Tiles layout">'+svgi('box')+'</button></div>'
+        +'<button type="button" data-k="tiles" title="Tiles" aria-label="Tiles layout">'+svgi('tiles')+'</button></div>'
      +'<span id="libSortHost"></span>'
      +'<span class="ccount" id="libCount"></span>'
    +'</div>'

@@ -56,9 +56,12 @@ const HM_HOME=(()=>{try{const u=new URL(document.baseURI||location.href);return 
    won't let Web Audio touch file:// audio, so that case plays the files directly (plain mode). */
 const HM_FILE=!!HM_HOME&&HM_HOME.protocol==='file:';
 const HM_LOCAL=f=>{try{return HM_HOME?new URL(f,HM_HOME).href:null}catch(_){return null}};
+/* jsDelivr won't serve a repo bigger than 50 MB, and the intro videos take this one past that. HM_PIN is the last version before
+   them, which it keeps serving: the songs and backgrounds still come from there. Newer files come from the site itself or GitHub. */
+const HM_PIN='f8fd66278ff80e685eb7f7ed32a9e323d2c5f7e8';
 const HM_CDN=[
-  f=>'https://cdn.jsdelivr.net/gh/'+HM_REPO+'@'+HM_BR+'/'+f,
-  f=>'https://fastly.jsdelivr.net/gh/'+HM_REPO+'@'+HM_BR+'/'+f,
+  f=>'https://cdn.jsdelivr.net/gh/'+HM_REPO+'@'+HM_PIN+'/'+f,
+  f=>'https://fastly.jsdelivr.net/gh/'+HM_REPO+'@'+HM_PIN+'/'+f,
   f=>'https://raw.githubusercontent.com/'+HM_REPO+'/'+HM_BR+'/'+f
 ];
 const HM_BASES=HM_FILE?[HM_LOCAL,...HM_CDN]:[...HM_CDN,HM_LOCAL];
@@ -73,7 +76,7 @@ const hmSet=()=>{const k=hmSetKey();return k?HM_SETS[k]:null};
 const hmAvail=()=>!!hmSet();
 const hmGain=v=>v<=0?0:Math.pow(v/100,2);   /* a perceptual volume curve: 60 → -8.9 dB, 30 → -21 dB */
 const hmFmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+pad(s%60)};
-const hmCovered=()=>ROOT.classList.contains('covered')||ROOT.classList.contains('app-open');
+const hmCovered=()=>ROOT.classList.contains('covered')||ROOT.classList.contains('app-open')||ROOT.classList.contains('intro-on');
 
 const HM={ctx:null,wa:false,decks:null,cur:0,key:null,idx:0,running:false,userPaused:false,unlocked:false,
   armed:false,ever:false,xf:null,hideT:0,tick:0,saved:0,nextIdx:-1,hist:[],bag:[],fails:0,base:null,errToast:0,seekDrag:false,lastState:''};

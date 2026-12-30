@@ -180,7 +180,13 @@ WIRE.themes=()=>{
 };
 
 /* ---- 3. Effects ---- */
-PANES.effects=()=>grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
+PANES.effects=()=>grp('Opening animation','',
+  row('When the launcher opens','Plays each time after the intro. Pick one to see it.','<span id="opHost"></span><button class="btn sec sm" id="opPlay" type="button">'+svgi('play')+'Play</button>'))
++grp('Sound','',
+  tgl('tsea','Ocean sound','Waves and a few gulls in the background. The wave button at the top does the same. It goes quiet while an app or music is playing.',seaOn())
+ +segRow('Volume','','seaTabs',SEAV.map(v=>[v[0],v[1]]))
+ +tgl('tvo','Voice in the tutorial','Reads each step out loud.',obVoOn()))
++grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
   segRow('Effects','Off removes decorative animation entirely. Subtle keeps short transitions. Full adds the moving backgrounds’ extras and livelier transitions.','fxTabs',[['off','Off'],['subtle','Subtle'],['full','Full']])
  +(reduce?note('Your system is set to <b>reduce motion</b>, so the launcher defaults to Off. Choosing Subtle or Full here overrides that for this browser.'):'')
  +segRow('Frame rate','For the backgrounds and effects the launcher draws. Unlimited follows your screen, so a 144 Hz monitor gets 144. The video backgrounds keep the speed they were filmed at.','fpsTabs',FPSOPT)
@@ -190,6 +196,11 @@ PANES.effects=()=>grp('Motion and effects','How much the launcher moves. Turn it
  +tgl('tfx','Seasonal decorations and particles','Hanging lights, lanterns, bats, snow, fireworks and the rest, on holiday themes, plus the animated backgrounds. Particles run at Subtle and Full and stop at Off.',themeFxOn())
  +note('Animations pause while this tab is in the background. Animated backgrounds have their own quality setting in <b>Settings → Themes</b>.'));
 WIRE.effects=()=>{
+  dd($('#opHost'),{label:'Opening animation',value:openPref(),items:OPENS.map(([k,l])=>({value:k,label:l})),onChange:k=>{store.set('openAnim',k);if(k!=='off')setTimeout(openPreview,260)}});
+  $('#opPlay').onclick=openPreview;
+  $('#tsea').onclick=()=>seaSet(!seaOn());
+  seg($('#seaTabs'),k=>store.set('sea.vol',k),store.get('sea.vol','mid'));
+  bindToggle('tvo','ob.voice');
   seg($('#fxTabs'),k=>{store.set('effects',k);applyEffects();sceneRefresh();toast('Effects: '+k)},effects());
   seg($('#fpsTabs'),k=>{store.set('fps',+k);store.set('fps.low',false);toast('Frame rate: '+FPSOPT.find(x=>x[0]===k)[1])},String(fpsCap()));
   bindToggle('tck','clickFx',on=>toast(on?'Click effect on':'Click effect off'));
@@ -408,11 +419,16 @@ WIRE.clock=()=>{
 PANES.personal=()=>grp('You','Small touches.',
   row('Nickname','Used in your greeting on Home.',
     '<input class="field w" id="nick" maxlength="24" placeholder="What should we call you?" value="'+esc(store.get('nick','Guest'))+'">')
- +row('Start on','Which section the launcher opens on.','<span id="startTabHost"></span>'))
+ +row('Start on','Which section the launcher opens on.','<span id="startTabHost"></span>')
+ +tgl('tpick','Today’s pick','A different game next to the clock on Home every day.',store.get('pickOn',true)!==false))
  +grp('Getting started','',
-  row('Replay the tutorial','The short guided tour from your first visit: where everything is and how it works.',
+  row('Watch the intro again','The Sukis Cove video from your first visit.',
+    '<button class="btn sec sm" id="inReplay" type="button">'+svgi('play')+'Play intro</button>')
+ +row('Replay the tutorial','The short guided tour from your first visit: where everything is and how it works.',
     '<button class="btn sec sm" id="obReplay" type="button">'+svgi('play')+'Replay tutorial</button>'));
 WIRE.personal=()=>{
+  $('#inReplay').onclick=introReplay;
+  bindToggle('tpick','pickOn',on=>{if(on)store.set('pickShut','');renderHome();toast(on?'Today’s pick is back on Home':'Today’s pick is off')});
   $('#obReplay').onclick=()=>obStart(true);
   const n=$('#nick');
   n.oninput=()=>{store.set('nick',n.value.trim());tick();if(at==='home')fillHomeDynamic()};
@@ -488,7 +504,7 @@ WIRE.advanced=()=>{
 };
 
 /* ---- 10. About ---- */
-PANES.about=()=>grp('Sukis Chat Hub Launcher',' ',
+PANES.about=()=>grp('Sukis Cove',' ',
   '<div class="kvs">'
    +'<div class="kv"><small>Version</small><b>'+LVER+'</b></div>'
    +'<div class="kv"><small>Design</small><b>Dock '+LVER+'</b></div>'

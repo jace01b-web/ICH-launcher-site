@@ -28,23 +28,23 @@ function obMark(){obMem=true;store.set(OB_KEY,true);try{localStorage.removeItem(
 
 const OB_ALL=[
   {kind:'welcome'},
-  {ic:'menu',t:'Find your way around',sel:['#mtabs'],
+  {vo:'dock',ic:'menu',t:'Find your way around',sel:['#mtabs'],
    d:'This is the dock. <b>Home</b> is your dashboard, <b>Games</b> holds every game, app and hub, <b>Proxies</b> opens blocked sites, <b>Favorites</b> keeps what you’ve pinned, and <b>Settings</b> is where you make it yours. Keys <kbd>1</kbd>–<kbd>5</kbd> jump between them.'},
-  {ic:'home',t:'Your Home dashboard',go:'home',sel:['#s-home .feat'],
+  {vo:'home',ic:'home',t:'Your Home dashboard',go:'home',sel:['#s-home .feat'],
    d:'Home greets you and puts the main site front and centre: <b>Launch Chat Hub</b> opens Sukis Chat Hub. Right below it is <b>Halcyon</b>, a whole desktop in your browser, then your favorites, the things you opened recently, Suki’s games and a few at-a-glance tiles.'},
-  {ic:'apps',t:'Games and hubs',sel:['#mtabs [data-s="lib"]'],
+  {vo:'games',ic:'apps',t:'Games and hubs',sel:['#mtabs [data-s="lib"]'],
    d:'The full library. Filter by Apps, Hubs or Links, sort A–Z or favorites first, and switch between Cards, List and Tiles. Tap a card to open it, or its <b>New tab</b> button to open it in a separate tab.'},
-  {ic:'search',t:'Search everything',sel:['#sbarTop'],
+  {vo:'search',ic:'search',t:'Search everything',sel:['#sbarTop'],
    d:'Type part of a name to find any game, app, hub, link or proxy instantly — each result says what it is. Press <kbd>/</kbd> from anywhere to jump here, the arrow keys to move and <kbd>Enter</kbd> to open.'},
-  {ic:'globe',t:'Proxies',sel:['#mtabs [data-s="px"]'],
+  {vo:'proxies',ic:'globe',t:'Proxies',sel:['#mtabs [data-s="px"]'],
    d:'Web proxies for opening sites that are blocked on your network. Every one belongs to its original creators.'},
-  {ic:'heart',t:'Favorites',sel:['#mtabs [data-s="favs"]'],
+  {vo:'favorites',ic:'heart',t:'Favorites',sel:['#mtabs [data-s="favs"]'],
    d:'Tap the <b>heart</b> on any card to save it here. Favorites also show up on Home, and they stay saved in this browser.'},
-  {ic:'music',t:'Holiday music',sel:['#hmBtn'],when:()=>hmAvail(),
+  {vo:'music',ic:'music',t:'Holiday music',sel:['#hmBtn'],when:()=>hmAvail(),
    d:'While a holiday with music is on, this button controls it: <b>switch songs</b>, pick one from the list, shuffle, change the volume or <b>turn it off</b>. It fades out when you leave the tab or open a game.'},
-  {ic:'cog',t:'Make it yours',sel:['#mtabs [data-s="set"]','#btnSet'],
+  {vo:'settings',ic:'cog',t:'Make it yours',sel:['#mtabs [data-s="set"]','#btnSet'],
    d:'Settings has themes (including optional automatic holiday themes), effects, how apps open and the launch delay, Quick Pause, your tab name and icon, the clock and more.'},
-  {kind:'finish'}
+  {kind:'finish',vo:'finish'}
 ];
 /* 3.4: steps with when() only appear while they apply (the music step needs a holiday with music) */
 let OB_STEPS=OB_ALL,OB_N=OB_ALL.filter(s=>!s.kind).length;
@@ -76,7 +76,7 @@ function obBuild(){
   el.setAttribute('aria-labelledby','obT');el.setAttribute('aria-describedby','obD');
   el.innerHTML='<div class="ob-scrim"></div><div class="ob-spot" aria-hidden="true"></div>'
     +'<div class="ob-card" tabindex="-1">'
-      +'<div class="ob-top"><span class="ob-step" id="obStep"></span><span class="ob-dots" id="obDots">'+Array.from({length:OB_N},()=>'<i></i>').join('')+'</span></div>'
+      +'<div class="ob-top"><span class="ob-step" id="obStep"></span><span class="ob-dots" id="obDots">'+Array.from({length:OB_N},()=>'<i></i>').join('')+'</span><button class="ob-vo" id="obVo" type="button"></button></div>'
       +'<div class="ob-hero" id="obHero"></div>'
       +'<div class="ob-ic" id="obIc" aria-hidden="true"></div>'
       +'<h3 id="obT"></h3><p id="obD"></p>'
@@ -85,6 +85,8 @@ function obBuild(){
         +'<button class="btn pri sm" id="obNext" type="button"><span>Next</span>'+svgi('arrow')+'</button></div>'
     +'</div>';
   document.body.appendChild(el);
+  const vo=$('#obVo',el),voUi=()=>{const on=obVoOn();vo.innerHTML=svgi(on?'hmVol':'hmMute');vo.title=on?'Mute the voice':'Turn the voice on';vo.setAttribute('aria-label',vo.title)};
+  voUi();vo.onclick=()=>{store.set('ob.voice',!obVoOn());voUi();obSay(OB_STEPS[OB.i].vo)};
   $('#obSkip',el).onclick=()=>obEnd(true);
   $('#obBack',el).onclick=()=>obShow(OB.i-1,-1);
   $('#obNext',el).onclick=()=>{OB.i>=OB_STEPS.length-1?obEnd(false):obShow(OB.i+1,1)};
@@ -110,7 +112,7 @@ function obStart(replay){
 }
 function obEnd(skipped){
   if(!OB.el)return;
-  obMark();
+  obHush();obMark();
   const el=OB.el;
   removeEventListener('keydown',obKey,true);
   removeEventListener('resize',obReflow);
@@ -124,7 +126,7 @@ function obEnd(skipped){
   if(OB.replay&&back==='set'){setTimeout(()=>{try{showCat(setCat)}catch(_){}},0)}
   try{if(OB.from&&OB.from.focus&&OB.from.isConnected)OB.from.focus({preventScroll:true})}catch(_){}
   try{wnAuto(1400)}catch(_){}            /* 3.2: the update log comes right after a first tour */
-  toast(skipped?'Tutorial skipped — replay it any time in Settings':'You’re all set. Enjoy the launcher!');
+  toast(skipped?'Tutorial skipped — replay it any time in Settings':'You’re all set. Have fun!');
 }
 function obShow(i,dir){
   const el=OB.el;if(!el)return;
@@ -132,6 +134,7 @@ function obShow(i,dir){
   OB.i=i;
   const st=OB_STEPS[i],card=$('.ob-card',el);
   const special=!!st.kind;
+  obSay(st.vo);
   el.classList.toggle('center',special);
   el.dataset.kind=st.kind||'step';
   /* content */
@@ -142,7 +145,7 @@ function obShow(i,dir){
   if(st.kind==='welcome'){
     hero.innerHTML='<span class="ob-logo">'+ichMark({label:'Sukis Chat Hub'})+'</span>';
     ic.innerHTML='';
-    $('#obT',el).textContent='Welcome to Sukis Chat Hub!';
+    $('#obT',el).textContent='Welcome to Sukis Cove';
     $('#obD',el).innerHTML='<span class="ob-sub">Your games, hubs, proxies, and favorite tools — all in one place.</span>'
       +'Everything here is unlocked and opens straight from the launcher, no sign-in needed. Take a 30-second tour to see where things are.';
   }else if(st.kind==='finish'){

@@ -11,12 +11,12 @@ const LOADER=/*@jsstring assets/loader.html*/null;   // the page lives in src/as
 function loaderDoc(){
   try{
     return LOADER
-      .replace('<title>Sukis Chat Hub Launcher</title>','<title>'+esc(launcherTitle())+'</title>')
+      .replace('<title>Sukis Cove</title>','<title>'+esc(launcherTitle())+'</title>')
       .replace('<link rel="icon" type="image/png" href="https://aniitsukicoded.github.io/backups/icon.png">',
                '<link rel="icon" href="'+esc(launcherIcon())+'">');
   }catch(_){return LOADER}
 }
-const dlLauncher=()=>{downloadText('sukis-chat-hub-launcher.html',loaderDoc());try{toast('Auto-updating launcher downloaded')}catch(_){}};
+const dlLauncher=()=>{downloadText('sukis-cove.html',loaderDoc());try{toast('Auto-updating launcher downloaded')}catch(_){}};
 const slug=n=>String(n||'app').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app';
 function wrapHtml(name,url){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title><style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%}</style></head><body><iframe src="'+esc(url)+'" allow="fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media" allowfullscreen></iframe></body></html>'}
 async function dlApp(name,url,text){

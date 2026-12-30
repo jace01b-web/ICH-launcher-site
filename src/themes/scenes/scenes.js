@@ -153,7 +153,7 @@ function scMoOff(){
   if(!MO.on)return;MO.on=false;
   if(MO.box)$$('.sc-mo',MO.box).forEach(c=>{c.style.opacity=0;c.animate([{opacity:1},{opacity:0}],{duration:320})});
 }
-const scPaused=()=>document.hidden||['covered','app-open','sc-stop'].some(c=>ROOT.classList.contains(c));
+const scPaused=()=>document.hidden||['covered','app-open','sc-stop','intro-film'].some(c=>ROOT.classList.contains(c));
 function sceneWake(){
   if(!SC.def||!scMoves())return;
   if(scPaused()){if(SC.vid&&!SC.vid.paused)SC.vid.pause();return}

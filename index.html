@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="launcher-build" content="20261230015439">
+<meta name="launcher-build" content="20261230223223">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07070b">
-<meta name="description" content="Sukis Chat Hub Launcher - games, apps, hubs and proxies in one place.">
+<meta name="description" content="Sukis Cove - games, apps, hubs and proxies in one place.">
 <script>
 /* 3.3: runs before the page's own <title> is even parsed, so with the website
    cloak on the tab's name is the cloak's from the very first moment, never
@@ -26,7 +26,7 @@
   }catch(_){}
 })();
 </script>
-<title>Sukis Chat Hub Launcher</title>
+<title>Sukis Cove</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='%2309090e'/%3E%3Cpath%20fill='%23fff'%20d='M21%2015h22a9%209%200%200%201%209%209v12a9%209%200%200%201-9%209H31.6l-8.2%206.4A1.6%201.6%200%200%201%2020.8%2050v-5.4A9%209%200%200%201%2012%2035.6V24a9%209%200%200%201%209-9Z'/%3E%3Ccircle%20cx='25.5'%20cy='30'%20r='4.2'%20fill='%2309090e'/%3E%3Ccircle%20cx='38.5'%20cy='30'%20r='4.2'%20fill='%2309090e'/%3E%3C/svg%3E">
 <style id="css-base" media="all">
 /* ======================================================================
@@ -5002,7 +5002,7 @@ html[data-design="modern"] .tile,html[data-design="modern"] .opt,.tile:hover{pad
   .setwrap{grid-template-columns:minmax(0,1fr)}.setnav{border-radius:20px}
 }
 @media(max-width:560px){
-  #libGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#libGrid>.card:not(.cover){grid-column:1/-1}
+  :is(#libGrid,.lgrid){grid-template-columns:repeat(2,minmax(0,1fr))}:is(#libGrid,.lgrid)>.card:not(.cover){grid-column:1/-1}
   .tiles{grid-template-columns:minmax(0,1fr)}.tile.s2{grid-column:auto}
   .grpset{padding:17px}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tt .pv{height:86px}
   .ctrl .segc{max-width:100%;overflow-x:auto}
@@ -5083,7 +5083,7 @@ html .sv.leaving{display:block!important;position:absolute;animation:none!import
 .stage.sliding{overflow:clip}
 #setPanes{position:relative}#setPanes.sliding{clip-path:inset(0 -24px -200vh -24px)}
 .setpane.out{display:block!important;position:absolute;top:0;left:0;right:0;pointer-events:none;animation:none!important}
-.lib-view{position:relative}.lgrid.off{display:none}.lgrid.out{display:grid;position:absolute;top:0;left:0;right:0;pointer-events:none}
+.lib-view{position:relative}.lgrid{align-content:start}.lgrid.off{display:none}.lgrid.out{display:grid;position:absolute;top:0;left:0;right:0;pointer-events:none}
 /* no card or panel animates by itself when it is shown: older styles did, on every card at once, which is what made
    changing tab in Games stutter. slide(), libRedo() and riseWatch() do it instead, only for what is on screen */
 .card,.sv.on .card,.setpane.on .grpset,.sv.on>.wrap>*{animation:none!important}
@@ -5142,8 +5142,8 @@ html[data-fxlevel] .card.cover:is(:hover,:focus-visible),.jump:hover{background:
 .favr>.gi{color:var(--tx3)}.favr:hover{background:var(--glass2);border-color:var(--line4)}
 
 /* ---------- hubs, links and proxies: no picture, so the name does the work ---------- */
-#libGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;align-items:stretch}
-#libGrid .grp-h{margin:26px 0 0}#libGrid .grp-h:first-child{margin-top:4px}
+:is(#libGrid,.lgrid){grid-template-columns:repeat(4,minmax(0,1fr));gap:14px!important;align-items:stretch}
+:is(#libGrid,.lgrid) .grp-h{margin:26px 0 0}:is(#libGrid,.lgrid) .grp-h:first-child{margin-top:4px}
 .card:not(.cover),html[data-blur] .card:not(.cover){position:relative;display:block;min-height:112px;padding:18px 44px 18px 20px;border-radius:20px}
 .card:not(.cover) .hub-nm{font-size:16.5px;font-weight:650;letter-spacing:-.03em}
 .card:not(.cover) .hub-desc{margin-top:5px;font-size:13.4px;line-height:1.42;-webkit-line-clamp:3}
@@ -5151,13 +5151,13 @@ html[data-fxlevel] .card.cover:is(:hover,:focus-visible),.jump:hover{background:
 .card:not(.cover)>.ext{top:auto;right:12px;bottom:12px}
 .covers.px{grid-template-columns:repeat(3,minmax(0,1fr))}.covers.px .hub-nm{font-size:19px}.covers.px .hub-desc{min-height:0}
 .grid.more{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
-html[data-layout="list"] #libGrid{grid-template-columns:minmax(0,1fr);gap:8px!important}html[data-layout="list"] #libGrid .card{min-height:0}
-html[data-layout="tiles"] #libGrid{grid-template-columns:repeat(5,minmax(0,1fr))}html[data-layout="tiles"] #libGrid .card{min-height:0}
+html[data-layout="list"] :is(#libGrid,.lgrid){grid-template-columns:minmax(0,1fr);gap:8px!important}html[data-layout="list"] :is(#libGrid,.lgrid) .card{min-height:0}
+html[data-layout="tiles"] :is(#libGrid,.lgrid){grid-template-columns:repeat(5,minmax(0,1fr))}html[data-layout="tiles"] :is(#libGrid,.lgrid) .card{min-height:0}
 
-@media(max-width:1000px){.covers,.jumps,.favrs,#libGrid,.grid.more{grid-template-columns:repeat(2,minmax(0,1fr))}.covers.px{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.covers,.jumps,.favrs,:is(#libGrid,.lgrid),.grid.more{grid-template-columns:repeat(2,minmax(0,1fr))}.covers.px{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
   .hero4{flex-direction:column;align-items:flex-start;gap:20px}.h4-side{padding:0}
-  .covers,.jumps,#libGrid{gap:9px!important}.favrs,.grid.more{grid-template-columns:minmax(0,1fr)}
+  .covers,.jumps,:is(#libGrid,.lgrid){gap:9px!important}.favrs,.grid.more{grid-template-columns:minmax(0,1fr)}
   .card.cover,html[data-blur] .card.cover,.jump{padding:6px 6px 11px;border-radius:19px}.card.cover .hub-nm,.jump b{font-size:14.5px}.card.cover .hub-desc{-webkit-line-clamp:1;min-height:0;font-size:12.6px}.card.cover .nm,.jump .jp-t{padding:9px 6px 0}
   .cv-go{display:none}
 }
@@ -5269,6 +5269,152 @@ html #updbar.bye{animation:none!important;opacity:0;transform:translate(-50%,-80
   #updbar{width:calc(100vw - 20px);max-width:none;top:10px}.up-row{flex-wrap:wrap;gap:12px}.up-tx{flex:1 1 60%;margin-right:0}
   .up-act{width:100%}.up-act button{flex:1;height:46px}.up-more,.up-notes{margin-left:4px}
 }
+/* ======================================================================
+   4.0: Sukis Cove. The loading screen, the intro, today's pick, the bar while scrolling
+   ====================================================================== */
+/* ---------- loading ---------- */
+#boot{background:#1c0d1f url("data:image/webp;base64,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") 50% 50%/cover;overflow:hidden}
+#boot::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 44%,rgba(12,5,14,.28),rgba(12,5,14,.72))}
+#boot .bw{position:relative;z-index:2;margin-top:-5vh;transition:transform .5s cubic-bezier(.3,0,.8,.4),opacity .34s}
+#boot.done .bw{transform:translateY(-14px) scale(1.03);opacity:0}
+#boot .bring,html[data-fxlevel] #boot .bring{width:88px;height:88px;margin:0 auto 22px;border-radius:50%;background:none;box-shadow:0 18px 44px rgba(10,2,14,.55);animation:cvBob 3.6s ease-in-out infinite}
+@keyframes cvBob{50%{transform:translateY(-7px) rotate(-1.5deg)}}
+#boot h1{font-size:30px;font-weight:750;letter-spacing:-.04em;color:#fff}
+#boot .bbar{width:176px;height:4px;margin:20px auto 13px;border-radius:4px;background:rgba(255,255,255,.18)}
+#boot .bbar i{background:#fff;box-shadow:none;border-radius:4px;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+#boot p{font-size:13px;font-weight:550;color:rgba(255,255,255,.82)}
+/* the light on the water behind it breathes */
+#boot .b-glow{position:absolute;left:50%;top:41%;width:min(70vw,900px);aspect-ratio:1;translate:-50% -50%;z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,150,.34),rgba(255,90,130,.12) 52%,transparent);animation:cvGlow 3.6s ease-in-out infinite}
+@keyframes cvGlow{0%,100%{opacity:.55;scale:.94}50%{opacity:1;scale:1.05}}
+
+/* ---------- the intro ---------- */
+@font-face{font-family:"Cove";src:url("data:font/woff2;base64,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") format("woff2");font-weight:100 900;font-display:swap}
+#intro{position:fixed;inset:0;z-index:2147480000;outline:0;color:#fff;overflow:hidden}
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on .shell,html.intro-on #timeWrap,html.intro-on .toasts,html.intro-on .totop,html.intro-on #updbar{opacity:0}
+/* opacity only: visibility and pointer-events are inherited, and Chrome can leave them stuck on things introRise() animates */
+html.intro-on .sc-veil{opacity:0}
+.in-sea{position:absolute;inset:0;background:#1c0d1f 50% 50%/cover}
+.in-sea,.in-gate,.in-v{transition:opacity .9s ease}
+#intro.own .in-sea{opacity:0}
+.in-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#intro.play .in-v{opacity:1}
+/* very tall or very wide windows see the whole picture, melting into the water around it */
+#intro.letter .in-v{object-fit:contain}
+#intro.letter.play .in-sea{opacity:1;filter:brightness(.6)}
+#intro.veil{animation:scIn .5s ease both}
+#intro.wiped .in-v,#intro.wiped .in-sea,#intro.wiped .in-gate{visibility:hidden}
+#intro.out{pointer-events:none}
+.in-w{position:absolute;inset:0;width:100%;height:100%}
+.in-gate{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;background:radial-gradient(70% 60% at 50% 46%,rgba(14,5,16,.42),rgba(14,5,16,.12) 70%,rgba(14,5,16,.35));transition:opacity .7s ease,visibility 0s .7s}
+#intro.gate .in-gate{opacity:1;visibility:visible;transition-delay:0s}
+.in-gate-in{text-align:center;padding:24px;margin-top:-3vh}
+/* the name, the way the film writes it: standing in the water, with its reflection rippling below */
+.in-gate h2{position:relative;font-family:"Cove","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(70px,11.6vw,200px);line-height:.82;letter-spacing:.004em}
+.in-gate h2>span{display:block;padding:.16em .06em .03em;margin:-.16em -.06em -.03em;background:linear-gradient(#fff 34%,#ffd3d6 66%,#ff97a8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(60,6,40,.35))}
+.in-ref{display:block;position:relative;left:50%;translate:-50% 0;margin-top:.035em;height:.5em}
+.in-gate p{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;font-size:15px;font-weight:500;color:rgba(255,255,255,.86);text-shadow:0 1px 10px rgba(20,4,20,.6)}
+.in-gate p svg{width:18px;height:18px}
+.in-gate-in>*{opacity:0;translate:0 26px}
+#intro.gate .in-gate-in>*{opacity:1;translate:0 0;transition:opacity .8s ease,translate 1s cubic-bezier(.16,.84,.28,1)}
+#intro.gate .in-gate-in>:nth-child(2){transition-delay:.12s}#intro.gate .in-gate-in>:nth-child(3){transition-delay:.22s}#intro.gate .in-gate-in>:nth-child(4){transition-delay:.32s}
+.in-dive{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;height:60px;min-width:200px;margin-top:8px;padding:0 38px;border-radius:30px;background:#fff;color:#3a0f2c;font-size:18px;font-weight:700;letter-spacing:-.02em;box-shadow:0 16px 44px rgba(40,4,30,.4);cursor:pointer}
+.in-dive span{position:relative;display:inline-block;transition:transform .25s cubic-bezier(.16,.84,.28,1)}
+.in-dive i{position:absolute;left:-10%;right:-10%;top:100%;height:150%;border-radius:46% 54% 0 0/22% 18% 0 0;background:linear-gradient(#ff9fb4,#ff6f91);transition:transform .55s cubic-bezier(.16,.84,.28,1)}
+.in-dive:hover i,.in-dive:focus-visible i{transform:translateY(-34%)}
+.in-dive:active{transform:scale(.97)}
+/* the button fills up while the film arrives */
+#intro.wait .in-dive{cursor:default}#intro.wait .in-dive i{transform:translateY(calc(-34% - var(--in-p,.2)*50%))}
+.in-dive:focus-visible,.in-bar :focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:12px}.in-dive:focus-visible{border-radius:30px}
+/* ---- the controls: part of the picture, no boxes ---- */
+.in-shade{position:absolute;right:0;bottom:0;width:min(720px,90%);height:300px;pointer-events:none;background:radial-gradient(100% 100% at 100% 100%,rgba(10,2,12,.72),rgba(10,2,12,.34) 42%,transparent 74%);opacity:0;transition:opacity .8s ease}
+.in-bar{position:absolute;right:calc(40px + var(--safeR,0px));bottom:calc(34px + var(--safeB,0px));display:flex;align-items:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+#intro.can .in-bar{opacity:1;visibility:visible;transition-delay:0s}#intro.can .in-shade{opacity:1}
+#intro.can .in-bar>*{animation:cvIn .9s cubic-bezier(.16,.84,.28,1) both}#intro.can .in-skip{animation-delay:.08s}
+@keyframes cvIn{from{opacity:0;translate:0 22px}}
+.in-bar button{color:#fff;cursor:pointer;background:none;border:0}
+/* SKIP fills with water from the bottom when you point at it */
+.in-skip{display:flex;align-items:center;gap:13px;padding:8px 4px}
+.in-sk{position:relative;font-family:"Cove","Arial Narrow",sans-serif;font-weight:760;font-size:46px;line-height:.8;letter-spacing:.012em;text-shadow:0 2px 22px rgba(20,2,20,.55)}
+.in-sk b{position:absolute;inset:-6px 0;padding:6px 0;font:inherit;font-weight:inherit;text-shadow:none;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='120'%3E%3Cpath d='M0 8q10-9 20 0t20 0 20 0 20 0V120H0Z' fill='%23ff6f91'/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:80px 120px;background-position:0 62px;transition:background-position .7s cubic-bezier(.16,.84,.28,1)}
+.in-skip:hover b,.in-skip:focus-visible b{background-position:80px -8px}
+.in-ar{width:33px;height:22px;fill:none;stroke:#fff;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 10px rgba(20,2,20,.5))}
+.in-ar path{transition:transform .4s cubic-bezier(.16,.84,.28,1),stroke .3s}.in-ar path+path{transition-delay:.04s}
+.in-skip:hover .in-ar path,.in-skip:focus-visible .in-ar path{transform:translateX(6px);stroke:#ff8aa5}
+.in-skip:active{scale:.95}
+/* volume: four bars that dance with the film, and a slider that slides out beside them */
+.in-vol{display:flex;align-items:center;gap:14px}
+.in-mute{display:flex;align-items:center;gap:4px;height:44px;padding:0 6px}
+.in-mute s{display:block;width:4.5px;height:26px;border-radius:3px;background:#fff;transform:scaleY(calc(.2 + var(--v,1)*.55));transition:transform .3s,opacity .3s;box-shadow:0 2px 12px rgba(20,2,20,.5)}
+#intro.play:not(.muted) .in-mute s{animation:cvBar .9s ease-in-out infinite alternate}.in-mute s:nth-child(2){animation-delay:-.5s!important}.in-mute s:nth-child(3){animation-delay:-.2s!important}.in-mute s:nth-child(4){animation-delay:-.75s!important}
+@keyframes cvBar{from{transform:scaleY(calc(.16 + var(--v,1)*.14))}to{transform:scaleY(calc(.2 + var(--v,1)*.8))}}
+#intro.muted .in-mute s{transform:scaleY(.17);opacity:.6}
+.in-vol input{-webkit-appearance:none;appearance:none;width:0;opacity:0;height:24px;margin:0;background:none;cursor:pointer;transition:width .45s cubic-bezier(.16,.84,.28,1),opacity .25s}
+.in-vol:hover input,.in-vol:focus-within input{width:116px;opacity:1}
+.in-vol input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff calc(var(--v,1)*100%),rgba(255,255,255,.28) 0)}
+.in-vol input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff calc(var(--v,1)*100%),rgba(255,255,255,.28) 0)}
+.in-vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(20,2,20,.5)}
+.in-vol input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+@media(hover:none){.in-vol input{display:none}}
+/* holding still: the pointer goes, and the controls step back */
+#intro.idle,#intro.idle *{cursor:none!important}
+#intro.idle .in-bar{opacity:.5}#intro.idle .in-shade{opacity:.5}
+#intro.out .in-bar,#intro.out .in-shade{opacity:0;transition-duration:.25s}
+#intro.wiped .in-bar{visibility:hidden}
+@media(max-width:560px){.in-bar{right:22px;bottom:calc(26px + var(--safeB,0px));gap:18px}.in-sk{font-size:38px}}
+
+/* ---------- the bar: nothing reads through it once the page moves ---------- */
+.topbar::before,html[data-blur] .topbar::before{content:"";display:block!important;position:absolute;z-index:-1;inset:0 0 -18px;opacity:0;pointer-events:none;background:linear-gradient(180deg,#0c090f 0,#0c090f calc(100% - 26px),rgba(12,9,15,0));transition:opacity .22s ease}
+html.sc-top .topbar::before{opacity:.97}
+
+/* ---------- ocean sound ---------- */
+#btnSea svg{width:20px;height:20px}
+#btnSea.on{background:#fff;border-color:#fff;color:#0b0b0d}
+html[data-fxlevel="full"] #btnSea.on svg{animation:cvBob2 2.4s ease-in-out infinite}
+@keyframes cvBob2{50%{transform:translateY(-2px)}}
+@media(max-width:560px){#btnSea{display:none}}
+
+/* ---------- today's pick ---------- */
+.h4-side{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.h4-side .h4-row{justify-content:flex-end}
+.pick{position:relative;width:min(392px,100%);display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:12px;border-radius:26px;background:var(--pane);border:1px solid var(--line2);text-align:left;cursor:pointer;text-shadow:none;transition:border-color .16s,background .16s}
+.pick:hover{border-color:var(--line4)}
+.pick .cv{position:relative;display:block;aspect-ratio:16/11;border-radius:16px;overflow:hidden}
+.pick .cv .po{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background-size:cover;background-position:50% 50%}
+.pick small{display:block;font-size:13px;color:var(--tx3)}
+.pick b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:18px;line-height:1.2;font-weight:660;letter-spacing:-.025em;color:#fff}
+.pick .pk-go{display:inline-flex;align-items:center;gap:7px;margin-top:10px;height:34px;padding:0 15px;border-radius:17px;background:var(--lift2);font-size:13.5px;font-weight:600;color:#fff;transition:background .16s,color .16s}
+.pick:hover .pk-go{background:#fff;color:#0b0b0d}
+.pick .pk-go svg{width:12px;height:12px}
+@media(max-width:900px){.h4-side{align-items:flex-start;width:100%}.h4-side .h4-row{justify-content:flex-start}}
+@media(max-width:620px){.pick{width:100%;grid-template-columns:128px minmax(0,1fr)}}
+
+.pick-w{position:relative;width:min(392px,100%)}.pick-w .pick{width:100%}
+.pick>span:last-child{min-width:0;padding-right:26px}
+.pick-x{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--tx3);cursor:pointer;transition:background .16s,color .16s}
+.pick-x:hover,.pick-x:focus-visible{background:var(--lift2);color:#fff}.pick-x svg{width:13px;height:13px}
+@media(max-width:620px){.pick-w{width:100%}}
+
+/* the tour's voice button */
+.ob-vo{display:grid;place-items:center;width:34px;height:34px;margin:-8px -6px -8px auto;border-radius:50%;color:var(--tx3)}
+.ob-vo:hover{color:#fff;background:var(--lift)}.ob-vo svg{width:18px;height:18px}
+.ob.center .ob-vo{position:absolute;right:20px;top:20px;margin:0}
+
+.ob-ic svg,.ob-ic .gi{width:22px!important;height:22px!important;font-size:22px}
+.in-gate p.in-what{margin:14px 0 26px;font-size:clamp(18px,1.7vw,25px);font-weight:620;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+
+/* the opening animation */
+.opn{position:fixed;inset:0;z-index:2147480000;pointer-events:none;overflow:hidden}
+
+/* ---------- notifications sit in the corner, level with the dock ---------- */
+.toasts{right:20px;bottom:calc(20px + var(--safeB))}
+body:has(.totop.on) .toasts{bottom:calc(82px + var(--safeB))}
+@media(max-width:1100px){.toasts,body:has(.totop.on) .toasts{bottom:calc(98px + var(--safeB))}}
+@media(max-width:560px){.toasts,body:has(.totop.on) .toasts{right:12px;bottom:calc(84px + var(--safeB))}}
+
+/* the count beside the filters never pushes them around */
+.ctrl .ccount{min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <script>
 /* Runs before the first paint, after the sheets exist so it can switch them.
@@ -5342,7 +5488,7 @@ html #updbar.bye{animation:none!important;opacity:0;transform:translate(-50%,-80
 </script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol><symbol id="i-games" viewBox="0 0 256 256"><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"/></symbol><symbol id="i-globe" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></symbol><symbol id="i-star" viewBox="0 0 256 256"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol><symbol id="i-cog" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></symbol><symbol id="i-homeF" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol><symbol id="i-gamesF" viewBox="0 0 256 256"><path d="M247.44,173.75a.68.68,0,0,0,0-.14L231.05,89.44c0-.06,0-.12,0-.18A60.08,60.08,0,0,0,172,40H83.89a59.88,59.88,0,0,0-59,49.52L8.58,173.61a.68.68,0,0,0,0,.14,36,36,0,0,0,60.9,31.71l.35-.37L109.52,160h37l39.71,45.09c.11.13.23.25.35.37A36.08,36.08,0,0,0,212,216a36,36,0,0,0,35.43-42.25ZM104,112H96v8a8,8,0,0,1-16,0v-8H72a8,8,0,0,1,0-16h8V88a8,8,0,0,1,16,0v8h8a8,8,0,0,1,0,16Zm40-8a8,8,0,0,1,8-8h24a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm84.37,87.47a19.84,19.84,0,0,1-12.9,8.23A20.09,20.09,0,0,1,198,194.31L167.8,160H172a60,60,0,0,0,51-28.38l8.74,45A19.82,19.82,0,0,1,228.37,191.47Z"/></symbol><symbol id="i-globeF" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm52.18,93.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></symbol><symbol id="i-starF" viewBox="0 0 256 256"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol><symbol id="i-cogF" viewBox="0 0 256 256"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></symbol><symbol id="i-search" viewBox="0 0 256 256"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-chevd" viewBox="0 0 256 256"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></symbol><symbol id="i-chevr" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol><symbol id="i-back" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></symbol><symbol id="i-arrow" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol><symbol id="i-up" viewBox="0 0 256 256"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol><symbol id="i-ext" viewBox="0 0 256 256"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></symbol><symbol id="i-tab" viewBox="0 0 256 256"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol><symbol id="i-dl" viewBox="0 0 256 256"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-pause" viewBox="0 0 256 256"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></symbol><symbol id="i-hide" viewBox="0 0 256 256"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></symbol><symbol id="i-rocket" viewBox="0 0 256 256"><path d="M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z"/></symbol><symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol><symbol id="i-sliders" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol><symbol id="i-palette" viewBox="0 0 256 256"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></symbol><symbol id="i-spark" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol><symbol id="i-shield" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol><symbol id="i-monitor" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"/></symbol><symbol id="i-user" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol><symbol id="i-wrench" viewBox="0 0 256 256"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></symbol><symbol id="i-info" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></symbol><symbol id="i-alert" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol><symbol id="i-heart" viewBox="0 0 256 256"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol><symbol id="i-heartF" viewBox="0 0 256 256"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-minus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-refresh" viewBox="0 0 256 256"><path d="M244,56v48a12,12,0,0,1-12,12H184a12,12,0,1,1,0-24H201.1l-19-17.38c-.13-.12-.26-.24-.38-.37A76,76,0,1,0,127,204h1a75.53,75.53,0,0,0,52.15-20.72,12,12,0,0,1,16.49,17.45A99.45,99.45,0,0,1,128,228h-1.37A100,100,0,1,1,198.51,57.06L220,76.72V56a12,12,0,0,1,24,0Z"/></symbol><symbol id="i-max" viewBox="0 0 256 256"><path d="M220,48V88a12,12,0,0,1-24,0V60H168a12,12,0,0,1,0-24h40A12,12,0,0,1,220,48ZM88,196H60V168a12,12,0,0,0-24,0v40a12,12,0,0,0,12,12H88a12,12,0,0,0,0-24Zm120-40a12,12,0,0,0-12,12v28H168a12,12,0,0,0,0,24h40a12,12,0,0,0,12-12V168A12,12,0,0,0,208,156ZM88,36H48A12,12,0,0,0,36,48V88a12,12,0,0,0,24,0V60H88a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-key" viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192Zm-16-64a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,128Zm0-32a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,96ZM72,160a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16h8A8,8,0,0,1,72,160Zm96,0a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,160Zm40,0a8,8,0,0,1-8,8h-8a8,8,0,0,1,0-16h8A8,8,0,0,1,208,160Z"/></symbol><symbol id="i-zap" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol><symbol id="i-link" viewBox="0 0 256 256"><path d="M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z"/></symbol><symbol id="i-chat" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol><symbol id="i-music" viewBox="0 0 256 256"><path d="M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z"/></symbol><symbol id="i-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol><symbol id="i-ticket" viewBox="0 0 256 256"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"/></symbol><symbol id="i-calendar" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm72.77,97a8,8,0,0,1,1.43,8A96,96,0,1,1,95.07,37.8a8,8,0,0,1,10.6,9.06A88.07,88.07,0,0,0,209.14,150.33,8,8,0,0,1,216.77,153Zm-19.39,14.88c-1.79.09-3.59.14-5.38.14A104.11,104.11,0,0,1,88,64c0-1.79,0-3.59.14-5.38A80,80,0,1,0,197.38,167.86Z"/></symbol><symbol id="i-chart" viewBox="0 0 256 256"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></symbol><symbol id="i-layers" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol><symbol id="i-box" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol><symbol id="i-apps" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol><symbol id="i-appsF" viewBox="0 0 256 256"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z"/></symbol><symbol id="i-trophy" viewBox="0 0 256 256"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></symbol><symbol id="i-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol><symbol id="i-menu" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-grid" viewBox="0 0 256 256"><path d="M200,40H56A16,16,0,0,0,40,56V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,80H136V56h64ZM120,56v64H56V56ZM56,136h64v64H56Zm144,64H136V136h64v64Z"/></symbol><symbol id="i-rows" viewBox="0 0 256 256"><path d="M208,136H48a16,16,0,0,0-16,16v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,56H48V152H208v40Zm0-144H48A16,16,0,0,0,32,64v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V64A16,16,0,0,0,208,48Zm0,56H48V64H208v40Z"/></symbol><symbol id="i-book" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol><symbol id="i-folder" viewBox="0 0 256 256"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></symbol><symbol id="i-bell" viewBox="0 0 256 256"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol><symbol id="i-mic" viewBox="0 0 256 256"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></symbol><symbol id="i-camera" viewBox="0 0 256 256"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></symbol><symbol id="i-enter" viewBox="0 0 256 256"><path d="M204,32V176a12,12,0,0,1-12,12H77l27.52,27.51a12,12,0,0,1-17,17l-48-48a12,12,0,0,1,0-17l48-48a12,12,0,1,1,17,17L77,164H180V32a12,12,0,0,1,24,0Z"/></symbol><symbol id="i-hmPrev" viewBox="0 0 256 256"><path d="M208,47.88V208.12a16,16,0,0,1-24.43,13.43L64,146.77V216a8,8,0,0,1-16,0V40a8,8,0,0,1,16,0v69.23L183.57,34.45A15.95,15.95,0,0,1,208,47.88Z"/></symbol><symbol id="i-hmNext" viewBox="0 0 256 256"><path d="M208,40V216a8,8,0,0,1-16,0V146.77L72.43,221.55A15.95,15.95,0,0,1,48,208.12V47.88A15.95,15.95,0,0,1,72.43,34.45L192,109.23V40a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-hmShuf" viewBox="0 0 256 256"><path d="M240.49,175.51a12,12,0,0,1,0,17l-24,24a12,12,0,0,1-17-17L203,196h-2.09a76.17,76.17,0,0,1-61.85-31.83L97.38,105.78A52.1,52.1,0,0,0,55.06,84H32a12,12,0,0,1,0-24H55.06a76.17,76.17,0,0,1,61.85,31.83l41.71,58.39A52.1,52.1,0,0,0,200.94,172H203l-3.52-3.51a12,12,0,0,1,17-17Zm-95.62-72.62a12,12,0,0,0,16.93-1.13A52,52,0,0,1,200.94,84H203l-3.52,3.51a12,12,0,0,0,17,17l24-24a12,12,0,0,0,0-17l-24-24a12,12,0,0,0-17,17L203,60h-2.09a76,76,0,0,0-57.2,26A12,12,0,0,0,144.87,102.89Zm-33.74,50.22a12,12,0,0,0-16.93,1.13A52,52,0,0,1,55.06,172H32a12,12,0,0,0,0,24H55.06a76,76,0,0,0,57.2-26A12,12,0,0,0,111.13,153.11Z"/></symbol><symbol id="i-hmVol" viewBox="0 0 256 256"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></symbol><symbol id="i-hmMute" viewBox="0 0 256 256"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L73.55,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V175.09l42.08,46.29a8,8,0,1,0,11.84-10.76ZM32,96H72v64H32ZM144,207.64,88,164.09V95.89l56,61.6Zm42-63.77a24,24,0,0,0,0-31.72,8,8,0,1,1,12-10.57,40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.59Zm-80.16-76a8,8,0,0,1,1.4-11.23l39.85-31A8,8,0,0,1,160,32v74.83a8,8,0,0,1-16,0V48.36l-26.94,21A8,8,0,0,1,105.84,67.91ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol><symbol id="i-games" viewBox="0 0 256 256"><path d="M176,112H152a8,8,0,0,1,0-16h24a8,8,0,0,1,0,16ZM104,96H96V88a8,8,0,0,0-16,0v8H72a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM241.48,200.65a36,36,0,0,1-54.94,4.81c-.12-.12-.24-.24-.35-.37L146.48,160h-37L69.81,205.09l-.35.37A36.08,36.08,0,0,1,44,216,36,36,0,0,1,8.56,173.75a.68.68,0,0,1,0-.14L24.93,89.52A59.88,59.88,0,0,1,83.89,40H172a60.08,60.08,0,0,1,59,49.25c0,.06,0,.12,0,.18l16.37,84.17a.68.68,0,0,1,0,.14A35.74,35.74,0,0,1,241.48,200.65ZM172,144a44,44,0,0,0,0-88H83.89A43.9,43.9,0,0,0,40.68,92.37l0,.13L24.3,176.59A20,20,0,0,0,58,194.3l41.92-47.59a8,8,0,0,1,6-2.71Zm59.7,32.59-8.74-45A60,60,0,0,1,172,160h-4.2L198,194.31a20.09,20.09,0,0,0,17.46,5.39,20,20,0,0,0,16.23-23.11Z"/></symbol><symbol id="i-globe" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.62,87.62,0,0,1-6.4,32.94l-44.7-27.49a15.92,15.92,0,0,0-6.24-2.23l-22.82-3.08a16.11,16.11,0,0,0-16,7.86h-8.72l-3.8-7.86a15.91,15.91,0,0,0-11-8.67l-8-1.73L96.14,104h16.71a16.06,16.06,0,0,0,7.73-2l12.25-6.76a16.62,16.62,0,0,0,3-2.14l26.91-24.34A15.93,15.93,0,0,0,166,49.1l-.36-.65A88.11,88.11,0,0,1,216,128ZM143.31,41.34,152,56.9,125.09,81.24,112.85,88H96.14a16,16,0,0,0-13.88,8l-8.73,15.23L63.38,84.19,74.32,58.32a87.87,87.87,0,0,1,69-17ZM40,128a87.53,87.53,0,0,1,8.54-37.8l11.34,30.27a16,16,0,0,0,11.62,10l21.43,4.61L96.74,143a16.09,16.09,0,0,0,14.4,9h1.48l-7.23,16.23a16,16,0,0,0,2.86,17.37l.14.14L128,205.94l-1.94,10A88.11,88.11,0,0,1,40,128Zm102.58,86.78,1.13-5.81a16.09,16.09,0,0,0-4-13.9,1.85,1.85,0,0,1-.14-.14L120,174.74,133.7,144l22.82,3.08,45.72,28.12A88.18,88.18,0,0,1,142.58,214.78Z"/></symbol><symbol id="i-star" viewBox="0 0 256 256"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol><symbol id="i-cog" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></symbol><symbol id="i-homeF" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol><symbol id="i-gamesF" viewBox="0 0 256 256"><path d="M247.44,173.75a.68.68,0,0,0,0-.14L231.05,89.44c0-.06,0-.12,0-.18A60.08,60.08,0,0,0,172,40H83.89a59.88,59.88,0,0,0-59,49.52L8.58,173.61a.68.68,0,0,0,0,.14,36,36,0,0,0,60.9,31.71l.35-.37L109.52,160h37l39.71,45.09c.11.13.23.25.35.37A36.08,36.08,0,0,0,212,216a36,36,0,0,0,35.43-42.25ZM104,112H96v8a8,8,0,0,1-16,0v-8H72a8,8,0,0,1,0-16h8V88a8,8,0,0,1,16,0v8h8a8,8,0,0,1,0,16Zm40-8a8,8,0,0,1,8-8h24a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm84.37,87.47a19.84,19.84,0,0,1-12.9,8.23A20.09,20.09,0,0,1,198,194.31L167.8,160H172a60,60,0,0,0,51-28.38l8.74,45A19.82,19.82,0,0,1,228.37,191.47Z"/></symbol><symbol id="i-globeF" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.62,87.62,0,0,1-6.4,32.94l-44.7-27.49a15.92,15.92,0,0,0-6.24-2.23l-22.82-3.08a16.11,16.11,0,0,0-16,7.86h-8.72l-3.8-7.86a15.91,15.91,0,0,0-11-8.67l-8-1.73L96.14,104h16.71a16.06,16.06,0,0,0,7.73-2l12.25-6.76a16.62,16.62,0,0,0,3-2.14l26.91-24.34A15.93,15.93,0,0,0,166,49.1l-.36-.65A88.11,88.11,0,0,1,216,128ZM40,128a87.53,87.53,0,0,1,8.54-37.8l11.34,30.27a16,16,0,0,0,11.62,10l21.43,4.61L96.74,143a16.09,16.09,0,0,0,14.4,9h1.48l-7.23,16.23a16,16,0,0,0,2.86,17.37l.14.14L128,205.94l-1.94,10A88.11,88.11,0,0,1,40,128Z"/></symbol><symbol id="i-starF" viewBox="0 0 256 256"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol><symbol id="i-cogF" viewBox="0 0 256 256"><path d="M237.94,107.21a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A111.92,111.92,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.63a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z"/></symbol><symbol id="i-search" viewBox="0 0 256 256"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-chevd" viewBox="0 0 256 256"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></symbol><symbol id="i-chevr" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol><symbol id="i-back" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></symbol><symbol id="i-arrow" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol><symbol id="i-up" viewBox="0 0 256 256"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol><symbol id="i-ext" viewBox="0 0 256 256"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></symbol><symbol id="i-tab" viewBox="0 0 256 256"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol><symbol id="i-dl" viewBox="0 0 256 256"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-pause" viewBox="0 0 256 256"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></symbol><symbol id="i-hide" viewBox="0 0 256 256"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"/></symbol><symbol id="i-rocket" viewBox="0 0 256 256"><path d="M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z"/></symbol><symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol><symbol id="i-sliders" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol><symbol id="i-palette" viewBox="0 0 256 256"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89Zm13,93.71A15.89,15.89,0,0,1,198.21,160H152a32,32,0,0,0-32,32,16,16,0,0,1-21.31,15.07C62.49,194.3,40,164,40,128a88,88,0,0,1,87.09-88h.9a88.35,88.35,0,0,1,88,87.25A88.86,88.86,0,0,1,213.81,147.6ZM140,76a12,12,0,1,1-12-12A12,12,0,0,1,140,76ZM96,100A12,12,0,1,1,84,88,12,12,0,0,1,96,100Zm0,56a12,12,0,1,1-12-12A12,12,0,0,1,96,156Zm88-56a12,12,0,1,1-12-12A12,12,0,0,1,184,100Z"/></symbol><symbol id="i-spark" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol><symbol id="i-shield" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol><symbol id="i-monitor" viewBox="0 0 256 256"><path d="M208,40H48A24,24,0,0,0,24,64V176a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V64A24,24,0,0,0,208,40Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H208a8,8,0,0,1,8,8Zm-48,48a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,224Z"/></symbol><symbol id="i-user" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol><symbol id="i-wrench" viewBox="0 0 256 256"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></symbol><symbol id="i-info" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/></symbol><symbol id="i-alert" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol><symbol id="i-heart" viewBox="0 0 256 256"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol><symbol id="i-heartF" viewBox="0 0 256 256"><path d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-minus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-refresh" viewBox="0 0 256 256"><path d="M244,56v48a12,12,0,0,1-12,12H184a12,12,0,1,1,0-24H201.1l-19-17.38c-.13-.12-.26-.24-.38-.37A76,76,0,1,0,127,204h1a75.53,75.53,0,0,0,52.15-20.72,12,12,0,0,1,16.49,17.45A99.45,99.45,0,0,1,128,228h-1.37A100,100,0,1,1,198.51,57.06L220,76.72V56a12,12,0,0,1,24,0Z"/></symbol><symbol id="i-max" viewBox="0 0 256 256"><path d="M220,48V88a12,12,0,0,1-24,0V60H168a12,12,0,0,1,0-24h40A12,12,0,0,1,220,48ZM88,196H60V168a12,12,0,0,0-24,0v40a12,12,0,0,0,12,12H88a12,12,0,0,0,0-24Zm120-40a12,12,0,0,0-12,12v28H168a12,12,0,0,0,0,24h40a12,12,0,0,0,12-12V168A12,12,0,0,0,208,156ZM88,36H48A12,12,0,0,0,36,48V88a12,12,0,0,0,24,0V60H88a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-trash" viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-key" viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192Zm-16-64a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,128Zm0-32a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H200A8,8,0,0,1,208,96ZM72,160a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16h8A8,8,0,0,1,72,160Zm96,0a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,160Zm40,0a8,8,0,0,1-8,8h-8a8,8,0,0,1,0-16h8A8,8,0,0,1,208,160Z"/></symbol><symbol id="i-zap" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol><symbol id="i-link" viewBox="0 0 256 256"><path d="M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z"/></symbol><symbol id="i-chat" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z"/></symbol><symbol id="i-music" viewBox="0 0 256 256"><path d="M212.92,17.69a8,8,0,0,0-6.86-1.45l-128,32A8,8,0,0,0,72,56V166.08A36,36,0,1,0,88,196V110.25l112-28v51.83A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.69ZM52,216a20,20,0,1,1,20-20A20,20,0,0,1,52,216ZM88,93.75V62.25l112-28v31.5ZM180,184a20,20,0,1,1,20-20A20,20,0,0,1,180,184Z"/></symbol><symbol id="i-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol><symbol id="i-ticket" viewBox="0 0 256 256"><path d="M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z"/></symbol><symbol id="i-calendar" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm72.77,97a8,8,0,0,1,1.43,8A96,96,0,1,1,95.07,37.8a8,8,0,0,1,10.6,9.06A88.07,88.07,0,0,0,209.14,150.33,8,8,0,0,1,216.77,153Zm-19.39,14.88c-1.79.09-3.59.14-5.38.14A104.11,104.11,0,0,1,88,64c0-1.79,0-3.59.14-5.38A80,80,0,1,0,197.38,167.86Z"/></symbol><symbol id="i-chart" viewBox="0 0 256 256"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></symbol><symbol id="i-layers" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol><symbol id="i-box" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol><symbol id="i-apps" viewBox="0 0 256 256"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol><symbol id="i-appsF" viewBox="0 0 256 256"><path d="M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z"/></symbol><symbol id="i-trophy" viewBox="0 0 256 256"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8Zm144-8.9c0,35.52-29,64.64-64,64.9a64,64,0,0,1-64-64V56H192ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></symbol><symbol id="i-eye" viewBox="0 0 256 256"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></symbol><symbol id="i-menu" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-grid" viewBox="0 0 256 256"><path d="M200,40H56A16,16,0,0,0,40,56V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,80H136V56h64ZM120,56v64H56V56ZM56,136h64v64H56Zm144,64H136V136h64v64Z"/></symbol><symbol id="i-rows" viewBox="0 0 256 256"><path d="M208,136H48a16,16,0,0,0-16,16v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,56H48V152H208v40Zm0-144H48A16,16,0,0,0,32,64v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V64A16,16,0,0,0,208,48Zm0,56H48V64H208v40Z"/></symbol><symbol id="i-book" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol><symbol id="i-folder" viewBox="0 0 256 256"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></symbol><symbol id="i-bell" viewBox="0 0 256 256"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol><symbol id="i-mic" viewBox="0 0 256 256"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V240a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></symbol><symbol id="i-camera" viewBox="0 0 256 256"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></symbol><symbol id="i-enter" viewBox="0 0 256 256"><path d="M204,32V176a12,12,0,0,1-12,12H77l27.52,27.51a12,12,0,0,1-17,17l-48-48a12,12,0,0,1,0-17l48-48a12,12,0,1,1,17,17L77,164H180V32a12,12,0,0,1,24,0Z"/></symbol><symbol id="i-waves" viewBox="0 0 256 256"><path d="M222.16,177.25a8,8,0,0,1-1,11.25c-17.36,14.39-32.86,19.5-47,19.5-18.58,0-34.82-8.82-49.93-17-25.35-13.76-47.24-25.64-79.07.74a8,8,0,1,1-10.22-12.31c40.17-33.28,70.32-16.92,96.93-2.48,25.35,13.75,47.24,25.63,79.07-.74A8,8,0,0,1,222.16,177.25Zm-11.27-57c-31.83,26.38-53.72,14.5-79.07.74-26.61-14.43-56.76-30.79-96.93,2.49a8,8,0,0,0,10.22,12.31c31.83-26.38,53.72-14.5,79.07-.74,15.11,8.19,31.35,17,49.93,17,14.14,0,29.64-5.11,47-19.5a8,8,0,1,0-10.22-12.31ZM45.11,79.8c31.83-26.37,53.72-14.49,79.07-.74,15.11,8.2,31.35,17,49.93,17,14.14,0,29.64-5.12,47-19.5a8,8,0,1,0-10.22-12.31c-31.83,26.38-53.72,14.5-79.07.74C105.21,50.58,75.06,34.22,34.89,67.5A8,8,0,1,0,45.11,79.8Z"/></symbol><symbol id="i-tiles" viewBox="0 0 256 256"><path d="M72,60A12,12,0,1,1,60,48,12,12,0,0,1,72,60Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,128,48Zm68,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,128,116Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,184a12,12,0,1,0,12,12A12,12,0,0,0,60,184Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,128,184Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,196,184Z"/></symbol><symbol id="i-hmPrev" viewBox="0 0 256 256"><path d="M208,47.88V208.12a16,16,0,0,1-24.43,13.43L64,146.77V216a8,8,0,0,1-16,0V40a8,8,0,0,1,16,0v69.23L183.57,34.45A15.95,15.95,0,0,1,208,47.88Z"/></symbol><symbol id="i-hmNext" viewBox="0 0 256 256"><path d="M208,40V216a8,8,0,0,1-16,0V146.77L72.43,221.55A15.95,15.95,0,0,1,48,208.12V47.88A15.95,15.95,0,0,1,72.43,34.45L192,109.23V40a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-hmShuf" viewBox="0 0 256 256"><path d="M240.49,175.51a12,12,0,0,1,0,17l-24,24a12,12,0,0,1-17-17L203,196h-2.09a76.17,76.17,0,0,1-61.85-31.83L97.38,105.78A52.1,52.1,0,0,0,55.06,84H32a12,12,0,0,1,0-24H55.06a76.17,76.17,0,0,1,61.85,31.83l41.71,58.39A52.1,52.1,0,0,0,200.94,172H203l-3.52-3.51a12,12,0,0,1,17-17Zm-95.62-72.62a12,12,0,0,0,16.93-1.13A52,52,0,0,1,200.94,84H203l-3.52,3.51a12,12,0,0,0,17,17l24-24a12,12,0,0,0,0-17l-24-24a12,12,0,0,0-17,17L203,60h-2.09a76,76,0,0,0-57.2,26A12,12,0,0,0,144.87,102.89Zm-33.74,50.22a12,12,0,0,0-16.93,1.13A52,52,0,0,1,55.06,172H32a12,12,0,0,0,0,24H55.06a76,76,0,0,0,57.2-26A12,12,0,0,0,111.13,153.11Z"/></symbol><symbol id="i-hmVol" viewBox="0 0 256 256"><path d="M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Zm54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></symbol><symbol id="i-hmMute" viewBox="0 0 256 256"><path d="M53.92,34.62A8,8,0,1,0,42.08,45.38L73.55,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V175.09l42.08,46.29a8,8,0,1,0,11.84-10.76ZM32,96H72v64H32ZM144,207.64,88,164.09V95.89l56,61.6Zm42-63.77a24,24,0,0,0,0-31.72,8,8,0,1,1,12-10.57,40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.59Zm-80.16-76a8,8,0,0,1,1.4-11.23l39.85-31A8,8,0,0,1,160,32v74.83a8,8,0,0,1-16,0V48.36l-26.94,21A8,8,0,0,1,105.84,67.91ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z"/></symbol></svg>
 <!-- data-bgl marks a background layer. Every layer in this block is as tall
      as the whole document and scrolls with it, and pageMeasure() skips
      anything carrying this attribute when it works out how tall the page is —
@@ -5387,8 +5533,8 @@ html #updbar.bye{animation:none!important;opacity:0;transform:translate(-50%,-80
   <div class="qp-clock" id="qpClock"></div>
   <div class="qp-in">
     <div class="qp-lg" id="qpLogo"></div>
-    <h2 id="qpTitle">Launcher paused</h2>
-    <p>Sukis Chat Hub Launcher is paused. Everything you had open is still here &mdash; your place, your favorites and anything loading in another tab.</p>
+    <h2 id="qpTitle">Paused</h2>
+    <p>Sukis Cove is paused. Everything you had open is still here &mdash; your place, your favorites and anything loading in another tab.</p>
     <button class="qp-btn" id="qpResume" type="button"><svg class="gi" aria-hidden="true"><use href="#i-play"/></svg>Resume launcher</button>
     <div class="qp-hint">or press <kbd id="qpKey">K</kbd> &middot; <kbd>Esc</kbd></div>
   </div>
@@ -5471,9 +5617,10 @@ html #updbar.bye{animation:none!important;opacity:0;transform:translate(-50%,-80
 
 <!-- loading screen -->
 <div id="boot" aria-hidden="true">
+  <div class="b-glow"></div>
   <div class="bw">
     <div class="bring" id="bootImg"></div>
-    <h1>Sukis Chat Hub Launcher</h1>
+    <h1>Sukis Cove</h1>
     <div class="bbar"><i></i></div>
     <p id="bootMsg">Getting things ready…</p>
   </div>
@@ -5510,7 +5657,7 @@ const SRC='<!DOCTYPE html>'+document.documentElement.outerHTML;
 
 /* ======== js_dl.js ======== */
 function downloadText(name,text,mime){const b=new Blob([text],{type:mime||'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
-const LOADER="<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Sukis Chat Hub Launcher<\/title>\n<link rel=\"icon\" type=\"image/png\" href=\"https://aniitsukicoded.github.io/backups/icon.png\">\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{height:100%}\n  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;padding:24px;\n    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eef0ff;-webkit-font-smoothing:antialiased;\n    background:radial-gradient(900px 600px at 12% -8%,rgba(150,70,255,.34),transparent 58%),radial-gradient(800px 560px at 96% 6%,rgba(255,110,30,.22),transparent 58%),linear-gradient(160deg,#0d0714,#170b24 45%,#22101a)}\n  .ring{width:54px;height:54px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:#ff7a1a;border-right-color:#a855ff;animation:spin .8s linear infinite}\n  @keyframes spin{to{transform:rotate(360deg)}}\n  h1{font-size:20px;font-weight:700;background:linear-gradient(135deg,#ff7a1a,#a855ff);-webkit-background-clip:text;background-clip:text;color:transparent}\n  p{font-size:14px;color:#9a9dc4;max-width:340px;line-height:1.5}\n  .err .ring{display:none}\n  button,a.btn{margin-top:6px;display:none;padding:11px 22px;border:0;border-radius:12px;font:inherit;font-weight:600;font-size:14px;color:#fff;text-decoration:none;cursor:pointer;\n    background:linear-gradient(135deg,#ff7a1a,#9a3df0);box-shadow:0 6px 18px rgba(255,110,20,.3)}\n  .err button,.err a.btn{display:inline-block}\n<\/style>\n<\/head>\n<body id=\"b\">\n  <div class=\"ring\"><\/div>\n  <h1 id=\"t\">Loading launcher...<\/h1>\n  <p id=\"m\">Grabbing the latest version.<\/p>\n  <button id=\"retry\" type=\"button\">Try again<\/button>\n  <a class=\"btn\" id=\"raw\" href=\"https://github.com/jace01b-web/ICH-launcher-site/blob/main/index.html\" target=\"_blank\" rel=\"noopener\">Open on GitHub<\/a>\n\n<script>\n(function(){\n  // The real launcher lives in this repo file. Update it there and every copy of this loader picks it up.\n  var URL_ = 'https://raw.githubusercontent.com/jace01b-web/ICH-launcher-site/main/index.html';\n  var CACHE_KEY = 'ich.launcherCache';   // last good copy, used if GitHub can't be reached\n  var TIMEOUT_MS = 8000;\n\n  function $(id){ return document.getElementById(id); }\n\n  function run(html){\n    document.open();\n    document.write(html);\n    document.close();\n  }\n\n  function fail(){\n    $('b').classList.add('err');\n    $('t').textContent = \"Couldn't load the launcher\";\n    $('m').textContent = 'Check your connection and try again. If GitHub is blocked on this network, that would explain it.';\n  }\n\n  function fromCache(){\n    try {\n      var c = localStorage.getItem(CACHE_KEY);\n      if (c && c.indexOf('<html') !== -1){ run(c); return true; }\n    } catch(_){}\n    return false;\n  }\n\n  function load(){\n    $('b').classList.remove('err');\n    $('t').textContent = 'Loading launcher...';\n    $('m').textContent = 'Grabbing the latest version.';\n\n    var ctrl = window.AbortController ? new AbortController() : null;\n    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, TIMEOUT_MS);\n\n    // Unique query string so GitHub's raw cache never serves an old copy.\n    fetch(URL_ + '?v=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })\n      .then(function(r){\n        if (!r.ok) throw new Error('HTTP ' + r.status);\n        return r.text();\n      })\n      .then(function(html){\n        clearTimeout(timer);\n        if (html.indexOf('<html') === -1) throw new Error('Unexpected response');\n        try { localStorage.setItem(CACHE_KEY, html); } catch(_){}\n        run(html);\n      })\n      .catch(function(){\n        clearTimeout(timer);\n        if (!fromCache()) fail();\n      });\n  }\n\n  $('retry').onclick = load;\n  load();\n})();\n<\/script>\n<\/body>\n<\/html>\n";   // the page lives in src/assets/loader.html
+const LOADER="<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Sukis Cove<\/title>\n<link rel=\"icon\" type=\"image/png\" href=\"https://aniitsukicoded.github.io/backups/icon.png\">\n<style>\n  *{box-sizing:border-box;margin:0;padding:0}\n  html,body{height:100%}\n  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;padding:24px;\n    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#eef0ff;-webkit-font-smoothing:antialiased;\n    background:radial-gradient(900px 600px at 12% -8%,rgba(150,70,255,.34),transparent 58%),radial-gradient(800px 560px at 96% 6%,rgba(255,110,30,.22),transparent 58%),linear-gradient(160deg,#0d0714,#170b24 45%,#22101a)}\n  .ring{width:54px;height:54px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:#ff7a1a;border-right-color:#a855ff;animation:spin .8s linear infinite}\n  @keyframes spin{to{transform:rotate(360deg)}}\n  h1{font-size:20px;font-weight:700;background:linear-gradient(135deg,#ff7a1a,#a855ff);-webkit-background-clip:text;background-clip:text;color:transparent}\n  p{font-size:14px;color:#9a9dc4;max-width:340px;line-height:1.5}\n  .err .ring{display:none}\n  button,a.btn{margin-top:6px;display:none;padding:11px 22px;border:0;border-radius:12px;font:inherit;font-weight:600;font-size:14px;color:#fff;text-decoration:none;cursor:pointer;\n    background:linear-gradient(135deg,#ff7a1a,#9a3df0);box-shadow:0 6px 18px rgba(255,110,20,.3)}\n  .err button,.err a.btn{display:inline-block}\n<\/style>\n<\/head>\n<body id=\"b\">\n  <div class=\"ring\"><\/div>\n  <h1 id=\"t\">Loading Sukis Cove...<\/h1>\n  <p id=\"m\">Grabbing the latest version.<\/p>\n  <button id=\"retry\" type=\"button\">Try again<\/button>\n  <a class=\"btn\" id=\"raw\" href=\"https://github.com/jace01b-web/ICH-launcher-site/blob/main/index.html\" target=\"_blank\" rel=\"noopener\">Open on GitHub<\/a>\n\n<script>\n(function(){\n  // The real launcher lives in this repo file. Update it there and every copy of this loader picks it up.\n  var URL_ = 'https://raw.githubusercontent.com/jace01b-web/ICH-launcher-site/main/index.html';\n  var CACHE_KEY = 'ich.launcherCache';   // last good copy, used if GitHub can't be reached\n  var TIMEOUT_MS = 8000;\n\n  function $(id){ return document.getElementById(id); }\n\n  function run(html){\n    document.open();\n    document.write(html);\n    document.close();\n  }\n\n  function fail(){\n    $('b').classList.add('err');\n    $('t').textContent = \"Couldn't load the launcher\";\n    $('m').textContent = 'Check your connection and try again. If GitHub is blocked on this network, that would explain it.';\n  }\n\n  function fromCache(){\n    try {\n      var c = localStorage.getItem(CACHE_KEY);\n      if (c && c.indexOf('<html') !== -1){ run(c); return true; }\n    } catch(_){}\n    return false;\n  }\n\n  function load(){\n    $('b').classList.remove('err');\n    $('t').textContent = 'Loading Sukis Cove...';\n    $('m').textContent = 'Grabbing the latest version.';\n\n    var ctrl = window.AbortController ? new AbortController() : null;\n    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, TIMEOUT_MS);\n\n    // Unique query string so GitHub's raw cache never serves an old copy.\n    fetch(URL_ + '?v=' + Date.now(), { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })\n      .then(function(r){\n        if (!r.ok) throw new Error('HTTP ' + r.status);\n        return r.text();\n      })\n      .then(function(html){\n        clearTimeout(timer);\n        if (html.indexOf('<html') === -1) throw new Error('Unexpected response');\n        try { localStorage.setItem(CACHE_KEY, html); } catch(_){}\n        run(html);\n      })\n      .catch(function(){\n        clearTimeout(timer);\n        if (!fromCache()) fail();\n      });\n  }\n\n  $('retry').onclick = load;\n  load();\n})();\n<\/script>\n<\/body>\n<\/html>\n";   // the page lives in src/assets/loader.html
 /* The downloadable loader is a static document, so the tab name and icon are
    stamped into it at download time. Without this it is the one place that
    would still show stock branding while every other step of a launch — the
@@ -5521,12 +5668,12 @@ const LOADER="<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8
 function loaderDoc(){
   try{
     return LOADER
-      .replace('<title>Sukis Chat Hub Launcher</title>','<title>'+esc(launcherTitle())+'</title>')
+      .replace('<title>Sukis Cove</title>','<title>'+esc(launcherTitle())+'</title>')
       .replace('<link rel="icon" type="image/png" href="https://aniitsukicoded.github.io/backups/icon.png">',
                '<link rel="icon" href="'+esc(launcherIcon())+'">');
   }catch(_){return LOADER}
 }
-const dlLauncher=()=>{downloadText('sukis-chat-hub-launcher.html',loaderDoc());try{toast('Auto-updating launcher downloaded')}catch(_){}};
+const dlLauncher=()=>{downloadText('sukis-cove.html',loaderDoc());try{toast('Auto-updating launcher downloaded')}catch(_){}};
 const slug=n=>String(n||'app').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'app';
 function wrapHtml(name,url){return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title><style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%}</style></head><body><iframe src="'+esc(url)+'" allow="fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media" allowfullscreen></iframe></body></html>'}
 async function dlApp(name,url,text){
@@ -5614,10 +5761,20 @@ const iconSrc=h=>(h&&h.img&&ICONS[h.img])||'';
    - v      version shown everywhere (sidebar, About, footer) — the newest entry is "the" version
    - date   shown next to it
    - notes  plain bullet points; keep them short
+   - intro  optional: true adds a "Watch the intro" button
    - open   optional: name of an app in the library, adds an "Open <name>" button
    tools/build.py also puts the newest entry in version.json, which is how older launchers find out about it.
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'4.0',date:'December 2026',intro:true,notes:[
+    'New name! The launcher is now Sukis Cove. The Chat Hub keeps its name, and everything saved here stays.',
+    'It has an intro now. Watch it again any time in Settings › Personalization.',
+    'The launcher opens with a splash. Pick a different opening animation in Settings › Effects.',
+    'Ocean sound: press the wave button at the top for waves and gulls in the background.',
+    'Today’s pick on Home shows a different game every day. Close it with the X and a new one comes tomorrow.',
+    'The tutorial talks. You can mute it.',
+    'A new loading screen, and games no longer show through the top bar when you scroll.'
+  ]},
   {v:'3.9.4',date:'December 2026',notes:[
     'Fixed: an app could sit on “Preparing…” forever. The loading screen now shows progress, says when nothing is coming through, and has a Try again button.',
     'Apps now ask before closing or refreshing while they’re still loading too.'
@@ -5894,7 +6051,7 @@ const modeIc=name=>svgi(name);
    icon of launched app tabs and, from 3.3 and by default, of this tab too;
    they never imitate a page's content. launcherTitle()/launcherIcon() there
    decide which of the two this tab shows.) */
-const APP_TITLE='Sukis Chat Hub Launcher';
+const APP_TITLE='Sukis Cove';
 const tabName=()=>String(store.get('tabName','')||'').trim();
 const tabTitle=()=>tabName()||APP_TITLE;
 
@@ -6877,7 +7034,7 @@ function scMoOff(){
   if(!MO.on)return;MO.on=false;
   if(MO.box)$$('.sc-mo',MO.box).forEach(c=>{c.style.opacity=0;c.animate([{opacity:1},{opacity:0}],{duration:320})});
 }
-const scPaused=()=>document.hidden||['covered','app-open','sc-stop'].some(c=>ROOT.classList.contains(c));
+const scPaused=()=>document.hidden||['covered','app-open','sc-stop','intro-film'].some(c=>ROOT.classList.contains(c));
 function sceneWake(){
   if(!SC.def||!scMoves())return;
   if(scPaused()){if(SC.vid&&!SC.vid.paused)SC.vid.pause();return}
@@ -8012,7 +8169,7 @@ function renderNav(){
       +'<b>'+n+'</b>'+'</button>').join('')
    +'</div>';
   nav.innerHTML='<div class="brand"><span class="bi">'+ichMark({label:'Sukis Chat Hub'})+'</span>'
-    +'<span class="bt"><b>Sukis Chat Hub</b><small>Launcher '+LVER+'</small></span></div>'
+    +'<span class="bt"><b>Sukis Cove</b><small>'+LVER+'</small></span></div>'
     +'<div class="nlabel">Library</div>'+tabsHtml
     +'<div class="nspace"></div>'
     +'<div class="nfoot">'
@@ -8055,7 +8212,7 @@ function navKeySync(){
 function renderTopbar(){
   const tb=$('#topbar');if(!tb)return;
   tb.hidden=false;
-  tb.innerHTML='<button class="tb-brand" id="tbBrand" type="button" aria-label="Sukis Chat Hub Launcher, go to Home">'+ichMark({label:''})+'<b>Sukis Chat Hub</b></button>'
+  tb.innerHTML='<button class="tb-brand" id="tbBrand" type="button" aria-label="Sukis Cove, go to Home">'+ichMark({label:''})+'<b>Sukis Cove</b></button>'
    +'<div class="sbar" id="sbarTop">'+svgi('search','si')+''
      +'<input class="search" id="q" placeholder="Search apps, themes and settings" autocomplete="off" spellcheck="false" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="sres" aria-autocomplete="list">'
      +'<kbd title="Press / to search">/</kbd><button class="sclear" id="qClear" type="button" aria-label="Clear search">'+svgi('x')+'</button>'
@@ -8063,12 +8220,14 @@ function renderTopbar(){
    +'<div class="tspace"></div>'
    +'<div class="tact">'
      +hmBtnHtml()
+     +'<button class="abtn icon" id="btnSea" type="button" title="Ocean sound" aria-label="Ocean sound" aria-pressed="false">'+svgi('waves')+'</button>'
      +'<button class="holchip" id="holChip" type="button" hidden></button>'
      +'<button class="abtn icon" id="btnTab" type="button" title="Open the launcher in a separate tab" aria-label="Open the launcher in a separate tab">'+svgi('tab')+'</button>'
      +'<button class="abtn pz" id="btnPause" type="button" title="Quick Pause">'+svgi('hide')+'<span class="lb">Quick Pause</span></button>'
      +'<button class="abtn icon" id="btnSet" type="button" title="Settings" aria-label="Settings">'+svgi('cog')+'</button>'
    +'</div>';
   $('#tbBrand').onclick=()=>go('home');
+  $('#btnSea').onclick=()=>seaSet(!seaOn());
   $('#btnTab').onclick=()=>openTabDialog();
   $('#btnPause').onclick=()=>quickHide('button');
   $('#btnSet').onclick=()=>go('set');
@@ -9589,12 +9748,15 @@ function searchCmds(){
     {name:'Quick hide',desc:'Cover the launcher right now',kw:'panic boss wikipedia cloak pause',ic:'hide',type:'Action',run:()=>quickHide('button')},
     {name:'Open in a new tab',desc:'A second launcher',kw:'separate',ic:'tab',type:'Action',run:openTabDialog},
     {name:'Download launcher',desc:'A file that always opens the newest version',ic:'dl',type:'Action',run:dlLauncher},
+    {name:'Watch the intro',desc:'The Sukis Cove video',kw:'movie video film trailer cinematic replay',ic:'play',type:'Action',run:introReplay},
+    {name:'Ocean sound',desc:'Waves and gulls in the background',kw:'sea noise ambient audio music relax',ic:'waves',type:'Action',run:()=>seaSet(!seaOn())},
     {name:'What’s new',desc:'What changed in '+LVER,kw:'update changelog version',ic:'spark',type:'Action',run:wnOpen},
     ...SETCATS.map(([k,ic,l])=>set(l,k,'Settings page','options preferences')),
     set('Accent','appearance','The color of buttons and highlights','colour','Accent'),set('Interface size','appearance','Make everything smaller or bigger','zoom scale chromebook','Interface size'),
     set('Font','appearance','The typeface','text','Font'),set('Holiday themes','themes','Turn them on automatically','auto','Automatically apply holiday themes'),
     set('Background quality','themes','1080p to still','video lag laggy slow performance','Quality'),set('Frame rate','effects','30, 60, 120 or unlimited','fps lag smooth hz slow','Frame rate'),
     set('Click effect','effects','A ring and sparks when you click','tap cursor mouse','Click effect'),set('Smooth scrolling','effects','Glide when you use a mouse wheel','','Smooth scrolling'),set('Effects','effects','Off, subtle or full','animations motion lag laggy slow performance','Effects'),
+    set('Opening animation','effects','Splash, big wave, eruption and more','intro start startup load splash wave','When the launcher opens'),
     set('Launch delay','behavior','Wait before an app opens','seconds'),
     set('Website cloak','privacy','What your tab looks like','wikipedia algebra tab title icon disguise','Mode'),set('Hide shortcut','privacy','The key that hides the launcher','key k panic','Shortcut'),
     set('24-hour clock','clock','13:00 or 1:00 PM','time am pm','24-hour clock'),set('Nickname','personal','The name in your greeting','name','Nickname'),set('Clear cache','advanced','Download games again','storage reset','Clear the game cache')
@@ -9724,7 +9886,7 @@ function heroPaint(){
   }
 }
 const FOOT='<footer class="foot">'
- +'<div class="foot-card"><span class="fc-i">'+ichMark({label:'Sukis Chat Hub'})+'</span><div><b>Sukis Chat Hub Launcher</b><span>Version '+LVER+' · made by <strong>Jace</strong></span></div></div>'
+ +'<div class="foot-card"><span class="fc-i">'+ichMark({label:'Sukis Chat Hub'})+'</span><div><b>Sukis Cove</b><span>Version '+LVER+' · made by <strong>Jace</strong></span></div></div>'
  +'<div class="tqq"><span class="tqq-badge">TQQ</span><div class="tqq-txt"><small>Name inspiration</small><b>The Quintessential Quintuplets</b></div>'
  +'<div class="tqq-sis" aria-hidden="true"><i style="background:#ff9ec4"></i><i style="background:#b78cff"></i><i style="background:#5aa9ff"></i><i style="background:#5ee08a"></i><i style="background:#ff5d73"></i></div></div>'
  +'<div class="foot-keys"><kbd>1</kbd>–<kbd>5</kbd> sections · <kbd>/</kbd> search · <kbd>Esc</kbd> close</div></footer>';
@@ -9767,6 +9929,19 @@ function loadNote(){
 /* The dashboard reads top to bottom in order of what you came for: who and
    when (the greeting), the main site, Halcyon, your own things (favorites and recent),
    Suki's games, then the at-a-glance tiles and the main-site tour. */
+/* one of Suki's games, a different one every day. The X closes today's; Settings > Personalization turns it off for good */
+const pickDay=()=>now().toDateString();
+function pickCard(list){
+  const l=list.filter(hasArt);if(!l.length||store.get('pickOn',true)===false||store.get('pickShut','')===pickDay())return '';
+  const n=now(),day=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),h=l[(day*7)%l.length];
+  return '<div class="pick-w"><button class="pick" type="button" data-k="'+esc(h.key)+'"><span class="cv">'+art(h)+'</span><span><small>Today’s pick</small><b>'+esc(h.name)+'</b><span class="pk-go">'+svgi('play')+'Play</span></span></button><button class="pick-x" type="button" aria-label="Close today’s pick" title="Close">'+svgi('x')+'</button></div>';
+}
+function pickClose(){
+  store.set('pickShut',pickDay());const w=$('.pick-w');if(!w)return;
+  const gone=()=>w.remove();
+  if(effects()==='off')gone();else w.animate([{opacity:1,scale:1},{opacity:0,scale:.95,translate:'0 8px'}],{duration:220,easing:'cubic-bezier(.4,0,.8,.4)',fill:'forwards'}).onfinish=gone;
+  toast('Closed. New pick tomorrow');
+}
 function renderHome(){
   const sukis=ALL.filter(h=>h.group==='Apps By Suki');
   const hor=sukis.find(h=>h.arena),rest=sukis.filter(h=>!h.arena&&!h.main);
@@ -9774,7 +9949,7 @@ function renderHome(){
   h.push('<div class="wrap">');
   h.push('<header class="hero4">'
     +'<div class="h4-clock"><p id="greetDate"></p><button class="h4-time" id="heroClock" type="button" title="Clock and date" aria-label="Clock. Show the launcher another day" aria-haspopup="dialog"><span id="heroT"></span></button><p class="h4-info" id="greetLine"></p></div>'
-    +'<div class="h4-side">'
+    +'<div class="h4-side">'+pickCard(rest)
     +'<div class="h4-row"><span class="h3-hol" id="greetHol" hidden></span><button class="xm-gift" id="xmGift" type="button" hidden><span aria-hidden="true">🎁</span>Open a gift</button><button class="xm-gift ny-boom" id="nyBoom" type="button" hidden><span aria-hidden="true">🎆</span>Light the fireworks</button></div></div></header>');
   h.push(featCard());
   if(hor)h.push(arena(hor));                 /* Halcyon, right under the Chat Hub */
@@ -9845,7 +10020,7 @@ function renderLib(){
      +'<div class="segc" id="libLay" role="group" aria-label="Layout">'
         +'<button type="button" data-k="cards" title="Cards" aria-label="Cards layout">'+svgi('grid')+'</button>'
         +'<button type="button" data-k="list" title="List" aria-label="List layout">'+svgi('rows')+'</button>'
-        +'<button type="button" data-k="tiles" title="Tiles" aria-label="Tiles layout">'+svgi('box')+'</button></div>'
+        +'<button type="button" data-k="tiles" title="Tiles" aria-label="Tiles layout">'+svgi('tiles')+'</button></div>'
      +'<span id="libSortHost"></span>'
      +'<span class="ccount" id="libCount"></span>'
    +'</div>'
@@ -10848,7 +11023,13 @@ WIRE.themes=()=>{
 };
 
 /* ---- 3. Effects ---- */
-PANES.effects=()=>grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
+PANES.effects=()=>grp('Opening animation','',
+  row('When the launcher opens','Plays each time after the intro. Pick one to see it.','<span id="opHost"></span><button class="btn sec sm" id="opPlay" type="button">'+svgi('play')+'Play</button>'))
++grp('Sound','',
+  tgl('tsea','Ocean sound','Waves and a few gulls in the background. The wave button at the top does the same. It goes quiet while an app or music is playing.',seaOn())
+ +segRow('Volume','','seaTabs',SEAV.map(v=>[v[0],v[1]]))
+ +tgl('tvo','Voice in the tutorial','Reads each step out loud.',obVoOn()))
++grp('Motion and effects','How much the launcher moves. Turn it down here and the choice sticks.',
   segRow('Effects','Off removes decorative animation entirely. Subtle keeps short transitions. Full adds the moving backgrounds’ extras and livelier transitions.','fxTabs',[['off','Off'],['subtle','Subtle'],['full','Full']])
  +(reduce?note('Your system is set to <b>reduce motion</b>, so the launcher defaults to Off. Choosing Subtle or Full here overrides that for this browser.'):'')
  +segRow('Frame rate','For the backgrounds and effects the launcher draws. Unlimited follows your screen, so a 144 Hz monitor gets 144. The video backgrounds keep the speed they were filmed at.','fpsTabs',FPSOPT)
@@ -10858,6 +11039,11 @@ PANES.effects=()=>grp('Motion and effects','How much the launcher moves. Turn it
  +tgl('tfx','Seasonal decorations and particles','Hanging lights, lanterns, bats, snow, fireworks and the rest, on holiday themes, plus the animated backgrounds. Particles run at Subtle and Full and stop at Off.',themeFxOn())
  +note('Animations pause while this tab is in the background. Animated backgrounds have their own quality setting in <b>Settings → Themes</b>.'));
 WIRE.effects=()=>{
+  dd($('#opHost'),{label:'Opening animation',value:openPref(),items:OPENS.map(([k,l])=>({value:k,label:l})),onChange:k=>{store.set('openAnim',k);if(k!=='off')setTimeout(openPreview,260)}});
+  $('#opPlay').onclick=openPreview;
+  $('#tsea').onclick=()=>seaSet(!seaOn());
+  seg($('#seaTabs'),k=>store.set('sea.vol',k),store.get('sea.vol','mid'));
+  bindToggle('tvo','ob.voice');
   seg($('#fxTabs'),k=>{store.set('effects',k);applyEffects();sceneRefresh();toast('Effects: '+k)},effects());
   seg($('#fpsTabs'),k=>{store.set('fps',+k);store.set('fps.low',false);toast('Frame rate: '+FPSOPT.find(x=>x[0]===k)[1])},String(fpsCap()));
   bindToggle('tck','clickFx',on=>toast(on?'Click effect on':'Click effect off'));
@@ -11076,11 +11262,16 @@ WIRE.clock=()=>{
 PANES.personal=()=>grp('You','Small touches.',
   row('Nickname','Used in your greeting on Home.',
     '<input class="field w" id="nick" maxlength="24" placeholder="What should we call you?" value="'+esc(store.get('nick','Guest'))+'">')
- +row('Start on','Which section the launcher opens on.','<span id="startTabHost"></span>'))
+ +row('Start on','Which section the launcher opens on.','<span id="startTabHost"></span>')
+ +tgl('tpick','Today’s pick','A different game next to the clock on Home every day.',store.get('pickOn',true)!==false))
  +grp('Getting started','',
-  row('Replay the tutorial','The short guided tour from your first visit: where everything is and how it works.',
+  row('Watch the intro again','The Sukis Cove video from your first visit.',
+    '<button class="btn sec sm" id="inReplay" type="button">'+svgi('play')+'Play intro</button>')
+ +row('Replay the tutorial','The short guided tour from your first visit: where everything is and how it works.',
     '<button class="btn sec sm" id="obReplay" type="button">'+svgi('play')+'Replay tutorial</button>'));
 WIRE.personal=()=>{
+  $('#inReplay').onclick=introReplay;
+  bindToggle('tpick','pickOn',on=>{if(on)store.set('pickShut','');renderHome();toast(on?'Today’s pick is back on Home':'Today’s pick is off')});
   $('#obReplay').onclick=()=>obStart(true);
   const n=$('#nick');
   n.oninput=()=>{store.set('nick',n.value.trim());tick();if(at==='home')fillHomeDynamic()};
@@ -11156,7 +11347,7 @@ WIRE.advanced=()=>{
 };
 
 /* ---- 10. About ---- */
-PANES.about=()=>grp('Sukis Chat Hub Launcher',' ',
+PANES.about=()=>grp('Sukis Cove',' ',
   '<div class="kvs">'
    +'<div class="kv"><small>Version</small><b>'+LVER+'</b></div>'
    +'<div class="kv"><small>Design</small><b>Dock '+LVER+'</b></div>'
@@ -11235,6 +11426,7 @@ $('#stage').addEventListener('click',e=>{
   if(e.target.closest('#mainGo')){mainFlow();return}
   if(e.target.closest('#holTile')){go('set');setTimeout(()=>showCat('themes'),0);return}
   const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
+  if(e.target.closest('.pick-x')){pickClose();return}
   const x=e.target.closest('[data-ext]');if(x){e.stopPropagation();launchExternal(byKey[x.dataset.ext]);return}
   const u=e.target.closest('[data-url]');
   if(u){e.stopPropagation();if(!openPlain(u.dataset.url))popupBlocked(null);return}
@@ -11280,7 +11472,7 @@ let ttRaf=0;
 const tt=$('#totop');
 addEventListener('scroll',()=>{
   if(ttRaf)return;
-  ttRaf=requestAnimationFrame(()=>{ttRaf=0;tt.classList.toggle('on',scrollY>480);ROOT.classList.toggle('scrolled',scrollY>120)});
+  ttRaf=requestAnimationFrame(()=>{ttRaf=0;tt.classList.toggle('on',scrollY>480);ROOT.classList.toggle('scrolled',scrollY>120);ROOT.classList.toggle('sc-top',scrollY>14)});
 },{passive:true});
 tt.onclick=()=>ssTo(0);
 
@@ -11669,23 +11861,23 @@ function obMark(){obMem=true;store.set(OB_KEY,true);try{localStorage.removeItem(
 
 const OB_ALL=[
   {kind:'welcome'},
-  {ic:'menu',t:'Find your way around',sel:['#mtabs'],
+  {vo:'dock',ic:'menu',t:'Find your way around',sel:['#mtabs'],
    d:'This is the dock. <b>Home</b> is your dashboard, <b>Games</b> holds every game, app and hub, <b>Proxies</b> opens blocked sites, <b>Favorites</b> keeps what you’ve pinned, and <b>Settings</b> is where you make it yours. Keys <kbd>1</kbd>–<kbd>5</kbd> jump between them.'},
-  {ic:'home',t:'Your Home dashboard',go:'home',sel:['#s-home .feat'],
+  {vo:'home',ic:'home',t:'Your Home dashboard',go:'home',sel:['#s-home .feat'],
    d:'Home greets you and puts the main site front and centre: <b>Launch Chat Hub</b> opens Sukis Chat Hub. Right below it is <b>Halcyon</b>, a whole desktop in your browser, then your favorites, the things you opened recently, Suki’s games and a few at-a-glance tiles.'},
-  {ic:'apps',t:'Games and hubs',sel:['#mtabs [data-s="lib"]'],
+  {vo:'games',ic:'apps',t:'Games and hubs',sel:['#mtabs [data-s="lib"]'],
    d:'The full library. Filter by Apps, Hubs or Links, sort A–Z or favorites first, and switch between Cards, List and Tiles. Tap a card to open it, or its <b>New tab</b> button to open it in a separate tab.'},
-  {ic:'search',t:'Search everything',sel:['#sbarTop'],
+  {vo:'search',ic:'search',t:'Search everything',sel:['#sbarTop'],
    d:'Type part of a name to find any game, app, hub, link or proxy instantly — each result says what it is. Press <kbd>/</kbd> from anywhere to jump here, the arrow keys to move and <kbd>Enter</kbd> to open.'},
-  {ic:'globe',t:'Proxies',sel:['#mtabs [data-s="px"]'],
+  {vo:'proxies',ic:'globe',t:'Proxies',sel:['#mtabs [data-s="px"]'],
    d:'Web proxies for opening sites that are blocked on your network. Every one belongs to its original creators.'},
-  {ic:'heart',t:'Favorites',sel:['#mtabs [data-s="favs"]'],
+  {vo:'favorites',ic:'heart',t:'Favorites',sel:['#mtabs [data-s="favs"]'],
    d:'Tap the <b>heart</b> on any card to save it here. Favorites also show up on Home, and they stay saved in this browser.'},
-  {ic:'music',t:'Holiday music',sel:['#hmBtn'],when:()=>hmAvail(),
+  {vo:'music',ic:'music',t:'Holiday music',sel:['#hmBtn'],when:()=>hmAvail(),
    d:'While a holiday with music is on, this button controls it: <b>switch songs</b>, pick one from the list, shuffle, change the volume or <b>turn it off</b>. It fades out when you leave the tab or open a game.'},
-  {ic:'cog',t:'Make it yours',sel:['#mtabs [data-s="set"]','#btnSet'],
+  {vo:'settings',ic:'cog',t:'Make it yours',sel:['#mtabs [data-s="set"]','#btnSet'],
    d:'Settings has themes (including optional automatic holiday themes), effects, how apps open and the launch delay, Quick Pause, your tab name and icon, the clock and more.'},
-  {kind:'finish'}
+  {kind:'finish',vo:'finish'}
 ];
 /* 3.4: steps with when() only appear while they apply (the music step needs a holiday with music) */
 let OB_STEPS=OB_ALL,OB_N=OB_ALL.filter(s=>!s.kind).length;
@@ -11717,7 +11909,7 @@ function obBuild(){
   el.setAttribute('aria-labelledby','obT');el.setAttribute('aria-describedby','obD');
   el.innerHTML='<div class="ob-scrim"></div><div class="ob-spot" aria-hidden="true"></div>'
     +'<div class="ob-card" tabindex="-1">'
-      +'<div class="ob-top"><span class="ob-step" id="obStep"></span><span class="ob-dots" id="obDots">'+Array.from({length:OB_N},()=>'<i></i>').join('')+'</span></div>'
+      +'<div class="ob-top"><span class="ob-step" id="obStep"></span><span class="ob-dots" id="obDots">'+Array.from({length:OB_N},()=>'<i></i>').join('')+'</span><button class="ob-vo" id="obVo" type="button"></button></div>'
       +'<div class="ob-hero" id="obHero"></div>'
       +'<div class="ob-ic" id="obIc" aria-hidden="true"></div>'
       +'<h3 id="obT"></h3><p id="obD"></p>'
@@ -11726,6 +11918,8 @@ function obBuild(){
         +'<button class="btn pri sm" id="obNext" type="button"><span>Next</span>'+svgi('arrow')+'</button></div>'
     +'</div>';
   document.body.appendChild(el);
+  const vo=$('#obVo',el),voUi=()=>{const on=obVoOn();vo.innerHTML=svgi(on?'hmVol':'hmMute');vo.title=on?'Mute the voice':'Turn the voice on';vo.setAttribute('aria-label',vo.title)};
+  voUi();vo.onclick=()=>{store.set('ob.voice',!obVoOn());voUi();obSay(OB_STEPS[OB.i].vo)};
   $('#obSkip',el).onclick=()=>obEnd(true);
   $('#obBack',el).onclick=()=>obShow(OB.i-1,-1);
   $('#obNext',el).onclick=()=>{OB.i>=OB_STEPS.length-1?obEnd(false):obShow(OB.i+1,1)};
@@ -11751,7 +11945,7 @@ function obStart(replay){
 }
 function obEnd(skipped){
   if(!OB.el)return;
-  obMark();
+  obHush();obMark();
   const el=OB.el;
   removeEventListener('keydown',obKey,true);
   removeEventListener('resize',obReflow);
@@ -11765,7 +11959,7 @@ function obEnd(skipped){
   if(OB.replay&&back==='set'){setTimeout(()=>{try{showCat(setCat)}catch(_){}},0)}
   try{if(OB.from&&OB.from.focus&&OB.from.isConnected)OB.from.focus({preventScroll:true})}catch(_){}
   try{wnAuto(1400)}catch(_){}            /* 3.2: the update log comes right after a first tour */
-  toast(skipped?'Tutorial skipped — replay it any time in Settings':'You’re all set. Enjoy the launcher!');
+  toast(skipped?'Tutorial skipped — replay it any time in Settings':'You’re all set. Have fun!');
 }
 function obShow(i,dir){
   const el=OB.el;if(!el)return;
@@ -11773,6 +11967,7 @@ function obShow(i,dir){
   OB.i=i;
   const st=OB_STEPS[i],card=$('.ob-card',el);
   const special=!!st.kind;
+  obSay(st.vo);
   el.classList.toggle('center',special);
   el.dataset.kind=st.kind||'step';
   /* content */
@@ -11783,7 +11978,7 @@ function obShow(i,dir){
   if(st.kind==='welcome'){
     hero.innerHTML='<span class="ob-logo">'+ichMark({label:'Sukis Chat Hub'})+'</span>';
     ic.innerHTML='';
-    $('#obT',el).textContent='Welcome to Sukis Chat Hub!';
+    $('#obT',el).textContent='Welcome to Sukis Cove';
     $('#obD',el).innerHTML='<span class="ob-sub">Your games, hubs, proxies, and favorite tools — all in one place.</span>'
       +'Everything here is unlocked and opens straight from the launcher, no sign-in needed. Take a 30-second tour to see where things are.';
   }else if(st.kind==='finish'){
@@ -11944,12 +12139,14 @@ function wnBuild(){
      +UPDATES.slice(1).map(o=>'<div class="wn-prev"><b>'+esc(o.v)+'</b><span>'+esc(o.date||'')+'</span>'+list(o.notes)+'</div>').join('')+'</details>':'')
    +'<div class="mact">'
      +'<button class="btn pri" id="wnOk" type="button">Got it</button>'
+     +(u.intro?'<button class="btn sec" id="wnIntro" type="button">'+svgi('play')+'Watch the intro</button>':'')
      +(app?'<button class="btn sec" id="wnOpenApp" type="button">Open '+esc(app.name)+'</button>':'')
    +'</div></div>';
   document.body.appendChild(bg);
   const close=()=>{store.set(WN_KEY,LVER);modalHide(bg)};
   bg.addEventListener('mousedown',e=>{if(e.target===bg)close()});
   bg.querySelector('#wnX').onclick=close;bg.querySelector('#wnOk').onclick=close;
+  const wi=bg.querySelector('#wnIntro');if(wi)wi.onclick=()=>{close();introReplay()};
   const oa=bg.querySelector('#wnOpenApp');if(oa)oa.onclick=()=>{close();launch(app)};
   return bg;
 }
@@ -12022,9 +12219,12 @@ const HM_HOME=(()=>{try{const u=new URL(document.baseURI||location.href);return 
    won't let Web Audio touch file:// audio, so that case plays the files directly (plain mode). */
 const HM_FILE=!!HM_HOME&&HM_HOME.protocol==='file:';
 const HM_LOCAL=f=>{try{return HM_HOME?new URL(f,HM_HOME).href:null}catch(_){return null}};
+/* jsDelivr won't serve a repo bigger than 50 MB, and the intro videos take this one past that. HM_PIN is the last version before
+   them, which it keeps serving: the songs and backgrounds still come from there. Newer files come from the site itself or GitHub. */
+const HM_PIN='f8fd66278ff80e685eb7f7ed32a9e323d2c5f7e8';
 const HM_CDN=[
-  f=>'https://cdn.jsdelivr.net/gh/'+HM_REPO+'@'+HM_BR+'/'+f,
-  f=>'https://fastly.jsdelivr.net/gh/'+HM_REPO+'@'+HM_BR+'/'+f,
+  f=>'https://cdn.jsdelivr.net/gh/'+HM_REPO+'@'+HM_PIN+'/'+f,
+  f=>'https://fastly.jsdelivr.net/gh/'+HM_REPO+'@'+HM_PIN+'/'+f,
   f=>'https://raw.githubusercontent.com/'+HM_REPO+'/'+HM_BR+'/'+f
 ];
 const HM_BASES=HM_FILE?[HM_LOCAL,...HM_CDN]:[...HM_CDN,HM_LOCAL];
@@ -12039,7 +12239,7 @@ const hmSet=()=>{const k=hmSetKey();return k?HM_SETS[k]:null};
 const hmAvail=()=>!!hmSet();
 const hmGain=v=>v<=0?0:Math.pow(v/100,2);   /* a perceptual volume curve: 60 → -8.9 dB, 30 → -21 dB */
 const hmFmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+pad(s%60)};
-const hmCovered=()=>ROOT.classList.contains('covered')||ROOT.classList.contains('app-open');
+const hmCovered=()=>ROOT.classList.contains('covered')||ROOT.classList.contains('app-open')||ROOT.classList.contains('intro-on');
 
 const HM={ctx:null,wa:false,decks:null,cur:0,key:null,idx:0,running:false,userPaused:false,unlocked:false,
   armed:false,ever:false,xf:null,hideT:0,tick:0,saved:0,nextIdx:-1,hist:[],bag:[],fails:0,base:null,errToast:0,seekDrag:false,lastState:''};
@@ -12681,6 +12881,517 @@ try{new MutationObserver(hmWatch).observe(ROOT,{attributes:true,attributeFilter:
 document.addEventListener('visibilitychange',()=>{hmSync();if(!document.hidden)setTimeout(hmAskLater,900)});
 addEventListener('pagehide',()=>{hmSave();if(HM.running){HM.running=false;hmPauseAll()}});
 READY.then(()=>{hmWatch();hmSync();setInterval(()=>{if(hmNeedsAsk())hmAskLater()},3000)});
+/* ===================== OCEAN SOUND + THE TOUR'S VOICE =====================
+   Waves and far-off gulls behind everything, off until somebody turns it on (the wave button in the top bar, or Settings > Effects).
+   Two players take turns so the loop has no seam. It goes quiet for holiday music, the intro, an open app, Quick Pause and a hidden tab. */
+const SEA={a:null,i:0,on:false,hush:false,tm:0,armed:false};
+const SEAV=[['low','Quiet',.22],['mid','Normal',.45],['high','Loud',.85]];
+const seaOn=()=>store.get('sea.on',false)===true;
+const seaVol=()=>(SEAV.find(v=>v[0]===store.get('sea.vol','mid'))||SEAV[1])[2];
+function seaMake(){
+  if(SEA.a)return;
+  SEA.a=[0,1].map(()=>{const e=new Audio(),l=scUrls('music/cove/sea.mp3');let i=0;e.preload='auto';e.volume=0;e._t=0;e.onerror=()=>{if(++i<l.length){e.src=l[i];if(e._t)e.play().catch(()=>{})}};e.src=l[0];return e});
+}
+const seaWant=()=>seaOn()&&!SEA.hush&&!document.hidden&&!hmCovered()&&!(HM.running&&!HM.userPaused);
+function seaSync(){
+  const b=$('#btnSea');if(b){const on=seaOn();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.title=on?'Ocean sound is on':'Ocean sound'}
+  const w=seaWant();if(w===SEA.on)return;
+  if(w){
+    seaMake();const e=SEA.a[SEA.i];
+    e.play().then(()=>{e._t=1}).catch(()=>{SEA.on=false;seaArm()});
+  }
+  SEA.on=w;if(!SEA.tm)SEA.tm=setInterval(seaStep,60);
+}
+/* eases both players to where they should be, and hands over from one to the other near the end */
+function seaStep(){
+  const X=4,v=seaVol();let loud=false;
+  if(SEA.on){const e=SEA.a[SEA.i];if(e.duration&&e.currentTime>e.duration-X){e._t=0;SEA.i=1-SEA.i;const n=SEA.a[SEA.i];n.currentTime=0;n._t=1;n.play().catch(()=>{})}}
+  SEA.a.forEach((e,i)=>{
+    const to=SEA.on&&i===SEA.i?v:0,st=v*.06/(SEA.on?X*.6:.7);
+    e.volume=Math.max(0,Math.min(1,Math.abs(to-e.volume)<=st?to:e.volume+Math.sign(to-e.volume)*st));
+    if(e.volume>0)loud=true;else if(!to&&!e.paused)e.pause();
+  });
+  if(!loud&&!SEA.on){clearInterval(SEA.tm);SEA.tm=0}
+}
+/* no sound before the first click: start with it */
+function seaArm(){
+  if(SEA.armed)return;SEA.armed=true;
+  const f=()=>{removeEventListener('pointerup',f,true);removeEventListener('keydown',f,true);SEA.armed=false;setTimeout(seaSync,0)};
+  addEventListener('pointerup',f,true);addEventListener('keydown',f,true);
+}
+function seaHush(on){SEA.hush=on;seaSync()}
+function seaSet(on){store.set('sea.on',on);seaSync();const t=$('#tsea');if(t){t.classList.toggle('on',on);t.setAttribute('aria-checked',on)}toast(on?'Ocean sound on':'Ocean sound off')}
+new MutationObserver(seaSync).observe(ROOT,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',seaSync);
+READY.then(()=>{seaSync();setInterval(seaSync,1500)});
+
+/* the tour, read out loud: music/cove/tour-<step>.mp3. The welcome screen says nothing */
+let obVo=null;
+const obVoOn=()=>store.get('ob.voice',true)!==false;
+function obHush(){if(obVo){obVo.onerror=null;obVo.pause();obVo=null}}
+function obSay(n){
+  obHush();if(!n||!obVoOn())return;
+  const a=obVo=new Audio(),l=scUrls('music/cove/tour-'+n+'.mp3?v=2');let i=0;
+  const go=()=>{a.src=l[i];a.play().catch(()=>{})};
+  a.volume=1;a.onerror=()=>{if(obVo===a&&++i<l.length)go()};go();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)obHush()});
+/* ===================== THE INTRO =====================
+   A short film the first time the launcher is opened. It plays once per browser, after the loading screen, and only where
+   the launcher is going to stay: in about:blank, or on the normal page when "Move to about:blank on first click" is off
+   (otherwise the first click would throw the film away). Settings > Personalization and Search can play it again.
+
+   FILES   bg/intro.mp4 (1080p) and bg/intro-small.mp4 (768p, for Chromebooks), music/cove/splash.mp3.
+   SOUND   Browsers only allow it after a click. If this tab hasn't had one, a "Dive in" screen asks for it.
+   THE END The film finishes on the same frame of the same ocean video the Ocean theme uses. Light gathers where the icon went
+           under, the water bursts open there, and the launcher is thrown out of it.
+   SKIP    From INTRO.skip seconds on. A wave takes the film down, then you rush up through the water and break the surface
+           into the launcher.
+   Both are one shader (inWipe). It never needs the film's picture, so it works from a downloaded copy too (browsers don't let
+   a page read a video opened from disk). Without WebGL, or with effects off, it is a plain fade.
+
+   Raise INTRO_V to show a new film to everybody again. */
+const INTRO_V=1,INTRO_KEY='intro.v';
+/* raise v whenever the video files are replaced, so nobody keeps an old copy */
+const INTRO={v:3,big:'bg/intro.mp4',small:'bg/intro-small.mp4',len:34.7,ring:33.3,sea:5,skip:5};
+/* when the surface breaks, and how long the whole thing takes, in seconds */
+const INX={wave:{hit:1.5,len:2.7},ring:{hit:.8,len:2.2}};
+const IN={el:null,v:null,on:false,ended:false,next:null,replay:false};
+const introSeen=()=>+store.get(INTRO_KEY,0)>=INTRO_V;
+const introSmall=()=>{
+  const c=navigator.connection||{};
+  /* by the screen, never the window: a tab that is still opening says its window is 0 wide */
+  return /CrOS/.test(navigator.userAgent)||(screen.width>0&&screen.width*Math.min(devicePixelRatio||1,2)<=1440)||(navigator.deviceMemory||8)<4||c.saveData===true;
+};
+function introWanted(){
+  if(introSeen()||PENDING_INVITE||effects()==='off')return false;
+  if(!inBlank()&&blankClickOn())return false;
+  const h=(location.hash||'').slice(1);if(h&&h!=='home')return false;
+  return at==='home';
+}
+/* boot calls this when everything is ready. The loading screen stays up until the film can start */
+function introGate(bootOut,next){
+  if(!introWanted()){if(openWanted())openRun(openKind(),bootOut,next);else{bootOut();next()}return}
+  introRun({bootOut,next});
+}
+function introReplay(){if(!IN.on)introRun({replay:true})}
+
+/* the site's own copy streams. From GitHub the file has no video type, so it is downloaded first and labelled here */
+async function introSrc(v,file,alive,prog){
+  file+='?v='+INTRO.v;
+  const local=HM_LOCAL(file);
+  const ok=src=>new Promise(res=>{
+    const end=r=>{v.removeEventListener('canplaythrough',y);v.removeEventListener('error',n);clearTimeout(t);res(r)},y=()=>end(true),n=()=>end(false),t=setTimeout(()=>end(v.readyState>=3),20000);
+    v.addEventListener('canplaythrough',y);v.addEventListener('error',n);v.src=src;v.load();
+  });
+  if(local&&await ok(local))return true;
+  for(const u of ['https://raw.githubusercontent.com/'+HM_REPO+'/'+HM_BR+'/'+file]){
+    if(!alive())return false;
+    try{
+      const r=await fetch(u);if(!r.ok)continue;
+      const all=+r.headers.get('content-length')||0,rd=r.body.getReader(),bits=[];let got=0;
+      for(;;){const {done,value}=await rd.read();if(done)break;if(!alive()){rd.cancel();return false}bits.push(value);got+=value.length;if(all)prog(got/all)}
+      IN.url=URL.createObjectURL(new Blob(bits,{type:'video/mp4'}));
+      if(await ok(IN.url))return true;
+    }catch(_){}
+  }
+  return false;
+}
+/* may this tab make sound yet? */
+function introSoundOk(){
+  try{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)return true}catch(_){}
+  try{const A=window.AudioContext||window.webkitAudioContext,a=new A(),r=a.state==='running';a.close();return r}catch(_){return false}
+}
+function introRun(o){
+  if(IN.on)return;
+  const el=document.createElement('div');
+  Object.assign(IN,{el,on:true,ended:false,replay:!!o.replay,next:o.next||null,url:null,started:false,hold:false,muted:false});
+  el.id='intro';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Intro video');el.tabIndex=-1;
+  const word='Sukis Cove'.toUpperCase();
+  el.innerHTML='<div class="in-sea"></div><video class="in-v" playsinline preload="auto"></video>'
+   +'<div class="in-gate"><div class="in-gate-in"><h2 aria-label="Sukis Cove"><span>'+word+'</span><canvas class="in-ref" aria-hidden="true"></canvas></h2>'
+     +'<p class="in-what">Unblocked games, apps and chat, all in one spot.</p><button class="in-dive" type="button"><i></i><span>Dive in</span></button><p>'+svgi('hmVol')+'Best with sound</p></div></div>'
+   +'<div class="in-shade"></div><div class="in-bar">'
+     +'<div class="in-vol"><input type="range" min="0" max="100" step="1" aria-label="Volume" tabindex="-1"><button class="in-mute" type="button" aria-label="Mute" tabindex="-1"><s></s><s></s><s></s><s></s></button></div>'
+     +'<button class="in-skip" type="button" tabindex="-1" aria-label="Skip intro"><span class="in-sk">SKIP<b aria-hidden="true">SKIP</b></span><svg class="in-ar" viewBox="0 0 34 22" aria-hidden="true"><path d="M3 3l9 8-9 8"/><path d="M14 3l9 8-9 8"/></svg></button></div>';
+  $('.in-sea',el).style.backgroundImage='url('+window.__BGPOSTERS.ocean+')';
+  /* on the Ocean theme the live water behind it is the backdrop */
+  if(curKey==='ocean'&&scMoves())el.classList.add('own');
+  document.body.appendChild(el);
+  ROOT.classList.add('intro-on');
+  const v=IN.v=$('.in-v',el),fit=()=>{if(!innerWidth||!innerHeight)return;const r=innerWidth/innerHeight;el.classList.toggle('letter',r<1.45||r>2.3)};
+  fit();addEventListener('resize',IN.fit=fit,{passive:true});
+  addEventListener('keydown',introKey,true);document.addEventListener('visibilitychange',introHold);
+  IN.mo=new MutationObserver(introHold);IN.mo.observe(ROOT,{attributes:true,attributeFilter:['class']});
+  try{hmSync()}catch(_){}
+  try{seaHush(true)}catch(_){}
+  let out=o.bootOut,asked=false;
+  const bootOut=()=>{if(out){const f=out;out=null;f()}};
+  const msg=$('#bootMsg');
+  const ready=introSrc(v,introSmall()?INTRO.small:INTRO.big,()=>IN.el===el&&!IN.ended,p=>{el.style.setProperty('--in-p',p.toFixed(3))});
+  /* blocked here (some schools do): no point in asking. After three visits like that it stops trying */
+  ready.then(ok=>{if(ok||IN.el!==el||IN.ended||IN.replay)return;const n=+store.get('intro.miss',0)+1;store.set('intro.miss',n);if(n>=3)store.set(INTRO_KEY,INTRO_V);if(asked&&!el.classList.contains('wait'))introEnd('fade')});
+  const start=async()=>{
+    if(IN.el!==el||IN.ended||IN.started)return;
+    IN.started=true;v.currentTime=0;v.volume=IN.vol;v.muted=IN.muted;
+    try{await v.play()}catch(_){IN.started=false;if(IN.el===el&&!IN.ended)gate();return}
+    bootOut();el.classList.remove('gate','wait');el.classList.add('play');setTimeout(()=>{if(IN.el===el&&!IN.ended)ROOT.classList.add('intro-film')},1000);
+    if(!IN.replay)store.set(INTRO_KEY,INTRO_V);
+    try{el.focus({preventScroll:true})}catch(_){}
+    introWatch();introHold();IN.wake();
+  };
+  const gate=()=>{
+    asked=true;bootOut();el.classList.add('gate');introMirror(el);
+    const b=$('.in-dive',el);setTimeout(()=>{try{b.focus({preventScroll:true})}catch(_){}},400);
+    b.onclick=()=>{
+      if(el.classList.contains('wait'))return;
+      el.classList.add('wait');
+      /* a connection too slow for it: open the launcher, and try again next time */
+      setTimeout(()=>{if(IN.el===el&&!IN.started&&!IN.ended){toast('The intro is taking too long. It’ll be back next time.','err');introEnd('fade')}},25000);
+      /* the click itself unlocks the sound, even if the film is still on its way */
+      if(v.readyState<3){v.muted=true;v.play().then(()=>{if(!IN.started){v.pause();v.muted=false}}).catch(()=>{})}
+      ready.then(ok=>{if(IN.el!==el||IN.ended)return;if(ok)start();else{toast('The intro couldn’t load. You can watch it later in Settings.','err');introEnd('fade')}});
+    };
+  };
+  if(o.replay||introSoundOk()){
+    if(o.replay)el.classList.add('veil');
+    if(msg)msg.textContent='Letting the water in…';
+    /* never keep anyone waiting on a slow connection: after a while the launcher just opens, and the film gets another chance next time */
+    const late=setTimeout(()=>{if(IN.el===el&&!IN.started&&!asked){if(o.replay)toast('The intro is still loading. Give it another try in a bit.','err');introEnd('fade');bootOut()}},o.replay?25000:9000);
+    ready.then(ok=>{clearTimeout(late);if(IN.el!==el||IN.ended)return;if(ok)start();else{if(o.replay)toast('The intro couldn’t load right now.','err');introEnd('fade');bootOut()}});
+  }else gate();
+  $('.in-skip',el).onclick=()=>introSkip();
+  /* volume: the bars mute, the slider sits beside them. Remembered for next time */
+  const rg=$('.in-vol input',el),mt=$('.in-mute',el);
+  IN.vol=Math.min(1,Math.max(0,+store.get('intro.vol',1)||0))||1;
+  const volUi=()=>{const x=IN.muted?0:IN.vol;rg.value=Math.round(x*100);rg.style.setProperty('--v',x);mt.style.setProperty('--v',x);el.classList.toggle('muted',!x);mt.setAttribute('aria-label',x?'Mute':'Unmute')};
+  rg.oninput=()=>{const x=rg.value/100;IN.muted=!x;if(x){IN.vol=x;store.set('intro.vol',x)}v.muted=IN.muted;v.volume=IN.vol;volUi()};
+  mt.onclick=()=>{IN.muted=!IN.muted;v.muted=IN.muted;volUi()};volUi();
+  /* the pointer goes away after a second of holding still */
+  let still=0;const wake=()=>{el.classList.remove('idle');clearTimeout(still);still=setTimeout(()=>{if(IN.el===el&&el.classList.contains('play')&&!$('.in-bar',el).matches(':hover,:focus-within:has(:focus-visible)'))el.classList.add('idle')},1000)};
+  let mx=-1,my=-1;el.addEventListener('pointermove',e=>{if(e.clientX===mx&&e.clientY===my)return;mx=e.clientX;my=e.clientY;wake()},{passive:true});
+  el.addEventListener('pointerdown',wake,{passive:true});IN.wake=wake;
+  inSound('dive');inSound('rise');
+}
+/* the name's reflection on the "Dive in" screen: the letters upside down, one line of pixels at a time, each line pushed sideways
+   a little by the waves. Lines further down sway more and fade out */
+async function introMirror(el){
+  const cv=$('.in-ref',el),w=$('h2>span',el),word=w.textContent;let W=0,H=0,off=null,k=1,m=0;
+  try{await document.fonts.load('800 80px Cove',word)}catch(_){}
+  const make=()=>{
+    const fs=parseFloat(getComputedStyle(w).fontSize);k=Math.min(2,devicePixelRatio||1);m=Math.ceil(26*k);
+    W=Math.ceil(w.offsetWidth*k)+m*2;H=Math.ceil(fs*.5*k);if(!w.offsetWidth)return;
+    cv.width=W;cv.height=H;cv.style.width=W/k+'px';cv.style.height=H/k+'px';
+    off=document.createElement('canvas');off.width=W;off.height=H;const c=off.getContext('2d');
+    c.translate(W/2,0);c.scale(1,-1);c.font='800 '+fs*k+'px Cove';try{c.letterSpacing=getComputedStyle(w).letterSpacing}catch(_){}
+    if(c.letterSpacing)c.letterSpacing=parseFloat(getComputedStyle(w).letterSpacing)*k+'px';
+    c.textAlign='center';c.textBaseline='alphabetic';const g=c.createLinearGradient(0,0,0,-H);g.addColorStop(0,'#ffc2cb');g.addColorStop(1,'#fff');c.fillStyle=g;c.fillText(word,0,0);
+  };
+  let iw=0;
+  const f=t=>{
+    if(IN.el!==el||IN.started||IN.ended)return;requestAnimationFrame(f);
+    if(iw!==innerWidth){iw=innerWidth;make()}
+    if(!off)return;const c=cv.getContext('2d'),s=t/1000;c.clearRect(0,0,W,H);
+    for(let y=0;y<H;y++){
+      const q=y/H,u=y/k;c.globalAlpha=.62*Math.pow(1-q,1.35);
+      const dx=(Math.sin(u*.17-s*2.5)*(.6+q*4.6)+Math.sin(u*.071+s*1.45)*q*5.5+Math.sin(u*.33-s*3.6)*q*1.6)*k;
+      c.drawImage(off,0,y,W,1,dx,y,W,1.35);
+    }
+  };
+  requestAnimationFrame(f);
+}
+/* follows the film: the buttons, the sea behind it, and the end */
+function introWatch(){
+  const el=IN.el,v=IN.v;let step=0;
+  const f=()=>{
+    if(IN.el!==el||IN.ended)return;
+    const t=v.currentTime;
+    if(t>=INTRO.skip&&!el.classList.contains('can')){el.classList.add('can');$$('.in-bar button,.in-bar input',el).forEach(b=>b.tabIndex=0)}
+    /* everything the ending needs is made ready early, one thing at a time, so nothing has to stop and think when it comes */
+    if(step===0&&t>1.6){step=1;introSea()}
+    else if(step===1&&t>2.4){step=2;inPrep()}
+    else if(step===2&&t>4){step=3;inWarm()}
+    if(t>=INTRO.ring||v.ended){introEnd('ring');return}
+    IN.raf=requestAnimationFrame(f);
+  };
+  IN.raf=requestAnimationFrame(f);
+  v.onerror=()=>introEnd('fade');
+}
+/* The launcher's own ocean waits, paused, on the picture the film will be at when the water bursts open. introEnd starts it there */
+const INSEA=.35;
+function introSea(){
+  try{const s=SC.vid;if(curKey!=='ocean'||!s||!scMoves()||!isFinite(s.duration))return;
+    s.pause();s.playbackRate=1;s.currentTime=(INTRO.sea+INTRO.ring+INX.ring.hit-INSEA)%s.duration}catch(_){}
+}
+/* a hidden tab, Quick Pause and the cloak all hold the film */
+function introHold(){
+  const v=IN.v;if(!v||!IN.on||!IN.started||IN.ended)return;
+  const h=document.hidden||ROOT.classList.contains('covered');if(h===IN.hold)return;
+  IN.hold=h;if(h)v.pause();else v.play().catch(()=>{});
+}
+function introSkip(){if(IN.on&&!IN.ended&&IN.el.classList.contains('can'))introEnd('wave')}
+function introKey(e){
+  if(!IN.on||CK.on||$('#qpause').classList.contains('on'))return;
+  if(e.key.toLowerCase()===pauseKey())return;                        /* the hide shortcut always works */
+  if(e.key==='Escape'){if(IN.el.classList.contains('gate')){store.set(INTRO_KEY,INTRO_V);introEnd('wave')}else introSkip();e.preventDefault();e.stopImmediatePropagation();return}
+  if(e.key==='Tab'){
+    const f=$$('button,input',IN.el).filter(b=>b.offsetWidth&&b.tabIndex===0&&getComputedStyle(b).visibility!=='hidden');e.preventDefault();e.stopImmediatePropagation();
+    if(f.length){const i=f.indexOf(document.activeElement);f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}return;
+  }
+  if(document.activeElement&&document.activeElement.tagName==='INPUT'&&/^(Arrow|Home|End|Page)/.test(e.key)){e.stopImmediatePropagation();return}
+  if((e.key==='Enter'||e.key===' ')&&document.activeElement&&IN.el.contains(document.activeElement)&&document.activeElement.tagName==='BUTTON'){e.stopImmediatePropagation();return}
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopImmediatePropagation()}
+}
+/* ---------- the way out ---------- */
+function introEnd(how){
+  if(!IN.on||IN.ended)return;
+  IN.ended=true;cancelAnimationFrame(IN.raf);
+  const el=IN.el,v=IN.v,film=el.classList.contains('play')&&v.readyState>1,loud=!IN.muted&&(film||how==='ring');
+  if(effects()==='off')how='fade';
+  el.classList.remove('idle');el.classList.add('out');
+  const X=INX[how],wake=()=>ROOT.classList.remove('intro-film');
+  if(!X||!inWipe(how,X)){
+    wake();
+    introFadeSound(v,.6);el.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease',fill:'forwards'});introRise('fade');setTimeout(introDone,650);return;
+  }
+  if(loud)inPlay(how==='wave'?'dive':'rise',IN.vol);
+  const gone=()=>{el.classList.add('wiped')};
+  if(how==='wave'){
+    introFadeSound(v,.8);
+    /* the film is dragged down with the wave */
+    [v,$('.in-gate',el)].forEach(e=>e.animate([{transform:'none'},{transform:'translateY(2%) scale(1.05) rotate(-.6deg)',offset:.45},{transform:'translateY(9%) scale(1.22) rotate(2.2deg)'}],{duration:900,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'}));
+    setTimeout(gone,1000);setTimeout(wake,1080);
+  }else{
+    /* the film keeps playing under the light and hands over inside the flash */
+    setTimeout(wake,(X.hit-INSEA)*1000);
+    v.animate([{opacity:1},{opacity:0}],{duration:170,delay:X.hit*1000-40,easing:'ease',fill:'forwards'});
+    $('.in-sea',el).animate([{opacity:getComputedStyle($('.in-sea',el)).opacity},{opacity:0}],{duration:170,delay:X.hit*1000-40,fill:'forwards'});setTimeout(gone,X.hit*1000+200);
+  }
+  setTimeout(()=>{if(IN.el===el)introRise(how)},X.hit*1000);
+  setTimeout(introDone,X.len*1000+80);
+}
+function introDone(){
+  if(!IN.on)return;
+  const el=IN.el,v=IN.v,next=IN.next;
+  IN.on=false;IN.el=IN.v=null;IN.next=null;
+  removeEventListener('resize',IN.fit);removeEventListener('keydown',introKey,true);document.removeEventListener('visibilitychange',introHold);IN.mo.disconnect();
+  try{v.onerror=null;v.pause();v.removeAttribute('src');v.load()}catch(_){}
+  if(IN.url)URL.revokeObjectURL(IN.url);
+  inFree();
+  el.remove();ROOT.classList.remove('intro-on','intro-film');
+  try{hmSync()}catch(_){}
+  try{seaHush(false)}catch(_){}
+  if(next)next();
+}
+function introFadeSound(v,s){
+  const a=v.volume,t0=performance.now(),f=()=>{const k=Math.min(1,(performance.now()-t0)/1000/s);try{v.volume=a*(1-k)*(1-k)}catch(_){}if(k<1&&IN.on)setTimeout(f,30)};f();
+}
+/* the two sounds: music/cove/dive.mp3 (skip) and rise.mp3 (the end). Loaded while the film plays, so they land on time */
+const inSnd={};
+function inSound(n){
+  if(inSnd[n])return inSnd[n];
+  const a=inSnd[n]=new Audio(),l=scUrls('music/cove/'+n+'.mp3');let i=0;a.preload='auto';a.onerror=()=>{if(++i<l.length)a.src=l[i]};a.src=l[0];return a;
+}
+function inPlay(n,vol){try{const a=inSound(n);a.volume=.8*vol;a.currentTime=0;a.play().catch(()=>{})}catch(_){}}
+/* a spring that shoots past and settles, as a CSS curve */
+const inSpring=(()=>{
+  const p=[],n=44;for(let i=0;i<=n;i++){const t=i/n;p.push((1-Math.exp(-6.4*t)*Math.cos(10.5*t)).toFixed(4))}p[n]='1';
+  const s='linear('+p.join(',')+')';try{return CSS.supports('transition-timing-function',s)?s:'cubic-bezier(.18,1.5,.36,1)'}catch(_){return 'cubic-bezier(.18,1.5,.36,1)'}
+})();
+/* the launcher is thrown out of the water: every piece starts at the place where the surface broke, small and tumbling,
+   and flies to where it belongs */
+function introRise(how){
+  ROOT.classList.remove('intro-on');
+  const H=innerHeight,W=innerWidth,z=uiScale(),veil=$('.sc-veil');
+  if(veil)veil.animate([{opacity:0},{opacity:1}],{duration:1100,easing:'ease',fill:'backwards'});
+  if(how==='fade')return;
+  const cx=W/2,cy=H*(how==='ring'?.66:.42),bg=$('#deco');
+  /* the whole sea takes the hit */
+  if(bg&&how!=='float')bg.animate([{transform:'scale(1.22)'},{transform:'translate(-7px,5px) scale(1.13) rotate(.35deg)',offset:.12},{transform:'translate(6px,-4px) scale(1.09) rotate(-.25deg)',offset:.24},{transform:'translate(-3px,2px) scale(1.05)',offset:.38},{transform:'scale(1)'}],{duration:1500,easing:'cubic-bezier(.2,.7,.2,1)'});
+  const home=$$('#s-'+at+' .wrap>*').flatMap(e=>e.classList.contains('hero4')?[...e.children]:e.classList.contains('covers')||e.classList.contains('quick')?[...e.children]:[e]);
+  [...home,...$$('#topbar>*:not([hidden])'),$('#mtabs')].forEach((e,i)=>{
+    if(!e)return;const r=e.getBoundingClientRect();if(!r.width||r.top>H||r.bottom<0)return;
+    if(how==='float'){
+      /* the quiet one: up through the last bit of water, lower things first */
+      e.animate([{opacity:0,translate:'0 '+(64/z).toFixed(0)+'px'},{opacity:1,offset:.5},{opacity:1,translate:'0 0'}],{duration:1000,delay:40+(1-Math.min(1,Math.max(0,r.top/H)))*330,easing:GLIDE,fill:'backwards'});return;
+    }
+    const x=r.left+r.width/2,y=r.top+r.height/2,dx=(cx-x)/z,dy=(cy-y)/z,far=Math.min(1,Math.hypot((x-cx)/W,(y-cy)/H)*1.4),side=(x-cx)/W,wait=30+far*230+(i%3)*28;
+    const o={duration:1150,delay:wait,easing:inSpring,fill:'backwards'};
+    if(e.id==='mtabs')e.animate([{translate:dx.toFixed(1)+'px '+dy.toFixed(1)+'px',scale:.12},{translate:'0px 0px',scale:1}],o);
+    else e.animate([{transform:'perspective(1100px) translate3d('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px,-500px) rotateX('+((y-cy)/H*-70-18).toFixed(1)+'deg) rotateY('+(side*70).toFixed(1)+'deg) rotateZ('+(side*-26+(i%2?5:-5)).toFixed(1)+'deg) scale(.16)'},
+      {transform:'perspective(1100px) translate3d(0,0,0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1)'}],o);
+    e.animate([{opacity:0},{opacity:1}],{duration:190,delay:wait,fill:'backwards'});
+  });
+}
+/* ---------- the water ----------
+   t is in seconds. The picture under the canvas shows through wherever alpha is 0 */
+const IN_FS=`precision highp float;
+uniform vec2 res;uniform float t,hit,soft;uniform int mode;
+float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+float ridge(float n){return pow(max(0.,1.-abs(2.*n-1.)),6.);}
+/* looking up through the water at the light, rushing towards it */
+vec3 under(vec2 q,float go){
+  float r=length(q)+.001;vec2 dir=q/r;float lr=log(r);
+  vec3 c=mix(vec3(.74,.17,.38),vec3(.10,.025,.105),smoothstep(.12,1.05,r));
+  float sun=exp(-r*r*(60.-42.*go));
+  c+=vec3(1.,.50,.44)*exp(-r*(5.4-2.0*go))*.62+vec3(1.,.90,.66)*sun*.95*soft;
+  vec2 fl=dir*2.6+vec2(lr*1.1-t*2.6*(.5+go),lr*.5);
+  float ray=smoothstep(.42,.85,fb(dir*3.2+vec2(t*.35,-t*.2)));
+  c+=vec3(1.,.56,.58)*ray*exp(-r*1.7)*.36;
+  float net=ridge(fb(fl*1.5+fb(fl*2.3)*.8));c+=vec3(1.,.62,.66)*net*(.04+.30*smoothstep(0.,.5,r))*(1.-smoothstep(.75,1.3,r));
+  /* long streaks and small bubbles streaming past */
+  float A=atan(q.y,q.x)/6.2831853;
+  float ss=fract(A*90.),id=floor(A*90.);float st=smoothstep(.5,.0,abs(ss-.5))*step(.70,h2(vec2(id,3.)));
+  c+=vec3(1.,.78,.80)*st*pow(max(0.,sin(lr*2.2-t*(9.+6.*h2(vec2(id,9.)))+h2(vec2(id,5.))*6.28)),6.)*smoothstep(.12,.7,r)*.32*go;
+  vec2 g=vec2(A*34.,lr*34./6.2831853-t*(2.4+4.*go)),ci=floor(g),cf=fract(g)-.5;ci.x=mod(ci.x,34.);
+  float hb=h2(ci),br=.06+.16*fract(hb*17.),bd=length(cf-vec2(.22*(fract(hb*7.)-.5),.22*(fract(hb*13.)-.5)));
+  float bub=step(.80,hb)*smoothstep(.10,.3,r);
+  c+=bub*(smoothstep(br,br*.72,bd)*.09+smoothstep(.03,.0,abs(bd-br*.86))*.22+smoothstep(br*.4,.0,length(cf-vec2(-.03,-.04)))*.25)*vec3(1.,.82,.84);
+  return c;
+}
+void main(){
+  vec2 u=gl_FragCoord.xy/res;u.y=1.-u.y;float asp=res.x/res.y;vec3 c=vec3(0.),add=vec3(0.);float a=0.;   /* add is light: it brightens whatever is behind the canvas */
+  float b=t-hit;                                   /* seconds since the surface broke */
+  vec2 q=(u-vec2(.5,mode==0?.663:.42))*vec2(asp,1.);float r=length(q);vec2 dir=q/max(r,.001);
+  /* how far the hole has opened, with a torn edge */
+  float bp=clamp(b/.80,0.,1.),R=(1.-pow(1.-bp,2.6))*(length(vec2(asp*.5,.66))*1.42);
+  float edge=(fb(dir*2.1+vec2(b*.9,7.))-.5)*.50+(fb(dir*5.+vec2(r*1.4,b*2.4))-.5)*.10;
+  float d=r-R*(1.+edge);
+  if(mode==1){
+    float go=smoothstep(.55,hit,t);
+    c=under(q,go);a=1.;
+    /* the wave that takes the film */
+    float k=clamp(t/.95,0.,1.);k=k*k*(1.6-.6*k);float x=u.x*asp;
+    float line=mix(1.16,-.42,k)+.16*(u.x-.5)*(1.-k)+.040*sin(x*2.1+t*3.4)+.022*sin(x*4.7-t*4.6+1.)+.010*sin(x*10.+t*7.)+(fb(vec2(x*2.6,t*1.6))-.5)*.09;
+    float w=u.y-line;
+    if(w<.62){
+      float dd=max(w,0.),Q=dd/.62,n=fb(vec2(x*2.2,dd*4.4-t*2.6)+fb(vec2(x*3.4,dd*7.-t*2.))*1.5);
+      vec3 body=mix(mix(vec3(1.,.55,.60),vec3(.70,.17,.38),smoothstep(0.,.32,Q)),vec3(.20,.05,.18),smoothstep(.25,.95,Q));
+      body+=(n-.5)*.26+vec3(1.,.68,.72)*ridge(fb(vec2(x*3.6+n*1.4,dd*6.-t*2.)))*.26*(1.-Q);
+      float foam=smoothstep(.030*(.4+n),.0,dd)+smoothstep(.52,.78,fb(vec2(x*8.,dd*17.-t*5.)))*smoothstep(.24,.0,dd)*.85;
+      body=mix(body,vec3(1.,.94,.95),clamp(foam,0.,1.)*.9);
+      c=mix(body,c,smoothstep(.45,1.,Q));
+      a=smoothstep(-.004,.002,w);
+      float mist=exp(w*13.)*step(w,0.)*(.35+.65*fb(vec2(x*5.,w*9.+t*3.)));c=mix(vec3(1.,.80,.82),c,a);a=max(a,mist*.5);
+    }
+  }else{
+    /* light gathering under the water where the icon went down, and the rings it makes. h is the distance below the horizon */
+    float h=max(.004,u.y-.468),D=.195/h,X=(u.x-.5)*asp/h*.195;vec2 p=vec2(X,(D-1.)*.62);float pr=length(p);
+    float g=pow(clamp(t/hit,0.,1.),1.7)*(1.-smoothstep(0.,.28,b)),sea=smoothstep(.468,.49,u.y),ring=0.;
+    float sr=length(q*vec2(1.,1.9)),glow=exp(-sr*sr*(46.-34.*g))*g,wide=exp(-sr*sr*5.)*g;
+    for(int i=0;i<4;i++){float ti=t-float(i)*.17;if(ti>0.){float dr=pr-ti*1.5;ring+=exp(-dr*dr*260./(1.+ti*6.))*exp(-ti*1.7);}}
+    /* light drawn in along the water towards the point, brighter and brighter */
+    vec2 pd=p/max(pr,.001);float thr=ridge(fb(pd*3.2+vec2(log(pr+.05)*1.7+t*2.6,t*.4)));
+    add+=sea*(vec3(1.,.40,.46)*(wide*.55+glow*.8)+vec3(1.,.86,.66)*glow*glow*1.5+vec3(1.,.56,.60)*thr*g*exp(-sr*sr*4.5)*1.1+vec3(1.,.66,.68)*ring*.55*(1.-smoothstep(.0,.35,b)));
+    /* the column: everything goes up at once */
+    float up=smoothstep(-.06,.05,b)*(1.-smoothstep(.16,.60,b)),bu=max(0.,b+.06),top=.663-1.05*(1.-exp(-bu*9.));
+    float hgt=clamp((.663-u.y)/.663,0.,1.),wd=.030+.10*bu+.16*bu*hgt+.05*smoothstep(.54,.663,u.y);
+    float tx=fb(vec2(q.x*13.,u.y*4.+t*15.)),cx=(q.x+(fb(vec2(u.y*4.+t*9.,1.))-.5)*.09)/wd;
+    float body=exp(-cx*cx)*smoothstep(top-.03,top+.14+.12*tx,u.y)*smoothstep(.685,.655,u.y)*up;
+    add+=vec3(1.,.50,.54)*exp(-cx*cx*.16)*smoothstep(top-.1,top+.3,u.y)*smoothstep(.72,.64,u.y)*up*.55;
+    float bo=clamp(body*(.55+1.1*tx),0.,1.);c=mix(vec3(1.,.55,.62),vec3(1.,.95,.90),clamp(tx*1.5+exp(-cx*cx*4.)*.5,0.,1.));a=bo;
+  }
+  if(b>-.02){
+    /* the surface breaks: a wall of water and foam thrown outwards from one point */
+    float bb=max(b,0.),die=1.-smoothstep(.62,1.15,bb),wall=.10+.26*bp;
+    float n=fb(dir*3.+vec2(r*5.-bb*9.,bb*2.)),m=fb(q*7.-dir*bb*7.);
+    vec3 wc=mix(vec3(1.,.62,.66),vec3(.62,.13,.34),smoothstep(0.,wall,d));wc=mix(wc,vec3(.15,.04,.14),smoothstep(wall*.7,wall*2.2,d));
+    wc+=(n-.5)*.32+vec3(1.,.70,.74)*ridge(fb(dir*5.+vec2(r*7.-bb*8.,0.)))*.35;
+    float foam=smoothstep(.012+.075*n*n,.0,abs(d-.010))+smoothstep(.50,.74,m)*smoothstep(wall*1.1,.0,abs(d));
+    wc=mix(wc,vec3(1.,.95,.96),clamp(foam,0.,1.)*.92);
+    float w1=smoothstep(-.012,.012,d);
+    if(mode==1){c=mix(c,wc,smoothstep(wall*2.6,.0,d)*smoothstep(0.,.08,bb));a*=w1;}
+    else{float band=w1*smoothstep(wall*1.5,wall*.35,d)*step(.004,bb)*die;c=mix(c,wc,band);a=max(a*(1.-smoothstep(.0,.3,bb)*(1.-w1)),band);}
+    /* threads of foam left hanging inside the hole, sliding away */
+    float th=smoothstep(.60,.80,fb(q*5.5-dir*bb*3.4+3.))*smoothstep(-.55,-.02,d)*(1.-w1)*(1.-smoothstep(.10,.75,bb));
+    c=mix(c,vec3(1.,.90,.92),th*(1.-w1));a=max(a,th*.75);
+    /* two thin shock rings and the flash */
+    for(int i=0;i<2;i++){float rr=bb*(2.5-.8*float(i)),x=(r-rr)*(40.-14.*bb),e=exp(-x*x)+.25*exp(-pow(x+3.4,2.)*.5);add+=vec3(1.,.70,.72)*e*(1.-smoothstep(.05,.85,bb))*.42;}
+    float fl=exp(-bb*10.)*exp(-r*r*(1.6+5.*bb));add+=vec3(1.,.78,.62)*fl*1.35;
+    float dn=1.-smoothstep(.95,1.2,bb);a*=dn;add*=dn;
+  }
+  a=clamp(a,0.,1.);add*=soft;vec3 o=min(vec3(1.),clamp(c,0.,1.)*a+add);gl_FragColor=vec4(o,a);
+}`;
+function inFree(){if(IN.gl){const x=IN.gl.g.getExtension('WEBGL_lose_context');if(x)x.loseContext();IN.gl=null}}
+/* compiling the shader takes a moment, so it happens during the film (inPrep) and is run once out of sight (inWarm) */
+function inPrep(){
+  if(IN.gl)return IN.gl;
+  const cv=document.createElement('canvas');cv.className='in-w';cv.width=cv.height=16;
+  let g=null;try{g=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,powerPreference:'high-performance'})}catch(_){}
+  if(!g)return null;
+  const pr=g.createProgram(),sh=[[g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[g.FRAGMENT_SHADER,IN_FS]].map(([k,src])=>{const h=g.createShader(k);g.shaderSource(h,src);g.compileShader(h);g.attachShader(pr,h);return h});
+  g.linkProgram(pr);return IN.gl={cv,g,pr,sh,U:null};
+}
+function inReady(){
+  const G=inPrep();if(!G||G.U)return G;const {g,pr,sh}=G;
+  if(!g.getProgramParameter(pr,g.LINK_STATUS))throw new Error(sh.map(h=>g.getShaderInfoLog(h)).join(' ')||'link');
+  g.useProgram(pr);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+  const l=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+  G.U=Object.fromEntries(['t','res','mode','hit','soft'].map(n=>[n,g.getUniformLocation(pr,n)]));return G;
+}
+function inWarm(){
+  try{const G=inReady();if(!G)return;const {g,U}=G;g.viewport(0,0,16,16);g.uniform2f(U.res,16,16);
+    [[1,1.5],[0,.8]].forEach(([m,h])=>{g.uniform1i(U.mode,m);g.uniform1f(U.hit,h);g.uniform1f(U.t,h+.2);g.drawArrays(g.TRIANGLES,0,3)});g.flush()}catch(_){}
+}
+/* X: hit and len as in INX, from (where in the effect to start) and speed. host is what it is drawn into */
+function inWipe(how,X,host){
+  const el=host||IN.el,from=X.from||0,speed=X.speed||1;let cv=null;
+  try{
+    const G=inReady();if(!G)return false;const {g,U}=G,ut=U.t,ur=U.res;cv=G.cv;
+    let s=Math.min(1,(introSmall()?860:1500)/innerWidth);
+    const size=()=>{cv.width=Math.round(innerWidth*s);cv.height=Math.round(innerHeight*s)};size();
+    g.uniform1i(U.mode,how==='ring'?0:1);g.uniform1f(U.hit,X.hit);g.uniform1f(U.soft,X.soft||1);
+    const t0=performance.now();let last=t0,slow=0;
+    const f=()=>{
+      const n=performance.now(),t=from+(n-t0)/1000*speed;
+      /* a computer that can't keep up gets a softer picture, never a choppy one */
+      if(n-last>30&&++slow===4&&s>.35){s*=.6;size();slow=0}last=n;
+      g.viewport(0,0,cv.width,cv.height);g.uniform2f(ur,cv.width,cv.height);g.uniform1f(ut,t);g.drawArrays(g.TRIANGLES,0,3);
+      if(t<X.len&&cv.isConnected)requestAnimationFrame(f);else cv.remove()
+    };
+    el.appendChild(cv);f();return true;
+  }catch(e){console.warn('intro:',e.message);if(cv)cv.remove();return false}
+}
+
+/* ===================== THE OPENING ANIMATION =====================
+   Every visit after the intro opens with a short one, chosen in Settings > Effects. They are the intro's own endings, cut short.
+   Like the intro they only play where the launcher is going to stay, and never with effects off. */
+const OPENS=[['splash','Splash'],['wave','Big wave'],['erupt','Eruption'],['float','Float up'],['any','Surprise me'],['off','None']],OPEN_DEF='splash';
+const OPX={splash:{how:'wave',hit:1.5,len:2.7,from:1.16,speed:1,soft:.5},wave:{how:'wave',hit:1.5,len:2.7,from:.1,speed:1.25,soft:.55},erupt:{how:'ring',hit:.8,len:2.2,from:.12,speed:1,soft:.6}};
+const openPref=()=>{const v=store.get('openAnim',OPEN_DEF);return OPENS.some(o=>o[0]===v)?v:OPEN_DEF};
+let openPick='';
+function openKind(){
+  let k=openPref();if(k==='any')k=openPick||(openPick=['splash','wave','erupt','float'][Math.floor(Math.random()*4)]);
+  return k!=='off'&&effects()==='subtle'?'float':k;
+}
+const openWanted=()=>introSeen()&&!PENDING_INVITE&&!document.hidden&&effects()!=='off'&&openPref()!=='off'&&(inBlank()||!blankClickOn());
+/* get the water ready while the loading screen is still up */
+if(openWanted()&&OPX[openKind()])try{inPrep()}catch(_){}
+let openOn=false;
+function openRun(kind,bootOut,next){
+  const out=()=>{if(bootOut){const f=bootOut;bootOut=null;f();const b=$('#boot');if(b&&kind!=='float'&&kind!=='erupt')b.remove()}},X=OPX[kind];
+  if(openOn||IN.on){out();if(next)next();return}
+  const end=()=>{openOn=false;openPick='';inFree();if(host)host.remove();ROOT.classList.remove('intro-on');if(next)next()};
+  let host=null;openOn=true;
+  if(!X){ROOT.classList.add('intro-on');out();introRise('float');setTimeout(end,1100);return}
+  host=document.createElement('div');host.className='opn';host.setAttribute('aria-hidden','true');document.body.appendChild(host);
+  const at=t=>Math.max(0,(t-X.from)/X.speed*1000);
+  const go=()=>{
+    if(!inWipe(X.how,X,host)){ROOT.classList.add('intro-on');out();introRise('float');setTimeout(end,1100);return}
+    if(kind==='splash')host.animate([{opacity:0},{opacity:1}],{duration:190,easing:'ease-out'});
+    /* the screen under it changes while the water covers everything */
+    if(kind!=='erupt')setTimeout(()=>{ROOT.classList.add('intro-on');out()},kind==='splash'?200:at(1.12));
+    setTimeout(()=>introRise(X.how),at(X.hit));setTimeout(end,at(X.len)+60);
+  };
+  if(kind==='erupt'){
+    /* this one starts from the open sea */
+    const sh=$('.shell');if(!bootOut&&sh)sh.animate([{opacity:1},{opacity:0}],{duration:240});
+    setTimeout(()=>{ROOT.classList.add('intro-on');out()},bootOut?0:230);setTimeout(go,bootOut?300:260);
+  }else go();
+}
+function openPreview(){const k=openKind();if(k==='off'||effects()==='off'){toast('No opening animation');return}openRun(k,null,null)}
 /* ===================== IS THERE A NEWER LAUNCHER? =====================
    Every build has a number (the time it was made; tools/build.py puts it in the page and in version.json). A little
    after opening, then every few minutes, and when you come back to the tab, this reads version.json from GitHub. If the
@@ -12712,7 +13423,7 @@ async function updCheck(){
   UPD.look=false;
 }
 /* never on top of the tour, a question, the cloak or an app */
-const updWait=()=>document.hidden||!READY_DONE||launching||CK.on||$$('.modal-bg.show').length>0||$('#qpause').classList.contains('on')||['ob-open','app-open','booting','covered'].some(c=>ROOT.classList.contains(c));
+const updWait=()=>document.hidden||!READY_DONE||launching||CK.on||$$('.modal-bg.show').length>0||$('#qpause').classList.contains('on')||['ob-open','app-open','booting','covered','intro-on'].some(c=>ROOT.classList.contains(c));
 function updShow(){
   if(UPD.bar||!UPD.next)return;
   if(updWait()){setTimeout(updShow,1500);return}
@@ -12784,10 +13495,12 @@ READY.then(()=>{
       const wait=Math.max(0,320-(performance.now()-t0));
       setTimeout(()=>{
         try{ind.done=false;ind();segs.forEach(x=>x.place());setInd.done=false;setInd()}catch(e){console.error(e)}
-        bootEl.classList.add('done');ROOT.classList.remove('booting');
-        setTimeout(()=>bootEl.remove(),500);
-        bootReady();
-        hmGate(()=>{obAuto();wnAuto()});    /* 3.4: the holiday-music question comes before the tour */
+        /* the intro, if this visit gets one, starts from under the loading screen */
+        introGate(()=>{
+          bootEl.classList.add('done');ROOT.classList.remove('booting');
+          setTimeout(()=>bootEl.remove(),500);
+          bootReady();
+        },()=>hmGate(()=>{obAuto();wnAuto()}));    /* 3.4: the holiday-music question comes before the tour */
       },wait);
     });
   }else{ROOT.classList.remove('booting');bootReady();hmGate(()=>{obAuto();wnAuto()})}

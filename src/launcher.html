@@ -6,11 +6,11 @@
 /* @include build.html */
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07070b">
-<meta name="description" content="Sukis Chat Hub Launcher - games, apps, hubs and proxies in one place.">
+<meta name="description" content="Sukis Cove - games, apps, hubs and proxies in one place.">
 <script>
 /* @include js/head/cloak-early.js */
 </script>
-<title>Sukis Chat Hub Launcher</title>
+<title>Sukis Cove</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='%2309090e'/%3E%3Cpath%20fill='%23fff'%20d='M21%2015h22a9%209%200%200%201%209%209v12a9%209%200%200%201-9%209H31.6l-8.2%206.4A1.6%201.6%200%200%201%2020.8%2050v-5.4A9%209%200%200%201%2012%2035.6V24a9%209%200%200%201%209-9Z'/%3E%3Ccircle%20cx='25.5'%20cy='30'%20r='4.2'%20fill='%2309090e'/%3E%3Ccircle%20cx='38.5'%20cy='30'%20r='4.2'%20fill='%2309090e'/%3E%3C/svg%3E">
 <style id="css-base" media="all">
 /* @include css/1-base/01-tokens-and-components.css */
@@ -95,6 +95,7 @@
 /* @include css/7-dock/08-apps-and-clock.css */
 /* @include css/7-dock/09-clock-menu.css */
 /* @include css/7-dock/10-update-bar.css */
+/* @include css/7-dock/11-cove.css */
 </style>
 <script>
 /* @include js/head/preboot.js */
@@ -146,8 +147,8 @@
   <div class="qp-clock" id="qpClock"></div>
   <div class="qp-in">
     <div class="qp-lg" id="qpLogo"></div>
-    <h2 id="qpTitle">Launcher paused</h2>
-    <p>Sukis Chat Hub Launcher is paused. Everything you had open is still here &mdash; your place, your favorites and anything loading in another tab.</p>
+    <h2 id="qpTitle">Paused</h2>
+    <p>Sukis Cove is paused. Everything you had open is still here &mdash; your place, your favorites and anything loading in another tab.</p>
     <button class="qp-btn" id="qpResume" type="button"><svg class="gi" aria-hidden="true"><use href="#i-play"/></svg>Resume launcher</button>
     <div class="qp-hint">or press <kbd id="qpKey">K</kbd> &middot; <kbd>Esc</kbd></div>
   </div>
@@ -230,9 +231,10 @@
 
 <!-- loading screen -->
 <div id="boot" aria-hidden="true">
+  <div class="b-glow"></div>
   <div class="bw">
     <div class="bring" id="bootImg"></div>
-    <h1>Sukis Chat Hub Launcher</h1>
+    <h1>Sukis Cove</h1>
     <div class="bbar"><i></i></div>
     <p id="bootMsg">Getting things ready…</p>
   </div>
@@ -312,6 +314,8 @@
 /* @include js/features/43-first-run-tour.js */
 /* @include js/features/45-whats-new.js */
 /* @include js/features/46-holiday-music.js */
+/* @include js/features/42b-ocean-sound.js */
+/* @include js/features/41-intro.js */
 /* @include js/features/47-update-check.js */
 /* @include js/core/44-boot.js */
 </script>

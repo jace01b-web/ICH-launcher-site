@@ -4,10 +4,20 @@
    - v      version shown everywhere (sidebar, About, footer) — the newest entry is "the" version
    - date   shown next to it
    - notes  plain bullet points; keep them short
+   - intro  optional: true adds a "Watch the intro" button
    - open   optional: name of an app in the library, adds an "Open <name>" button
    tools/build.py also puts the newest entry in version.json, which is how older launchers find out about it.
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'4.0',date:'December 2026',intro:true,notes:[
+    'New name! The launcher is now Sukis Cove. The Chat Hub keeps its name, and everything saved here stays.',
+    'It has an intro now. Watch it again any time in Settings › Personalization.',
+    'The launcher opens with a splash. Pick a different opening animation in Settings › Effects.',
+    'Ocean sound: press the wave button at the top for waves and gulls in the background.',
+    'Today’s pick on Home shows a different game every day. Close it with the X and a new one comes tomorrow.',
+    'The tutorial talks. You can mute it.',
+    'A new loading screen, and games no longer show through the top bar when you scroll.'
+  ]},
   {v:'3.9.4',date:'December 2026',notes:[
     'Fixed: an app could sit on “Preparing…” forever. The loading screen now shows progress, says when nothing is coming through, and has a Try again button.',
     'Apps now ask before closing or refreshing while they’re still loading too.'
