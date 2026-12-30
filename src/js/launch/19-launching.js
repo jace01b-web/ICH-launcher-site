@@ -66,6 +66,7 @@ const SPLASH=n=>{
  +'.slow{font-size:12px;color:#5c5c66;max-width:34ch;opacity:0;animation:f .5s ease 6s forwards}'
  +'@keyframes f{to{opacity:1}}'
  +'@media(prefers-reduced-motion:reduce){.r,.bar i{animation:none}.slow{animation:none;opacity:1}}'
+ +'#rt{margin-top:4px;padding:10px 20px;border:0;border-radius:11px;background:#ededf2;color:#0b0b10;font:650 13.5px Inter,system-ui,sans-serif;cursor:pointer}#rt[hidden]{display:none}#rt:hover{background:#fff}'
  +'#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b0b10;opacity:0;transition:opacity .35s ease}'
  +'#app.in{opacity:1}'
  /* the escape hatch for an embedded site that turns out to refuse framing:
@@ -76,8 +77,9 @@ const SPLASH=n=>{
  +'@keyframes ck{0%{opacity:0;visibility:visible}5%{opacity:1;visibility:visible}90%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}'
  +'</style></head><body>'
  +'<div class="r"></div><b id="m">Preparing '+esc(n)+'…</b>'
- +'<p>'+wait+'</p><div class="bar"><i></i></div>'
+ +'<p id="w">'+wait+'</p><div class="bar"><i></i></div>'
  +'<p class="slow">Still loading? Some apps take a little longer. Please keep waiting.</p>'
+ +'<button id="rt" type="button" hidden>Try again</button>'
  +'</body></html>';
 };
 
@@ -88,6 +90,16 @@ function openBlank(){
   if(!w){try{w=window.top.open('about:blank','_blank')}catch(_){}}
   return w;
 }
+/* Closing, refreshing or leaving this tab asks first. For the about:blank tabs: the launcher's own, and every app's.
+   The function is made inside that tab, so it keeps asking after the launcher is closed, and adding it twice does nothing.
+   Browsers write the question themselves, and only ask once something in the tab has been clicked or typed in; a click
+   inside the app counts. */
+function askClose(w){
+  try{w.eval('window.__ichAsk=window.__ichAsk||function(e){if(window.__ichOk)return;e.preventDefault();e.returnValue="1";return "1"};addEventListener("beforeunload",window.__ichAsk)')}catch(_){}
+}
+/* the launcher itself is about to close or move this tab: don't ask */
+function noAsk(w){try{w.__ichOk=true}catch(_){}}
+function shutTab(w){noAsk(w);try{w.close()}catch(_){}}
 const IFR_ALLOW='fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media; picture-in-picture; display-capture; screen-wake-lock; gamepad';
 /* Put the app into the blank tab as a frame: srcdoc for an app we fetched as
    text, src for a plain site. The tab itself stays about:blank, so its title
@@ -100,11 +112,13 @@ function tabFrame(win,h,o){
   f.addEventListener('load',show);setTimeout(show,2500);   // no rAF: this tab is in the background
   if(o.srcdoc!=null)f.srcdoc=o.srcdoc;else f.src=o.src;
   d.body.appendChild(f);void f.offsetWidth;
+  askClose(win);
   /* the splash was stamped at the click; the site's embedded icon may have
      arrived since, so put the newest one on the tab now the app is in */
   stampIdentity(win,false);
   if(o.src){
     const a=d.createElement('a');a.className='ckh';a.href=o.src;a.target='_self';a.rel='noreferrer';
+    a.setAttribute('onclick','if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey)window.__ichOk=true');
     a.textContent='Nothing showing? Open it directly';d.body.appendChild(a);
   }
   return f;
@@ -122,6 +136,51 @@ function splashInto(win,name){
   if(d.readyState!=='complete'){d.open();d.write(SPLASH(name));d.close();return}      /* Firefox is still setting the empty page up */
   d.replaceChild(d.importNode(new DOMParser().parseFromString(SPLASH(name),'text/html').documentElement,true),d.documentElement);
 }
+/* Loads an app into its tab, and keeps the starting screen honest while it does: how far along it is, a Try again
+   button when nothing has arrived for a while or it failed, and a note when the launcher (which does the downloading) is
+   gone. get(progress) downloads, put(text) shows it. The first try to come back wins. */
+const STALL=12000;
+function loadInto(win,name,get,put){
+  const el=i=>{try{return win.document.getElementById(i)}catch(_){return null}};
+  const say=(m,w,btn,moving)=>{
+    if(el('m'))el('m').textContent=m;if(el('w'))el('w').textContent=w;if(el('rt'))el('rt').hidden=!btn;
+    try{win.document.querySelectorAll('.r,.bar').forEach(x=>x.style.display=moving?'':'none');win.document.querySelectorAll('.slow').forEach(x=>x.style.display=btn?'none':'')}catch(_){}
+  };
+  const usual=el('w')?el('w').textContent:'';
+  window.__ichLive=1;
+  /* runs in that tab, so it still works when the launcher doesn't */
+  try{win.eval('(function(){var t=setInterval(function(){if(document.getElementById("app")){clearInterval(t);return}var up=false;try{up=!!(opener&&!opener.closed&&opener.__ichLive)}catch(_){}if(up)return;clearInterval(t);'
+    +'var g=function(i){return document.getElementById(i)};if(!g("m"))return;window.__ichOk=true;g("m").textContent="The launcher was closed";g("w").textContent="It was still loading this app. Close this tab, open the launcher again and start it from there.";g("rt").hidden=true;'
+    +'document.querySelectorAll(".r,.bar,.slow").forEach(function(x){x.style.display="none"})},1000)})()')}catch(_){}
+  return new Promise(end=>{
+    let run=0,done=false,last=0,told=false;
+    const quit=()=>{clearInterval(iv);end()};
+    const go=()=>{
+      const my=++run;last=Date.now();told=false;
+      say('Preparing '+name+'\u2026',usual,false,true);
+      get((f,label)=>{
+        if(done||my!==run)return;
+        last=Date.now();
+        if(told){told=false;say('',usual,false,true)}
+        if(el('m'))el('m').textContent=(label||'Loading')+' '+name+(f>0&&f<1?' \u00b7 '+Math.round(f*100)+'%':'\u2026');
+      }).then(x=>{
+        if(done||win.closed)return;
+        done=true;put(x);quit();
+      }).catch(e=>{
+        if(done||my!==run||win.closed)return;
+        told=true;
+        say('Couldn\u2019t load '+name,'Check your Wi-Fi, then try again. If it keeps happening, GitHub may be blocked on this network. ('+String(e&&e.message||e).slice(0,140)+')',true,false);
+        toast('Failed to load '+name,'err');
+      });
+    };
+    const iv=setInterval(()=>{
+      if(win.closed||done){quit();return}
+      if(!told&&Date.now()-last>STALL){told=true;say('Still waiting for '+name+'\u2026','Nothing has arrived for a while. Your Wi-Fi may be slow, or GitHub isn\u2019t answering. It\u2019s still trying, or you can start over.',true,true)}
+    },1000);
+    if(el('rt'))el('rt').onclick=go;
+    go();
+  });
+}
 async function openInTab(h,opt){
   opt=opt||{};
   const direct=!needsText(h);
@@ -129,6 +188,7 @@ async function openInTab(h,opt){
   if(!win){popupBlocked(h);return null}
   try{splashInto(win,h.name)}catch(_){}
   stampIdentity(win);
+  if(!willRefuse(h))askClose(win);
   armTrouble(h);
   cloakAfterLaunch();
   if(opt.ready&&!READY_DONE)await READY;
@@ -148,22 +208,12 @@ async function openInTab(h,opt){
     if(d>0)setTimeout(goNow,d);else goNow();
     return win;
   }
-  let pg=h.repo?rlProgress(h.name):null;
-  const content=appText(h,pg&&pg.fn).then(x=>{if(pg)pg.done();return x},e=>{if(pg)pg.done();throw e});
-  content.catch(()=>{});
-  await new Promise(r=>setTimeout(r,loadDelay()));
-  try{
-    const text=await content;
-    if(win.closed)return win;
-    rlWatch(h,tabFrame(win,h,{srcdoc:text}));
-  }catch(e){
-    try{
-      win.document.body.innerHTML='<p style="max-width:34ch;text-align:center;line-height:1.6">Couldn’t load '
-       +esc(h.name)+'.<br>Close this tab and try again from the launcher.'
-       +'<br><small style="opacity:.55;font-size:12px;word-break:break-word">'+esc(String(e&&e.message||e).slice(0,220))+'</small></p>';
-    }catch(_){}
-    toast('Failed to load '+h.name,'err');
-  }
+  let first=true;
+  await loadInto(win,h.name,async say=>{
+    const pg=h.repo?rlProgress(h.name):null,wait=first?loadDelay():0;first=false;
+    try{const [text]=await Promise.all([appText(h,(f,l)=>{say(f,l);if(pg)pg.fn(f,l)}),new Promise(r=>setTimeout(r,wait))]);return text}
+    finally{if(pg)pg.done()}
+  },text=>rlWatch(h,tabFrame(win,h,{srcdoc:text})));
   return win;
 }
 /* a second click on the same app while it is still starting is the same launch, not another tab */

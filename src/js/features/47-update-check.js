@@ -53,7 +53,7 @@ function updOpen(){
   const w=openBlank();                       /* straight from the click, or the browser blocks it */
   if(!w){updSay('Your browser blocked the new tab. Allow pop-ups for this page, then try again.',true);return}
   UPD.busy=true;updSay('Opening it in the new tab…');
-  const want=updOf(UPD.html),back=t=>{UPD.busy=false;try{w.close()}catch(_){}updSay(t,true)};
+  const want=updOf(UPD.html),back=t=>{UPD.busy=false;shutTab(w);updSay(t,true)};
   try{writeInto(w,UPD.html)}
   catch(_){back('The new version couldn’t start. Try again.');return}
   try{w.focus()}catch(_){}

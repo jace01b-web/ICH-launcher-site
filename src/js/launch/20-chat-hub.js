@@ -48,26 +48,28 @@ async function openMainInTab(waitReady){
   if(!win){launching=false;popupBlocked(MAIN_ITEM);return}
   try{splashInto(win,MAIN_APP.name)}catch(_){}
   stampIdentity(win);
+  askClose(win);
   cloakAfterLaunch();
   toast('Opened in a new tab. Loading '+MAIN_APP.name+'…','load');
   armTrouble(MAIN_ITEM);
+  /* only a double click is the same launch: a tab that got stuck must not block opening another */
+  setTimeout(()=>{launching=false},1500);
   if(waitReady&&!READY_DONE)await READY;
-  const content=fetchApp();content.catch(()=>{});
-  await new Promise(r=>setTimeout(r,loadDelay()));
-  try{
-    const text=await content;
-    if(!win.closed){
-      const f=win.document.createElement('iframe');f.id='app';f.title=cloakOn()?cloakSite().t:MAIN_APP.name;
-      f.setAttribute('allow','fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media; picture-in-picture');
-      f.setAttribute('allowfullscreen','');
-      let shown=false;const show=()=>{if(shown)return;shown=true;f.classList.add('in')};
-      f.addEventListener('load',show);setTimeout(show,2500);
-      handOffInvite(f,win);ichUpdates(f,win);
-      f.srcdoc=text;win.document.body.appendChild(f);void f.offsetWidth;
-      stampIdentity(win,false);
-    }
-  }catch(e){toast('Failed to load '+MAIN_APP.name,'err')}
-  launching=false;
+  let first=true;
+  await loadInto(win,MAIN_APP.name,async()=>{
+    const wait=first?loadDelay():0;first=false;
+    return (await Promise.all([fetchApp(),new Promise(r=>setTimeout(r,wait))]))[0];
+  },text=>{
+    const f=win.document.createElement('iframe');f.id='app';f.title=cloakOn()?cloakSite().t:MAIN_APP.name;
+    f.setAttribute('allow','fullscreen; clipboard-read; clipboard-write; autoplay; microphone; camera; geolocation; encrypted-media; picture-in-picture');
+    f.setAttribute('allowfullscreen','');
+    let shown=false;const show=()=>{if(shown)return;shown=true;f.classList.add('in')};
+    f.addEventListener('load',show);setTimeout(show,2500);
+    handOffInvite(f,win);ichUpdates(f,win);
+    f.srcdoc=text;win.document.body.appendChild(f);void f.offsetWidth;
+    askClose(win);
+    stampIdentity(win,false);
+  });
 }
 function mainFlow(){
   pushRecent(MAIN_ITEM);

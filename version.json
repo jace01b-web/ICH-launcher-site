@@ -1,7 +1,8 @@
 {
- "v": "3.9.2",
- "build": "20261229192816",
+ "v": "3.9.4",
+ "build": "20261230015439",
  "notes": [
-  "Moving to about:blank on the first click is back on for everyone. You can still turn it off in Settings."
+  "Fixed: an app could sit on “Preparing…” forever. The loading screen now shows progress, says when nothing is coming through, and has a Try again button.",
+  "Apps now ask before closing or refreshing while they’re still loading too."
  ]
 }

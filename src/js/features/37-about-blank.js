@@ -18,6 +18,8 @@ function writeInto(w,html){
   w.__ICH_BLANK=true;w.__ichdoc=html;
   w.setTimeout('var h=window.__ichdoc;delete window.__ichdoc;document.open();document.write(h);document.close()',0);
 }
+/* the about:blank launcher asks before it closes. The normal site never does. */
+if(inBlank())askClose(window);
 /* base64 so the embedded copy can never confuse the HTML parser of the page it sits in */
 function b64(str){
   try{return btoa(unescape(encodeURIComponent(str)))}catch(_){}
@@ -60,6 +62,7 @@ function abDoc(){
 /* close this tab */
 function killTab(){
   const W=(()=>{try{return window.top}catch(_){return window}})();
+  noAsk(W);noAsk(window);
   const shut=()=>{try{W.close()}catch(_){}try{window.close()}catch(_){}};
   shut();setTimeout(()=>{shut();try{const s=W.open('','_self');if(s)s.close()}catch(_){}},250);
 }
@@ -94,14 +97,14 @@ function blankGo(close){
   if(!w)return false;
   abBusy=true;
   try{writeInto(w,abDoc())}
-  catch(_){try{w.close()}catch(e){}abBusy=false;toast('Could not write to about:blank','err');return false}
+  catch(_){shutTab(w);abBusy=false;toast('Could not write to about:blank','err');return false}
   try{w.focus()}catch(_){}
   const t0=Date.now(),iv=setInterval(()=>{
     let up=false,gone=false;
     try{gone=w.closed;up=!!(w.document.getElementById('ichfb')||w.document.querySelector('#mtabs,#boot'))}catch(_){}
     if(!up&&!gone&&Date.now()-t0<6000)return;
     clearInterval(iv);
-    if(!up){abBusy=false;if(!gone)try{w.close()}catch(_){}return}       /* it never started, so this one stays */
+    if(!up){abBusy=false;if(!gone)shutTab(w);return}       /* it never started, so this one stays */
     if(close===false){abBusy=false;return}
     leaveTab('The launcher is open in your other tab.');
   },60);

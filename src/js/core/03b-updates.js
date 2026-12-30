@@ -8,6 +8,13 @@
    tools/build.py also puts the newest entry in version.json, which is how older launchers find out about it.
    The newest entry pops up once per browser. Older ones sit under "Earlier updates". */
 const UPDATES=[
+  {v:'3.9.4',date:'December 2026',notes:[
+    'Fixed: an app could sit on “Preparing…” forever. The loading screen now shows progress, says when nothing is coming through, and has a Try again button.',
+    'Apps now ask before closing or refreshing while they’re still loading too.'
+  ]},
+  {v:'3.9.3',date:'December 2026',notes:[
+    'Closing or refreshing the about:blank launcher, or any app, game or hub you opened from it, now asks you to confirm first. No more losing your game to a wrong click.'
+  ]},
   {v:'3.9.2',date:'December 2026',notes:[
     'Moving to about:blank on the first click is back on for everyone. You can still turn it off in Settings.'
   ]},
